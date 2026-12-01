@@ -149,7 +149,7 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 - [x] No se mezclan demasiados objetivos no relacionados en una misma prueba.
 - [ ] Se han detectado y corregido pruebas frágiles cuando ha sido necesario.
 - [x] El equipo comprende qué protege cada prueba relevante.
-- [ ] Las pruebas pueden ejecutarse de forma reproducible con Maven.
+- [x] Las pruebas pueden ejecutarse de forma reproducible con Maven.
 
 ### Pruebas frágiles, débiles o poco significativas detectadas
 
@@ -230,8 +230,8 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 .\mvnw.cmd verify
 ```
 
-- ![Resultado de `test`:](docs/evidences/s7/Resultado_defecto_test)
-- ![Resultado de `verify`:](dosc/evidences/s7/Resultado_defecto_verify.png)  
+- ![Resultado de `test`:](docs/evidences/s7/Resultado_defecto_test.png)
+- ![Resultado de `verify`:](docs/evidences/s7/Resultado_defecto_verify.png)  
 - **Número de tests ejecutados:**  11
 - **Fallos o errores relevantes:**  0
 - **Informe Surefire revisado:** `target/surefire-reports/`  
@@ -260,15 +260,19 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 > La cobertura debe provocar una decisión técnica explícita, aunque la decisión sea no añadir ninguna prueba.
 
-- **Carencia o riesgo detectado:**  
-- **Caso(s) del plan afectados:**  
-- **Decisión:** Añadir prueba / Mejorar prueba / Mantener sin cambios / Justificar no cobertura  
-- **Cambio realizado:**  
-- **Motivo:**  
-- **Resultado tras repetir `test` / `verify`:**  
-- **Relación con AI-02, si procede:**  
-- **Evidencia / enlace:**  
-
+- **Carencia o riesgo detectado:** El informe JaCoCo muestra una cobertura global de instrucciones del 76 % y de ramas del 100 %. Las zonas menos ejercitadas son el paquete `Web` (69 %, 3 métodos sin ejecutar, sin tests directos) y `RentalplatformApplication` (37 %, por el método `main`). La clase `PropertyService` alcanza un 87,5 % de instrucciones y un 100 % de ramas. El riesgo principal no es la falta de cobertura de la lógica de validación, sino que una cobertura alta no garantiza que las pruebas detecten defectos reales, y que los controladores web puedan tener errores de enlace (rutas, parámetros, respuesta) no detectados por los tests de servicio.
+- **Caso(s) del plan afectados:** CP-01 a CP-07 (validación de título y ciudad en `PropertyService.save(...)`, FP-01 a FP-03, HU-04). En especial CP-04, trabajado en el Hito 2 (AI-02). No hay casos del plan asociados a los controladores `Web` ni a `main`.
+- **Decisión:** Mantener sin cambios y Justificar no cobertura.
+- **Cambio realizado:** Ninguno en código de producción ni en tests. Se han interpretado los resultados de JaCoCo y se ha documentado la decisión. Los controladores `Web` se registran como pendiente para futuras iteraciones (apartado 11).
+- **Motivo:**
+  - Las ramas de `PropertyService` están cubiertas al 100 % y los casos CP-01 a CP-07 protegen los criterios de aceptación de la HU-04 (válidos, inválidos y límite).
+  - `RentalplatformApplication.main` solo arranca Spring Boot y no contiene lógica propia; un test unitario no aportaría valor.
+  - El paquete `Web` no tiene requisitos ni casos de prueba definidos en el plan; añadir tests solo para subir el porcentaje no protegería ningún comportamiento relevante. Se valorará cuando se amplíen las funcionalidades.
+  - Se prioriza la capacidad real de detección de defectos y la calidad de las aserciones sobre el incremento artificial de la cobertura.
+- **Resultado tras repetir `test` / `verify`:** Sin cambios respecto a 10.1 y 10.2: 11 tests ejecutados, 0 fallos, 0 errores, BUILD SUCCESS y cobertura idéntica, al no haberse modificado código ni pruebas. *(Si repites los comandos hoy, indica la fecha de esta nueva ejecución.)*
+- **Relación con AI-02, si procede:**
+  La decisión de mantener las pruebas sin cambios y justificar las zonas no cubiertas queda documentada también en la ficha AI-02 del Hito 2. En ella se analizan los resultados de JaCoCo, la capacidad de detección de defectos de las pruebas y las decisiones técnicas adoptadas durante S7.
+- **Evidencia / enlace:** `target/site/jacoco/index.html`, [informe JaCoCo](docs/evidences/s7/jacoco_index.png), [AI-02](docs/testing/AI-02-hito-pruebas-verificacion.md) 
 ### 10.4 Sonar — S8 · Contexto para nuevas necesidades de prueba
 
 - Problemas o incidencias que sugieren añadir o revisar pruebas:
@@ -287,11 +291,11 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 | Pendiente / mejora | Motivo | Prioridad | Responsable | Estado |
 |---|---|---|---|---|
-| Implementar pruebas unitarias de PropertyService | Verificar las validaciones de HU-04 | Alta | Equipo Nexova | Pendiente |
-| Ejecutar pruebas con Maven | Comprobar que las pruebas funcionan correctamente | Alta | Equipo Nexova | Pendiente |
-| Realizar demostración verde-rojo-verde | Demostrar que una prueba detecta un defecto real | Alta | Equipo Nexova | Pendiente |
-| Revisar calidad de las pruebas JUnit | Detectar pruebas débiles o frágiles | Alta | Equipo Nexova | Pendiente |
-| Analizar cobertura con JaCoCo en S7 | Identificar comportamientos relevantes sin probar | Media | Equipo Nexova | Pendiente |
+| Implementar pruebas unitarias de PropertyService | Verificar las validaciones de HU-04 mediante los casos CP-01 a CP-07 | Alta | Equipo Nexova | Realizado |
+| Ejecutar pruebas con Maven | Comprobar que las pruebas funcionan correctamente y de forma reproducible | Alta | Equipo Nexova | Realizado |
+| Realizar demostración verde-rojo-verde | Demostrar que una prueba detecta un defecto real | Alta | Equipo Nexova | Realizado |
+| Revisar calidad de las pruebas JUnit | Detectar pruebas débiles o frágiles | Alta | Equipo Nexova | En revisión |
+| Analizar cobertura con JaCoCo en S7 | Identificar comportamientos relevantes sin probar y justificar las zonas no cubiertas | Media | Equipo Nexova | Realizado |
 | Analizar calidad con Sonar en S8 | Detectar problemas de calidad y nuevas necesidades de pruebas | Media | Equipo Nexova | Pendiente |
 
 El plan debe actualizarse cuando:
@@ -311,7 +315,7 @@ El plan debe actualizarse cuando:
 ## 12. Resumen del estado de pruebas
 
 - **Principales comportamientos protegidos:** Publicación de inmuebles con datos válidos y validación de los campos obligatorios (título y ciudad).
-- **Pruebas automatizadas relevantes:** Pruebas de integración existentes relacionadas con HU-04.
-- **Carencias actuales:** Pendiente de implementar y verificar las pruebas unitarias de PropertyService.
-- **Próxima prioridad de pruebas:** Implementar pruebas JUnit para los casos CP-01 a CP-07.
+- **Pruebas automatizadas relevantes:** 11 pruebas ejecutadas relacionadas con HU-04, incluyendo los casos CP-01 a CP-07 de PropertyService.
+- **Carencias actuales:** No existen tests directos de los controladores del paquete Web. Se mantiene pendiente valorar su incorporación cuando se definan requisitos y casos de prueba asociados.
+- **Próxima prioridad de pruebas:** Revisar la necesidad de incorporar pruebas de los controladores Web y continuar con el análisis de calidad mediante Sonar en S8.
 - **Estado general:** En progreso.
