@@ -530,27 +530,12 @@
         }
 
     </style>
+    <link rel="stylesheet" th:href="@{/css/nexova.css}">
 </head>
 
 <body>
 
-<header>
-
-    <a class="brand" href="/properties">
-        <div class="brand-icon">N</div>
-
-        <div class="brand-name">
-            Nexo<span>va</span>
-        </div>
-    </a>
-
-    <nav>
-        <a href="/">Inicio</a>
-        <a class="active" href="/properties">Inmuebles</a>
-        <a class="publish-nav" href="#publicar">Publicar inmueble</a>
-    </nav>
-
-</header>
+<header th:replace="~{fragments/layout :: header}"></header>
 
 
 <section class="hero">
@@ -580,7 +565,7 @@
 
     <!-- PUBLICAR -->
 
-    <section class="publish-card" id="publicar">
+    <section class="publish-card" id="publicar" th:unless="${isTenant}">
 
         <div class="card-heading">
 
@@ -725,6 +710,58 @@
             </div>
 
 
+            <!-- DATOS DE LA ESTANCIA -->
+
+            <div class="form-grid" style="margin-top: 20px;">
+
+                <div class="form-group">
+                    <label for="pricePerNight">Precio por noche (€)</label>
+                    <input type="number" id="pricePerNight" th:field="*{pricePerNight}"
+                           min="1" step="0.01" placeholder="Ej. 85">
+                </div>
+
+                <div class="form-group">
+                    <label for="maxGuests">Máximo de huéspedes</label>
+                    <input type="number" id="maxGuests" th:field="*{maxGuests}"
+                           min="1" placeholder="Ej. 4">
+                </div>
+
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label for="imageUrl">Imagen (dirección http/https, opcional)</label>
+                <input type="url" id="imageUrl" th:field="*{imageUrl}" placeholder="https://...">
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Tipo de reserva</label>
+                <label class="nx-chip" style="width: fit-content;">
+                    <input type="checkbox" th:field="*{instantBooking}">
+                    <span>Reserva inmediata (sin necesidad de que la confirme el propietario)</span>
+                </label>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Política de cancelación</label>
+                <div class="nx-chips">
+                    <label class="nx-chip" th:each="p : ${policyOptions}" th:title="${p.description}">
+                        <input type="radio" th:field="*{cancellationPolicy}" th:value="${p}">
+                        <span th:text="${p.label}">Flexible</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Comodidades</label>
+                <div class="nx-chips">
+                    <label class="nx-chip" th:each="a : ${amenityOptions}">
+                        <input type="checkbox" th:field="*{amenities}" th:value="${a}">
+                        <span th:text="${a.label}">Wifi</span>
+                    </label>
+                </div>
+            </div>
+
+
             <div class="form-footer">
 
                 <button
@@ -739,6 +776,66 @@
 
         </form>
 
+    </section>
+
+
+    <!-- BUSCADOR -->
+
+    <section class="nx-filters" id="buscar">
+        <h2>Buscar alojamiento</h2>
+        <p class="nx-msg error" th:if="${searchError != null}" th:text="${searchError}" role="alert"></p>
+
+        <form th:action="@{/properties}" method="get">
+            <div class="nx-row">
+                <div class="nx-field">
+                    <label for="f-city">Ciudad</label>
+                    <input type="text" id="f-city" name="city" th:value="${filters.city}" placeholder="Ej. Madrid">
+                </div>
+                <div class="nx-field">
+                    <label for="f-checkIn">Entrada</label>
+                    <input type="date" id="f-checkIn" name="checkIn" th:value="${filters.checkIn}">
+                </div>
+                <div class="nx-field">
+                    <label for="f-checkOut">Salida</label>
+                    <input type="date" id="f-checkOut" name="checkOut" th:value="${filters.checkOut}">
+                </div>
+                <div class="nx-field">
+                    <label for="f-guests">Huéspedes</label>
+                    <input type="number" id="f-guests" name="guests" min="1" th:value="${filters.guests}">
+                </div>
+                <div class="nx-field">
+                    <label for="f-type">Tipo</label>
+                    <select id="f-type" name="type">
+                        <option value="">Todos</option>
+                        <option value="PISO" th:selected="${filters.type == 'PISO'}">Piso</option>
+                        <option value="CASA" th:selected="${filters.type == 'CASA'}">Casa</option>
+                        <option value="PARCELA" th:selected="${filters.type == 'PARCELA'}">Parcela</option>
+                    </select>
+                </div>
+                <div class="nx-field">
+                    <label for="f-min">Precio mínimo (€)</label>
+                    <input type="number" id="f-min" name="minPrice" min="0" step="1" th:value="${filters.minPrice}">
+                </div>
+                <div class="nx-field">
+                    <label for="f-max">Precio máximo (€)</label>
+                    <input type="number" id="f-max" name="maxPrice" min="0" step="1" th:value="${filters.maxPrice}">
+                </div>
+            </div>
+
+            <div class="nx-chips">
+                <label class="nx-chip">
+                    <input type="checkbox" name="instantBooking" value="true" th:checked="${filters.instant}">
+                    <span>Reserva inmediata</span>
+                </label>
+                <label class="nx-chip" th:each="a : ${amenityOptions}">
+                    <input type="checkbox" name="amenities" th:value="${a}" th:checked="${selectedAmenities.contains(a)}">
+                    <span th:text="${a.label}">Wifi</span>
+                </label>
+            </div>
+
+            <button type="submit" class="nx-btn">Buscar</button>
+            <a th:href="@{/properties}" class="nx-btn secondary">Limpiar filtros</a>
+        </form>
     </section>
 
 
@@ -859,6 +956,16 @@
 
                     </div>
 
+
+                    <div class="nx-tags">
+                        <span class="nx-price" th:if="${property.pricePerNight != null}">
+                            <span th:text="${#numbers.formatDecimal(property.pricePerNight, 1, 'POINT', 2, 'COMMA')} + ' €'">85,00 €</span>
+                            <small>/ noche</small>
+                        </span>
+                        <span class="nx-tag" th:if="${property.maxGuests != null}"
+                              th:text="'Hasta ' + ${property.maxGuests} + ' huéspedes'">Hasta 4 huéspedes</span>
+                        <span class="nx-badge" th:if="${property.instantBooking}">Reserva inmediata</span>
+                    </div>
 
                     <div class="property-bottom">
 

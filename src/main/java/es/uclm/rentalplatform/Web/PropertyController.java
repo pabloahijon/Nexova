@@ -1,49 +1,131 @@
 package es.uclm.rentalplatform.Web;
 
-import es.uclm.rentalplatform.domain.Property;
-import es.uclm.rentalplatform.service.PropertyService;
+import java.math.BigDecimal;
+import java.security.Principal;
+import java.time.LocalDate;
+import java.util.EnumSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
+
+import es.uclm.rentalplatform.domain.Amenity;
+import es.uclm.rentalplatform.domain.CancellationPolicy;
+import es.uclm.rentalplatform.domain.Property;
+import es.uclm.rentalplatform.domain.User;
+import es.uclm.rentalplatform.service.PropertySearch;
+import es.uclm.rentalplatform.service.PropertyService;
+import es.uclm.rentalplatform.service.UserService;
 
 @Controller
-@RequestMapping("/properties")
 public class PropertyController {
 
     private final PropertyService propertyService;
+    private final UserService userService;
 
-    public PropertyController(PropertyService propertyService) {
+    public PropertyController(PropertyService propertyService, UserService userService) {
         this.propertyService = propertyService;
+        this.userService = userService;
     }
 
-    @GetMapping
-    public String listProperties(Model model) {
-        model.addAttribute("properties", propertyService.findAll());
+    /** El propietario y el id nunca se aceptan desde el formulario. */
+    @InitBinder("property")
+    public void initBinder(WebDataBinder binder) {
+        binder.setDisallowedFields("id", "owner", "owner.*");
+    }
+
+    @GetMapping("/properties")
+    public String listProperties(
+            @RequestParam(required = false) String city,
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate checkIn,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate checkOut,
+            @RequestParam(required = false) Integer guests,
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) Boolean instantBooking,
+            @RequestParam(required = false) List<Amenity> amenities,
+            Model model) {
+
+        Set<Amenity> selected = (amenities == null || amenities.isEmpty())
+                ? EnumSet.noneOf(Amenity.class) : EnumSet.copyOf(amenities);
+        boolean instantOnly = Boolean.TRUE.equals(instantBooking);
+
+        Map<String, Object> filters = new LinkedHashMap<>();
+        filters.put("city", city);
+        filters.put("type", type);
+        filters.put("checkIn", checkIn);
+        filters.put("checkOut", checkOut);
+        filters.put("guests", guests);
+        filters.put("minPrice", minPrice);
+        filters.put("maxPrice", maxPrice);
+        filters.put("instant", instantOnly);
+
+        populateFormOptions(model, filters, selected);
         model.addAttribute("property", new Property());
+        try {
+            model.addAttribute("properties", propertyService.search(
+                    new PropertySearch(city, type, checkIn, checkOut, guests, minPrice, maxPrice, instantOnly, selected)));
+        } catch (IllegalArgumentException exception) {
+            model.addAttribute("searchError", exception.getMessage());
+            model.addAttribute("properties", propertyService.findAll());
+        }
         return "properties";
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/properties/{id}")
     public String viewPropertyDetail(@PathVariable Long id, Model model) {
         Property property = propertyService.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Inmueble no encontrado"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Inmueble no encontrado"));
         model.addAttribute("property", property);
         return "property-detail";
     }
 
-    @PostMapping
-    public String createProperty(@ModelAttribute("property") Property property, Model model) {
+    @PostMapping("/properties")
+    public String createProperty(@ModelAttribute("property") Property property, Principal principal, Model model) {
         try {
-            propertyService.save(property);
+            if (principal != null) {
+                User owner = userService.findByEmail(principal.getName()).orElse(null);
+                propertyService.publish(property, owner);
+            } else {
+                propertyService.save(property);
+            }
         } catch (IllegalArgumentException exception) {
             model.addAttribute("publicationError", exception.getMessage());
+            populateFormOptions(model, new LinkedHashMap<>(), EnumSet.noneOf(Amenity.class));
             model.addAttribute("properties", propertyService.findAll());
             return "properties";
         }
         return "redirect:/properties";
+    }
+
+    @GetMapping("/owner/properties")
+    public String ownerProperties(Principal principal, Model model) {
+        model.addAttribute("properties", propertyService.findByOwnerEmail(principal.getName()));
+        return "owner-properties";
+    }
+
+    private static final List<String> FILTER_KEYS =
+        List.of("city", "type", "checkIn", "checkOut", "guests", "minPrice", "maxPrice", "instant");
+
+    private void populateFormOptions(Model model, Map<String, Object> filters, Set<Amenity> selected) {
+        FILTER_KEYS.forEach(k -> filters.putIfAbsent(k, null));   // <- añade esta línea
+        model.addAttribute("filters", filters);
+        model.addAttribute("selectedAmenities", selected);
+        model.addAttribute("amenityOptions", Amenity.values());
+        model.addAttribute("policyOptions", CancellationPolicy.values());
     }
 }
