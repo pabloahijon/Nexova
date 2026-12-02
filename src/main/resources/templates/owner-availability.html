@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexova | Disponibilidad</title>
+    <link rel="stylesheet" th:href="@{/css/nexova.css}">
+</head>
+<body class="nx">
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<section th:replace="~{fragments/layout :: hero('Propietario', 'Gestiona la', 'disponibilidad.', 'Bloquea las fechas en las que no ofreces tu alojamiento. El resto del tiempo está disponible.')}"></section>
+
+<main>
+    <div class="nx-list-header">
+        <div>
+            <h2 th:text="${property.title}">Título del alojamiento</h2>
+            <p th:text="${property.city}">Ciudad</p>
+        </div>
+        <a class="nx-btn secondary" th:href="@{/owner/properties}">← Mis propiedades</a>
+    </div>
+
+    <div class="nx-msg error" th:if="${error}" th:text="${error}" role="alert">Error</div>
+    <div class="nx-msg success" th:if="${success}" th:text="${success}" role="status">Hecho</div>
+
+    <section class="nx-card">
+        <div class="nx-card-head">
+            <div>
+                <h2>Bloquear fechas</h2>
+                <p>Ambos días quedan incluidos. Los huéspedes no podrán reservar ni encontrarán el alojamiento en una búsqueda que coincida con este periodo.</p>
+            </div>
+            <span class="nx-step">Nuevo bloqueo</span>
+        </div>
+        <form th:action="@{/owner/properties/{id}/availability(id=${property.id})}" method="post">
+            <div class="nx-field">
+                <label for="startDate">Desde</label>
+                <input type="date" id="startDate" name="startDate" th:min="${today}" required>
+            </div>
+            <div class="nx-field">
+                <label for="endDate">Hasta</label>
+                <input type="date" id="endDate" name="endDate" th:min="${today}" required>
+            </div>
+            <div class="nx-field">
+                <label for="reason">Motivo (opcional)</label>
+                <input type="text" id="reason" name="reason" maxlength="120" placeholder="Vacaciones, obras, uso personal…">
+            </div>
+            <button type="submit" class="nx-btn">Bloquear periodo</button>
+        </form>
+    </section>
+
+    <div class="nx-empty" th:if="${#lists.isEmpty(periods)}" style="margin-top: 24px;">
+        <span class="icon">✅</span>
+        <strong>Sin periodos bloqueados.</strong>
+        Tu alojamiento está disponible todos los días (salvo los de reservas ya aceptadas).
+    </div>
+
+    <section class="nx-card" style="padding: 8px 18px; margin-top: 24px;" th:unless="${#lists.isEmpty(periods)}">
+        <div class="nx-tablewrap">
+            <table class="nx-table">
+                <thead>
+                    <tr><th>Desde</th><th>Hasta</th><th>Motivo</th><th></th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${periods}">
+                        <td th:text="${p.startDate}">2026-12-01</td>
+                        <td th:text="${p.endDate}">2026-12-10</td>
+                        <td th:text="${p.reason != null ? p.reason : '—'}">Vacaciones</td>
+                        <td>
+                            <form th:action="@{/owner/properties/{id}/availability/{pid}/delete(id=${property.id},pid=${p.id})}"
+                                  method="post" onsubmit="return confirm('¿Volver a abrir estas fechas?');">
+                                <button type="submit" class="nx-btn danger small">Desbloquear</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
