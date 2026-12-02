@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexova | Mis propiedades</title>
+    <link rel="stylesheet" th:href="@{/css/nexova.css}">
+</head>
+<body class="nx">
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<section th:replace="~{fragments/layout :: hero('Propietario', 'Mis', 'propiedades.', 'Los alojamientos que has publicado en Nexova.')}"></section>
+
+<main>
+    <div class="nx-msg error" th:if="${error}" th:text="${error}">Error</div>
+    <div class="nx-list-header">
+        <div>
+            <h2>Alojamientos publicados</h2>
+            <p>Gestiona y consulta tus anuncios.</p>
+        </div>
+        <a class="nx-btn" th:href="@{/properties#publicar}">+ Publicar alojamiento</a>
+    </div>
+
+    <div class="nx-empty" th:if="${#lists.isEmpty(properties)}">
+        <span class="icon">🏠</span>
+        <strong>Todavía no has publicado ningún alojamiento.</strong>
+        Publica el primero desde el botón superior.
+    </div>
+
+    <div class="nx-grid" th:unless="${#lists.isEmpty(properties)}">
+<article class="nx-prop" th:each="p : ${properties}">
+    <div class="visual">
+        <img th:if="${p.imageUrl != null}" th:src="${p.imageUrl}" th:alt="${p.title}">
+        <div class="big" th:if="${p.imageUrl == null}">🏠</div>
+    </div>
+    <div class="body">
+        <h3 th:text="${p.title}">Título</h3>
+        <span class="meta" th:text="${p.city}">Ciudad</span>
+        <div class="nx-tags">
+            <span class="nx-tag" th:if="${p.maxGuests != null}" th:text="'Hasta ' + ${p.maxGuests} + ' huéspedes'">Hasta 4 huéspedes</span>
+            <span class="nx-badge" th:if="${p.instantBooking}">Reserva inmediata</span>
+        </div>
+        <div class="foot">
+            <span class="nx-price" th:if="${p.pricePerNight != null}">
+                <span th:text="${#numbers.formatDecimal(p.pricePerNight, 1, 'POINT', 2, 'COMMA')} + ' €'">85,00 €</span>
+                <small>/ noche</small>
+            </span>
+            <a class="nx-btn secondary small" th:href="@{/properties/{id}(id=${p.id})}">Ver anuncio</a>
+            <a class="nx-btn small" th:href="@{/owner/properties/{id}/availability(id=${p.id})}">Disponibilidad</a>
+        </div>
+    </div>
+</article>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
