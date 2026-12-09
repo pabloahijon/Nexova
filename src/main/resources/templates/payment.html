@@ -29,7 +29,7 @@
                 <strong class="nx-price" th:text="${#numbers.formatDecimal(reservation.totalPrice, 1, 'POINT', 2, 'COMMA')} + ' €'">340,00 €</strong></div>
         </div>
         <p class="nx-policy" th:if="${reservation.property.cancellationPolicy != null}"
-           th:text="'Cancelación ' + ${reservation.property.cancellationPolicy.label} + ': ' + ${reservation.property.cancellationPolicy.description}">Política</p>
+           th:text="'Cancelación ' + ${reservation.property.cancellationPolicy.label} + ': ' + ${reservation.property.cancellationPolicy.description}">Política de Cancelación</p>
 
         <p class="nx-msg info" style="margin-top: 20px;">Pago simulado: no se solicitan ni se guardan datos de tarjeta, solo el método elegido.</p>
 
