@@ -280,3 +280,91 @@ El análisis ha identificado 14 Code Smells y un Security Hotspot, distribuidos 
 La deuda técnica estimada por SonarQube para los Code Smells es de 2 horas y 13 minutos.
 Se propone prestar especial atención a la complejidad cognitiva de PropertyService y a la revisión del Security Hotspot de UserService.
 Las prioridades y acciones propuestas deberán ser revisadas y aprobadas por el equipo antes de realizar modificaciones en el código.
+
+## 6. Diagnóstico humano previo a la intervención con IA
+
+### Incidencia seleccionada: INC-01
+
+- **Regla:** java:S3776.
+- **Archivo:** PropertyService.java.
+- **Método:** search().
+- **Complejidad cognitiva actual:** 16.
+- **Límite establecido:** 15.
+
+### Causa del problema
+
+El método search() concentra la validación de las fechas de búsqueda y el filtrado de alojamientos mediante múltiples condiciones lógicas.
+
+### Impacto
+
+La concentración de responsabilidades dificulta la comprensión y el mantenimiento del método, especialmente ante futuras modificaciones de los criterios de búsqueda.
+
+No se ha identificado un defecto funcional asociado directamente a esta incidencia.
+
+### Propuesta humana inicial
+
+Extraer la validación de las fechas a un método privado independiente, manteniendo los filtros de búsqueda y el comportamiento funcional existente.
+
+### Riesgos
+
+- Alterar las validaciones de las fechas.
+- Modificar involuntariamente los resultados de búsqueda.
+- Cambiar las excepciones o sus mensajes.
+
+### Verificación prevista
+
+- Comprobar las validaciones de fechas.
+- Comprobar los filtros de búsqueda y disponibilidad.
+- Ejecutar las pruebas automatizadas mediante Maven.
+- Realizar un nuevo análisis de SonarQube.
+- Comparar los resultados con la línea base de S8.
+
+### Justificación de la selección
+
+Se selecciona esta incidencia como candidata para el Hito 3 porque afecta a una funcionalidad relevante de Nexova.
+
+## 7. Análisis asistido por IA
+
+### Incidencia analizada
+
+INC-01 — Complejidad cognitiva del método search() de PropertyService.java.
+
+### Propuesta del agente
+
+El agente ha aplicado la skill Software quality analysis definida en AGENTS.md.
+
+Su propuesta consiste en extraer la validación de fechas a un método privado independiente, conservando el
+comportamiento funcional existente.
+
+Estima una reducción de la complejidad cognitiva de search() de 16 a 11 puntos, pendiente de verificar
+mediante un nuevo análisis de SonarQube.
+
+También propone ampliar las pruebas de regresión para comprobar las fechas, los filtros de búsqueda y la
+disponibilidad de los alojamientos.
+
+### Comparación con el diagnóstico humano
+
+La propuesta del agente coincide con el diagnóstico humano inicial y aporta una identificación más detallada
+de los riesgos y las pruebas de regresión necesarias.
+
+### Decisión humana propuesta
+
+Aceptar la propuesta del agente y seleccionar INC-01 como candidata para el Hito 3, pendiente de aprobación por el equipo.
+Se prioriza una refactorización acotada frente a una reestructuración completa del método.
+
+### Justificación
+
+La intervención permite mejorar la mantenibilidad de una funcionalidad relevante sin introducir nuevos
+requisitos ni modificar su comportamiento.
+
+### Evidencia
+
+- [Análisis del agente de IA - Parte 1](../evidences/s8/analisis_ia_complejidad_cognitiva_1.png).
+- [Análisis del agente de IA - Parte 2](../evidences/s8/analisis_ia_complejidad_cognitiva_2.png).
+- [Análisis del agente de IA - Parte 3](../evidences/s8/analisis_ia_complejidad_cognitiva_3.png).
+- [Análisis del agente de IA - Parte 4](../evidences/s8/analisis_ia_complejidad_cognitiva_4.png).
+
+### Resultado
+
+Análisis completado. No se ha modificado el código de producción.
+La refactorización y su verificación quedan pendientes de la intervención correspondiente.

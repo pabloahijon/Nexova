@@ -165,6 +165,52 @@ La demostración verde-rojo-verde permitió comprobar que la prueba CP-04 detect
 
 La IA se utilizó como herramienta de apoyo. La ejecución de los comandos, la comprobación de resultados y las decisiones sobre los cambios se realizaron mediante intervención humana.
 
+## S8 – Análisis de calidad con IA agéntica
+
+### Objetivo
+
+Analizar una incidencia detectada por SonarQube y valorar una posible intervención de mejora de la mantenibilidad del código de Nexova.
+
+### Plan humano previo
+
+Se revisaron los resultados de SonarQube y se registraron y priorizaron las incidencias detectadas.
+
+Se seleccionó INC-01 (java:S3776), relativa a la complejidad cognitiva del método search() de PropertyService.java, como posible candidata para el Hito 3.
+
+La propuesta humana inicial consistió en extraer la validación de fechas a un método privado independiente.
+
+### Uso de la IA
+
+Se utilizó el agente de IA de Visual Studio Code aplicando la skill Software quality analysis definida en AGENTS.md.
+
+Se solicitó un análisis de la regla, su impacto, las alternativas de tratamiento, los riesgos y las pruebas de regresión necesarias, sin permitir modificaciones en los archivos.
+
+### Evaluación de la propuesta
+
+La propuesta del agente coincidió con el diagnóstico humano inicial y aportó una descripción más detallada de los riesgos y las pruebas de regresión.
+
+El agente estimó una reducción de la complejidad cognitiva de 16 a 11 puntos, pendiente de verificar mediante SonarQube.
+
+### Decisión humana
+
+Se propone aceptar la intervención planteada por el agente y seleccionar INC-01 como candidata para el Hito 3, pendiente de aprobación por el equipo.
+
+### Verificación y resultado
+
+Se revisó la respuesta del agente y se comparó con el diagnóstico humano previo.
+
+No se realizaron modificaciones en el código de producción. La refactorización, las pruebas de
+regresión y el nuevo análisis de SonarQube quedan pendientes.
+
+### Evidencias
+
+- [Plan de Calidad](docs/quality/QUALITY_PLAN.md).
+- [Registro de incidencias](docs/quality/QUALITY_ISSUES.md).
+- [Respuesta del agente - Parte 1](docs/evidences/s8/analisis_ia_complejidad_cognitiva_1.png).
+- [Respuesta del agente - Parte 2](docs/evidences/s8/analisis_ia_complejidad_cognitiva_2.png).
+- [Respuesta del agente - Parte 3](docs/evidences/s8/analisis_ia_complejidad_cognitiva_3.png).
+- [Respuesta del agente - Parte 4](docs/evidences/s8/analisis_ia_complejidad_cognitiva_4.png).
+
 ## Seguimiento del uso de IA
 
 Los futuros usos relevantes de inteligencia artificial se documentarán indicando:
