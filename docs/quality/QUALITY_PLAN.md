@@ -340,3 +340,166 @@ El análisis realizado mediante SonarQube durante la sesión S8 ha permitido ide
 Las acciones prioritarias son mejorar la cobertura de las pruebas, analizar las incidencias detectadas y seleccionar un candidato adecuado para el Hito 3, garantizando que las mejoras no alteren el comportamiento funcional de la aplicación.
 
 ---
+## 11. Línea base de calidad de SonarQube
+
+### 11.1. Identificación del análisis
+
+- **Proyecto:** Nexova.
+- **Fecha del análisis:** 09/12/2026.
+- **Sesión:** S8.
+- **Commit analizado:** `812203f`.
+- **Rama de referencia:** `main`.
+- **Rama de trabajo:** `quality/sesion8-gestion-calidad`.
+- **Versión del proyecto:** 0.0.1
+- **Quality Gate:** PlayTime-Code-Gate.
+- **Resultado del Quality Gate:** FAILED.
+
+El análisis se ha realizado sobre una versión actualizada del proyecto, después de comprobar que la aplicación compila y que todas las pruebas automatizadas se ejecutan
+correctamente.
+
+### 11.2. Verificación previa al análisis
+
+Antes de realizar el análisis de SonarQube se ejecutaron los siguientes comandos:
+
+    .\mvnw.cmd clean verify
+    .\mvnw.cmd sonar:sonar
+
+La ejecución de Maven obtuvo los siguientes resultados:
+
+| Métrica | Resultado |
+|---|---|
+| Pruebas ejecutadas | 11 |
+| Pruebas superadas | 11 |
+| Fallos | 0 |
+| Errores | 0 |
+| Pruebas omitidas | 0 |
+| Clases analizadas por JaCoCo | 19 |
+| Generación del informe XML de JaCoCo | Correcta |
+| Resultado de la construcción | BUILD SUCCESS |
+
+### 11.3. Métricas del código completo (Overall Code)
+
+| Métrica | Resultado |
+|---|---|
+| Vulnerabilidades abiertas | 0 |
+| Calificación de seguridad | A |
+| Bugs abiertos | 0 |
+| Calificación de fiabilidad | A |
+| Code Smells | 14 |
+| Calificación de mantenibilidad | A |
+| Cobertura global | 40,9 % |
+| Cobertura global de condiciones | 19,2 % |
+| Duplicación de código | 0,0 % |
+| Deuda técnica estimada | 2 horas y 13 minutos |
+| Ratio de deuda técnica | 0,5 % |
+| Security Hotspots | 1 |
+| Security Hotspots revisados | 0,0 % |
+| Calificación de revisión de seguridad | E |
+
+### 11.4. Métricas del código nuevo (New Code)
+
+| Métrica | Resultado |
+|---|---|
+| Nuevas incidencias | 2 |
+| Code Smells | 2 |
+| Cobertura del código nuevo | 34,5 % |
+| Duplicación de código nuevo | 0,0 % |
+| Deuda técnica estimada | 20 minutos |
+| Ratio de deuda técnica | 0,0 % |
+| Calificación de mantenibilidad | A |
+
+### 11.5. Valoración inicial
+
+Los resultados muestran que Nexova presenta una calificación favorable en fiabilidad, seguridad y mantenibilidad, sin bugs ni vulnerabilidades abiertas detectadas por SonarQube.
+
+Sin embargo, existen problemas relacionados con la cobertura de las pruebas y las incidencias de mantenibilidad que impiden superar el Quality Gate.
+
+Además, se ha identificado un Security Hotspot que requiere una revisión específica para determinar si representa un riesgo real para la aplicación.
+
+Estos resultados constituyen la línea base de referencia para evaluar las futuras mejoras de calidad del proyecto.
+
+### 11.6. Evidencias del análisis
+
+- [Baseline del código nuevo](../evidences/s8/baseline_new_code.png).
+- [Baseline del código completo](../evidences/s8/baseline_overall_code.png).
+- [Métricas de mantenibilidad](../evidences/s8/baseline_maintainability.png).
+- [Security Hotspot detectado](../evidences/s8/security_hotspot.png).
+
+---
+## 12. Interpretación del Quality Gate
+
+El análisis realizado el 09/12/2026 ha obtenido un resultado FAILED en el Quality Gate PlayTime-Code-Gate debido al incumplimiento de cuatro condiciones.
+
+### 12.1. Condiciones incumplidas
+
+| Condición | Resultado obtenido | Umbral exigido | Estado |
+|---|---|---|---|
+| Cobertura del código nuevo | 34,5 % | >= 60 % | Incumplida |
+| Nuevas incidencias | 2 | 0 | Incumplida |
+| Cobertura global de condiciones | 19,2 % | >= 60 % | Incumplida |
+| Code Smells totales | 14 | <= 10 | Incumplida |
+
+### 12.2. Análisis de las condiciones
+
+#### Cobertura del código nuevo
+
+La cobertura obtenida es del 34,5 %, inferior al mínimo del 60 % establecido por el Quality Gate.
+
+Esto indica que una parte importante del código incorporado recientemente no está siendo ejecutada por las pruebas automatizadas.
+
+Acción propuesta: incorporar pruebas sobre las nuevas funcionalidades, incluyendo casos válidos, inválidos y casos límite.
+
+#### Nuevas incidencias
+
+Se han detectado dos incidencias en el código nuevo, cuando el Quality Gate exige que no se introduzcan nuevas incidencias.
+
+Acción propuesta: analizar las reglas asociadas, evaluar su impacto y determinar el tratamiento adecuado.
+
+#### Cobertura global de condiciones
+
+La cobertura global de condiciones es del 19,2 %, inferior al mínimo exigido del 60 %.
+
+Esto indica que las pruebas no ejercitan suficientemente los distintos resultados de las condiciones presentes en el código.
+
+Acción propuesta: ampliar las pruebas para cubrir las diferentes alternativas de ejecución, especialmente en validaciones y lógica de negocio.
+
+#### Code Smells totales
+
+SonarQube ha detectado 14 Code Smells, superando el máximo permitido de 10.
+
+Estas incidencias representan aspectos mejorables relacionados con la mantenibilidad del código.
+
+Acción propuesta: analizar y priorizar las incidencias, seleccionando aquellas cuya corrección aporte un beneficio real al proyecto.
+
+### 12.3. Decisión inicial
+
+El incumplimiento del Quality Gate no implica que la aplicación no funcione correctamente, ya que las 11 pruebas automatizadas existentes se ejecutan sin fallos ni errores.
+
+Sin embargo, los resultados muestran que existen aspectos de calidad que deben mejorarse.
+
+Se propone priorizar la mejora de la cobertura, el análisis de las incidencias de mantenibilidad y la revisión del Security Hotspot detectado.
+
+No se realizarán modificaciones únicamente para mejorar las métricas de SonarQube. Las decisiones deberán estar justificadas por su impacto real sobre el proyecto.
+
+### 12.4. Verificación de las mejoras
+
+Después de realizar las acciones de mejora se deberá:
+
+1. Ejecutar nuevamente las pruebas automatizadas.
+2. Comprobar que la construcción finaliza correctamente.
+3. Generar el informe actualizado de JaCoCo.
+4. Ejecutar un nuevo análisis de SonarQube.
+5. Comparar los resultados con la línea base de la S8.
+6. Registrar las mejoras y las incidencias pendientes.
+7. Actualizar el Plan de Calidad.
+
+---
+## 13. Registro y priorización de incidencias
+
+Las incidencias detectadas durante el análisis de SonarQube se han documentado en el siguiente registro:
+
+[Registro de incidencias de calidad](QUALITY_ISSUES.md).
+
+El registro incluye las reglas afectadas, los problemas detectados, su impacto, las prioridades propuestas, las posibles acciones de mejora, las decisiones, las evidencias y los resultados.
+Se han registrado los 14 Code Smells y el Security Hotspot identificados en la línea base de la sesión S8.
+Las decisiones y los resultados se actualizarán conforme se aprueben y verifiquen las intervenciones.
