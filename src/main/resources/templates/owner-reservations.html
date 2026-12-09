@@ -27,7 +27,7 @@
     <div class="nx-empty" th:if="${#lists.isEmpty(reservations)}">
         <span class="icon">📭</span>
         <strong>Todavía no has recibido reservas.</strong>
-        Aparecerán aquí cuando un inquilino reserve uno de tus alojamientos.
+        Aparecerán aquí cuando algún inquilino reserve uno de tus alojamientos.
     </div>
 
     <section class="nx-card" style="padding: 8px 18px;" th:unless="${#lists.isEmpty(reservations)}">
