@@ -1,14 +1,18 @@
-# Plan de Calidad — Versión inicial
+# Plan de Calidad — Nexova
 
-> **Objetivo:** definir de forma preliminar qué entendemos por calidad en el proyecto, qué problemas, limitaciones y deuda técnica conocemos y qué acciones se irán realizando durante su evolución.
+> **Objetivo:** definir qué entendemos por calidad en el proyecto,
+> identificar los problemas, limitaciones y deuda técnica conocidos
+> y planificar las acciones de mejora.
 
-Esta versión inicial se prepara antes de la entrega intermedia con carácter formativo. **El Plan de Calidad se evaluará íntegramente en la entrega final**, una vez incorporadas las evidencias de Sonar y la evolución del proyecto.
+Esta versión incorpora los resultados del análisis de SonarQube realizado durante la sesión S8, la línea base de calidad, la priorización de incidencias y la preparación del Hito 3.
+
+El Plan de Calidad se actualizará conforme evolucione el proyecto y se evaluará íntegramente en la entrega final.
 
 ## 1. Identificación
 
 - **Equipo / empresa:** Nexova (Grupo 05).
 - **Fecha:** 09/12/2026.
-- **Versión del documento:** 0.1
+- **Versión del documento:** 0.2
 - **Responsable de mantener el plan:** Pendiente de confirmar por el equipo.
 - **Sprint actual del equipo:** Sprint 5 - Gestión de Reservas y Pagos.
 
@@ -503,3 +507,35 @@ Las incidencias detectadas durante el análisis de SonarQube se han documentado 
 El registro incluye las reglas afectadas, los problemas detectados, su impacto, las prioridades propuestas, las posibles acciones de mejora, las decisiones, las evidencias y los resultados.
 Se han registrado los 14 Code Smells y el Security Hotspot identificados en la línea base de la sesión S8.
 Las decisiones y los resultados se actualizarán conforme se aprueben y verifiquen las intervenciones.
+
+## 14. Preparación del Hito 3
+
+### Incidencia candidata
+
+INC-01 — Complejidad cognitiva del método search() de PropertyService.java (java:S3776).
+
+### Intervención propuesta
+
+Extraer la validación de fechas a un método privado independiente, manteniendo el comportamiento funcional y los filtros de búsqueda existentes.
+
+### Objetivo de calidad
+
+Reducir la complejidad cognitiva del método hasta situarla dentro del límite establecido por SonarQube y mejorar la separación de responsabilidades.
+
+### Criterios de aceptación
+
+- Mantener el comportamiento funcional existente.
+- Conservar las validaciones y los mensajes de error.
+- Incorporar pruebas de regresión de búsqueda.
+- Superar las pruebas automatizadas mediante Maven.
+- Verificar la resolución de INC-01 mediante SonarQube.
+- Comparar los resultados con la línea base de S8.
+
+### Planificación
+
+- Sesión prevista: S9.
+- Responsable: equipo nexova.
+- Estado: propuesta pendiente de aprobación.
+- Referencia: [Registro de incidencias](QUALITY_ISSUES.md).
+
+La intervención se realizará en una rama independiente y será revisada antes de su integración en main.

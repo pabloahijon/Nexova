@@ -11,6 +11,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.util.List;
 import org.springframework.web.context.WebApplicationContext;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -76,6 +79,20 @@ class PropertyPublicationTests {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Anuncio de prueba")))
                 .andExpect(content().string(containsString("Cuenca")));
+    }
+
+    @Test
+    void invalidSearchDatesShowErrorAndKeepFullListing() throws Exception {
+        service.save(new Property("Piso en Cuenca", "Cuenca", "PISO", null));
+        service.save(new Property("Casa en Toledo", "Toledo", "CASA", null));
+        List<Property> listadoCompleto = repository.findAll();
+
+        mvc.perform(get("/properties").param("city", "Cuenca")
+                        .param("checkIn", LocalDate.now().plusDays(1).toString()))
+                .andExpect(status().isOk())
+                .andExpect(view().name("properties"))
+                .andExpect(model().attribute("searchError", "Indica tanto la fecha de entrada como la de salida."))
+                .andExpect(model().attribute("properties", listadoCompleto));
     }
 
     @Test
