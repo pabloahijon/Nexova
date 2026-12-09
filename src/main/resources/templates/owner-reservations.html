@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexova | Solicitudes de reserva</title>
+    <link rel="stylesheet" th:href="@{/css/nexova.css}">
+</head>
+<body class="nx">
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<section th:replace="~{fragments/layout :: hero('Propietario', 'Solicitudes de', 'reserva.', 'Confirma o rechaza las reservas de tus alojamientos.')}"></section>
+
+<main>
+    <p th:if="${success != null}" th:text="${success}" class="nx-msg success" role="status"></p>
+    <p th:if="${error != null}" th:text="${error}" class="nx-msg error" role="alert"></p>
+
+    <div class="nx-list-header">
+        <div>
+            <h2>Reservas recibidas</h2>
+            <p>Las solicitudes pendientes necesitan tu confirmación.</p>
+        </div>
+        <span class="nx-counter" th:text="${#lists.size(reservations)} + ' reservas'">0 reservas</span>
+    </div>
+
+    <div class="nx-empty" th:if="${#lists.isEmpty(reservations)}">
+        <span class="icon">📭</span>
+        <strong>Todavía no has recibido reservas.</strong>
+        Aparecerán aquí cuando un inquilino reserve uno de tus alojamientos.
+    </div>
+
+    <section class="nx-card" style="padding: 8px 18px;" th:unless="${#lists.isEmpty(reservations)}">
+        <div class="nx-tablewrap">
+            <table class="nx-table">
+                <thead>
+                    <tr><th>Alojamiento</th><th>Inquilino</th><th>Fechas</th><th>Huésp.</th><th>Total</th><th>Estado</th><th></th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${reservations}">
+                        <td><strong th:text="${r.property.title}">Título</strong></td>
+                        <td><span th:text="${r.tenant.name}">Nombre</span><br><small th:text="${r.tenant.email}">correo</small></td>
+                        <td th:text="${r.checkIn} + ' → ' + ${r.checkOut}">2026-12-01 → 2026-12-05</td>
+                        <td th:text="${r.guests}">2</td>
+                        <td><strong th:text="${#numbers.formatDecimal(r.totalPrice, 1, 'POINT', 2, 'COMMA')} + ' €'">340,00 €</strong></td>
+                        <td>
+                            <span class="nx-badge" th:classappend="${r.status.name()}" th:text="${r.status.label}">Pendiente</span>
+                            <span th:if="${r.paid}"> · Pagada</span>
+                        </td>
+                        <td>
+                            <div class="nx-actions" th:if="${r.status.name() == 'PENDING'}">
+                                <form th:action="@{/owner/reservations/{id}/confirm(id=${r.id})}" method="post">
+                                    <button type="submit" class="nx-btn small">Confirmar</button>
+                                </form>
+                                <form th:action="@{/owner/reservations/{id}/reject(id=${r.id})}" method="post">
+                                    <button type="submit" class="nx-btn danger small">Rechazar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
