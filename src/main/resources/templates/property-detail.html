@@ -42,6 +42,10 @@
                     <span class="nx-tag" th:if="${property.owner != null}"
                           th:text="'Anfitrión: ' + ${property.owner.name}">Anfitrión</span>
                 </div>
+                <form th:if="${currentUser != null}" th:action="@{/wishlist/{id}/toggle(id=${property.id})}" method="post">
+                    <button type="submit" class="nx-btn secondary small"
+                            th:text="${favorite} ? '♥ Quitar de favoritos' : '♡ Guardar en favoritos'">Favoritos</button>
+                </form>
             </div>
 
             <section class="nx-card" style="margin-top: 22px;">
