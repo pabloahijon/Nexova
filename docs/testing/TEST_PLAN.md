@@ -298,8 +298,8 @@ En Linux:
 .\mvnw.cmd verify
 ```
 
-- ![Resultado de `test`:](docs/evidences/s7/Resultado_defecto_test.png)
-- ![Resultado de `verify`:](docs/evidences/s7/Resultado_defecto_verify.png)  
+- ![Resultado de `test`:](../evidences/s7/Resultado_defecto_test.png)
+- ![Resultado de `verify`:](../evidences/s7/Resultado_defecto_verify.png)  
 - **Número de tests ejecutados:**  11
 - **Fallos o errores relevantes:**  0
 - **Informe Surefire revisado:** `target/surefire-reports/`  
@@ -340,7 +340,7 @@ En Linux:
 - **Resultado tras repetir `test` / `verify`:** Sin cambios respecto a 10.1 y 10.2: 11 tests ejecutados, 0 fallos, 0 errores, BUILD SUCCESS y cobertura idéntica, al no haberse modificado código ni pruebas. *(Si repites los comandos hoy, indica la fecha de esta nueva ejecución.)*
 - **Relación con AI-02, si procede:**
   La decisión de mantener las pruebas sin cambios y justificar las zonas no cubiertas queda documentada también en la ficha AI-02 del Hito 2. En ella se analizan los resultados de JaCoCo, la capacidad de detección de defectos de las pruebas y las decisiones técnicas adoptadas durante S7.
-- **Evidencia / enlace:** `target/site/jacoco/index.html`, [informe JaCoCo](docs/evidences/s7/jacoco_index.png), [AI-02](docs/testing/AI-02-hito-pruebas-verificacion.md) 
+- **Evidencia / enlace:** `target/site/jacoco/index.html`, [informe JaCoCo](../evidences/s7/jacoco_index.png), [AI-02](../ai/AI-02-hito-pruebas-verificacion.md) 
 
 ### 10.4 Sonar — S8 · Contexto para nuevas necesidades de prueba
 
