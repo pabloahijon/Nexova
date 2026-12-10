@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexova | Pago de la reserva</title>
+    <link rel="stylesheet" th:href="@{/css/nexova.css}">
+</head>
+<body class="nx">
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<section th:replace="~{fragments/layout :: hero('Pago', 'Confirma y', 'paga tu reserva.', 'Revisa los datos de la estancia y elige un método de pago.')}"></section>
+
+<main class="narrow">
+    <section class="nx-card">
+        <div class="nx-card-head">
+            <div>
+                <h2 th:text="${reservation.property.title}">Título del alojamiento</h2>
+                <p th:text="${reservation.property.city}">Ciudad</p>
+            </div>
+            <span class="nx-step">Pago</span>
+        </div>
+
+        <div class="nx-summary">
+            <div><span>Fechas</span><strong th:text="${reservation.checkIn} + ' → ' + ${reservation.checkOut}">fechas</strong></div>
+            <div><span>Huéspedes</span><strong th:text="${reservation.guests}">2</strong></div>
+            <div><span>Total a pagar</span>
+                <strong class="nx-price" th:text="${#numbers.formatDecimal(reservation.totalPrice, 1, 'POINT', 2, 'COMMA')} + ' €'">340,00 €</strong></div>
+        </div>
+        <p class="nx-policy" th:if="${reservation.property.cancellationPolicy != null}"
+           th:text="'Cancelación ' + ${reservation.property.cancellationPolicy.label} + ': ' + ${reservation.property.cancellationPolicy.description}">Política de Cancelación</p>
+
+        <p class="nx-msg info" style="margin-top: 20px;">Pago simulado: no se solicitan ni se guardan datos de tarjeta, solo el método elegido.</p>
+
+        <form th:action="@{/reservations/{id}/payment(id=${reservation.id})}" method="post">
+            <div class="nx-field">
+                <label>Método de pago</label>
+                <div class="nx-chips">
+                    <label class="nx-chip" th:each="m : ${methods}">
+                        <input type="radio" name="method" th:value="${m}" required>
+                        <span th:text="${m.label}">Tarjeta de crédito</span>
+                    </label>
+                </div>
+            </div>
+            <div class="nx-actions" style="margin-top: 24px;">
+                <button type="submit" class="nx-btn">Pagar ahora →</button>
+                <a class="nx-btn secondary" th:href="@{/reservations}">Volver</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

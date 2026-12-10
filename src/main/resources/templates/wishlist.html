@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexova | Favoritos</title>
+    <link rel="stylesheet" th:href="@{/css/nexova.css}">
+</head>
+<body class="nx">
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<section th:replace="~{fragments/layout :: hero('Inquilino', 'Mi lista de', 'deseos.', 'Alojamientos que has guardado para más tarde.')}"></section>
+
+<main>
+    <div class="nx-list-header">
+        <div>
+            <h2>Alojamientos guardados</h2>
+            <p>Vuelve a ellos cuando quieras reservar.</p>
+        </div>
+        <span class="nx-counter" th:text="${#lists.size(favorites)} + ' guardados'">0 guardados</span>
+    </div>
+
+    <div class="nx-empty" th:if="${#lists.isEmpty(favorites)}">
+        <span class="icon">♡</span>
+        <strong>Todavía no has guardado ningún alojamiento.</strong>
+        <a th:href="@{/properties}">Explorar alojamientos</a>
+    </div>
+
+    <div class="nx-grid" th:unless="${#lists.isEmpty(favorites)}">
+        <article class="nx-prop" th:each="f : ${favorites}">
+            <div class="visual">
+                <img th:if="${f.property.imageUrl != null}" th:src="${f.property.imageUrl}" th:alt="${f.property.title}">
+                <div class="big" th:if="${f.property.imageUrl == null}">🏠</div>
+            </div>
+            <div class="body">
+                <h3 th:text="${f.property.title}">Título</h3>
+                <span class="meta" th:text="${f.property.city}">Ciudad</span>
+                <div class="foot">
+                    <span class="nx-price" th:if="${f.property.pricePerNight != null}">
+                        <span th:text="${#numbers.formatDecimal(f.property.pricePerNight, 1, 'POINT', 2, 'COMMA')} + ' €'">85,00 €</span>
+                        <small>/ noche</small>
+                    </span>
+                    <div class="nx-actions">
+                        <a class="nx-btn secondary small" th:href="@{/properties/{id}(id=${f.property.id})}">Ver</a>
+                        <form th:action="@{/wishlist/{id}/remove(id=${f.property.id})}" method="post">
+                            <button type="submit" class="nx-btn danger small">Quitar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

@@ -42,6 +42,10 @@
                     <span class="nx-tag" th:if="${property.owner != null}"
                           th:text="'Anfitrión: ' + ${property.owner.name}">Anfitrión</span>
                 </div>
+                <form th:if="${currentUser != null}" th:action="@{/wishlist/{id}/toggle(id=${property.id})}" method="post">
+                    <button type="submit" class="nx-btn secondary small"
+                            th:text="${favorite} ? '♥ Quitar de favoritos' : '♡ Guardar en favoritos'">Favoritos</button>
+                </form>
             </div>
 
             <section class="nx-card" style="margin-top: 22px;">
@@ -66,6 +70,41 @@
             </section>
         </article>
 
+        <aside class="nx-card nx-booking" th:if="${property.pricePerNight != null}"
+               th:with="own=${property.owner != null and currentUser != null and property.owner.id == currentUser.id}">
+            <p class="nx-price" style="font-size: 26px;">
+                <span th:text="${#numbers.formatDecimal(property.pricePerNight, 1, 'POINT', 2, 'COMMA')} + ' €'">85,00 €</span>
+                <small>/ noche</small>
+            </p>
+            <div style="height: 18px;"></div>
+
+            <a class="nx-btn block" th:if="${currentUser == null}" th:href="@{/login}">Inicia sesión para reservar</a>
+
+            <p th:if="${currentUser != null and own}" class="nx-msg info">Este alojamiento es tuyo.</p>
+
+            <form th:if="${currentUser != null and !own}"
+                  th:action="@{/properties/{id}/reserve(id=${property.id})}" method="post">
+                <div class="nx-row" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="nx-field">
+                        <label for="checkIn">Entrada</label>
+                        <input type="date" id="checkIn" name="checkIn" required>
+                    </div>
+                    <div class="nx-field">
+                        <label for="checkOut">Salida</label>
+                        <input type="date" id="checkOut" name="checkOut" required>
+                    </div>
+                </div>
+                <div class="nx-field">
+                    <label for="guests">Huéspedes</label>
+                    <input type="number" id="guests" name="guests" min="1" th:max="${property.maxGuests}" value="1" required>
+                </div>
+                <button type="submit" class="nx-btn block"
+                        th:text="${property.instantBooking} ? 'Reservar ahora' : 'Enviar solicitud de reserva'">Reservar</button>
+                <p class="nx-policy" th:unless="${property.instantBooking}">
+                    El propietario debe confirmar tu solicitud antes de que puedas pagar.
+                </p>
+            </form>
+        </aside>
     </div>
 </main>
 
@@ -73,4 +112,3 @@
 
 </body>
 </html>
-

@@ -1,6 +1,5 @@
 package es.uclm.rentalplatform.service;
 
-import java.util.List;
 import java.util.Optional;
 import java.time.LocalDate;
 
@@ -11,23 +10,29 @@ import es.uclm.rentalplatform.domain.Property;
 import es.uclm.rentalplatform.domain.User;
 import es.uclm.rentalplatform.repository.AvailabilityPeriodRepository;
 import es.uclm.rentalplatform.repository.PropertyRepository;
+import java.util.List;
+import es.uclm.rentalplatform.domain.ReservationStatus;
+import es.uclm.rentalplatform.repository.ReservationRepository;
 
 @Service
 public class PropertyService {
 
     private final PropertyRepository propertyRepository;
+    private final ReservationRepository reservationRepository;
     private final AvailabilityPeriodRepository availabilityRepository;
 
     /** Constructor mínimo (lo usan las pruebas unitarias existentes). */
     public PropertyService(PropertyRepository propertyRepository) {
         this.propertyRepository = propertyRepository;
+        this.reservationRepository = null;
         this.availabilityRepository = null;
     }
 
     @Autowired
-    public PropertyService(PropertyRepository propertyRepository,
+    public PropertyService(PropertyRepository propertyRepository, ReservationRepository reservationRepository,
             AvailabilityPeriodRepository availabilityRepository) {
         this.propertyRepository = propertyRepository;
+        this.reservationRepository = reservationRepository;
         this.availabilityRepository = availabilityRepository;
     }
 
@@ -104,13 +109,24 @@ public class PropertyService {
         }
     }
 
-    /** Un alojamiento está disponible si ningún periodo bloqueado por el propietario se solapa con la estancia. */
+    /** Libre si no hay bloqueo del propietario ni reserva pendiente/confirmada que se solape con la estancia. */
     private boolean isAvailable(Property property, LocalDate checkIn, LocalDate checkOut) {
-        if (availabilityRepository == null || checkIn == null || checkOut == null) {
+        if (checkIn == null || checkOut == null) {
             return true;
         }
-        return !availabilityRepository.existsByPropertyIdAndStartDateLessThanAndEndDateGreaterThanEqual(
-                property.getId(), checkOut, checkIn);
+        if (availabilityRepository != null
+                && availabilityRepository.existsByPropertyIdAndStartDateLessThanAndEndDateGreaterThanEqual(
+                        property.getId(), checkOut, checkIn)) {
+            return false;
+        }
+        if (reservationRepository == null) {
+            return true;
+        }
+        return !reservationRepository.existsByPropertyIdAndStatusInAndCheckInLessThanAndCheckOutGreaterThan(
+                property.getId(),
+                List.of(ReservationStatus.PENDING, ReservationStatus.CONFIRMED),
+                checkOut,
+                checkIn);
     }
 
     private boolean isBlank(String value) {
