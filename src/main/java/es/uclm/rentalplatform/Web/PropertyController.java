@@ -29,16 +29,20 @@ import es.uclm.rentalplatform.domain.User;
 import es.uclm.rentalplatform.service.PropertySearch;
 import es.uclm.rentalplatform.service.PropertyService;
 import es.uclm.rentalplatform.service.UserService;
+import es.uclm.rentalplatform.service.WishlistService;
 
 @Controller
 public class PropertyController {
 
     private final PropertyService propertyService;
     private final UserService userService;
+    private final WishlistService wishlistService;
 
-    public PropertyController(PropertyService propertyService, UserService userService) {
+    public PropertyController(PropertyService propertyService, UserService userService,
+            WishlistService wishlistService) {
         this.propertyService = propertyService;
         this.userService = userService;
+        this.wishlistService = wishlistService;
     }
 
     /** El propietario y el id nunca se aceptan desde el formulario. */
@@ -87,10 +91,12 @@ public class PropertyController {
     }
 
     @GetMapping("/properties/{id}")
-    public String viewPropertyDetail(@PathVariable Long id, Model model) {
+    public String viewPropertyDetail(@PathVariable Long id, Principal principal, Model model) {
         Property property = propertyService.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Inmueble no encontrado"));
         model.addAttribute("property", property);
+        model.addAttribute("favorite",
+                principal != null && wishlistService.isFavorite(principal.getName(), id));
         return "property-detail";
     }
 
@@ -118,11 +124,7 @@ public class PropertyController {
         return "owner-properties";
     }
 
-    private static final List<String> FILTER_KEYS =
-        List.of("city", "type", "checkIn", "checkOut", "guests", "minPrice", "maxPrice", "instant");
-
     private void populateFormOptions(Model model, Map<String, Object> filters, Set<Amenity> selected) {
-        FILTER_KEYS.forEach(k -> filters.putIfAbsent(k, null));   // <- añade esta línea
         model.addAttribute("filters", filters);
         model.addAttribute("selectedAmenities", selected);
         model.addAttribute("amenityOptions", Amenity.values());
