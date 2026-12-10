@@ -11,12 +11,12 @@
 
 ## 1. Identificación
 
-- **Equipo / empresa:** Nexova 
-- **Repositorio:**  https://github.com/pabloahijon/Nexova
-- **Versión del documento:** 0.1  
-- **Responsable de mantener el plan:** Equipo Nexova
-- **Sprint / iteración actual:**  Sprint 2/Sesion 6
-- **Última actualización:**  11/11/2026
+- **Equipo / empresa:** Nexova (Grupo 05).
+- **Repositorio:** https://github.com/pabloahijon/Nexova
+- **Versión del documento:** 0.2.
+- **Responsable de mantener el plan:** Equipo Nexova.
+- **Sprint / iteración actual:** Sprint 5 - Gestión de Reservas y Pagos.
+- **Última actualización:** 10/12/2026.
 
 ---
 
@@ -24,17 +24,16 @@
 
 ### Objetivo
 
-El objetivo de las pruebas automatizadas de Nexova es comprobar que
-las funcionalidades principales del sistema funcionan correctamente
-y cumplen los requisitos establecidos.
+El objetivo de las pruebas automatizadas de Nexova es comprobar que las funcionalidades principales del sistema funcionan correctamente y cumplen los requisitos establecidos.
 
-Se dará prioridad a las reglas de negocio, las validaciones de datos
-y la persistencia de información, con el fin de detectar errores
-y evitar regresiones durante el desarrollo.
+Se dará prioridad a las reglas de negocio, las validaciones de datos y la persistencia de información, con el fin de detectar errores y evitar regresiones durante el desarrollo.
 
-Durante la Sesión 6 se priorizarán las pruebas de publicación
-de inmuebles (HU-04), comprobando que los datos válidos se guardan
-correctamente y que los datos inválidos son rechazados.
+Durante S6 y S7 se priorizaron las pruebas de publicación de inmuebles (HU-04), comprobando que los datos válidos se guardan correctamente y que los datos inválidos son rechazados.
+
+Durante S8 se amplió la estrategia de pruebas para proteger la búsqueda de inmuebles, las validaciones de fechas, los filtros y la disponibilidad de los alojamientos.
+
+Estas pruebas permiten verificar que las intervenciones de mantenimiento y refactorización no alteran el comportamiento funcional existente.
+
 ### Prioridades actuales
 
 - Flujos funcionales críticos.
@@ -62,9 +61,13 @@ correctamente y que los datos inválidos son rechazados.
 
 | ID | Funcionalidad / comportamiento | Issue o requisito relacionado | Motivo de prioridad | Estado de pruebas |
 |---|---|---|---|---|
-| FP-01 | Publicar un inmueble con datos válidos | HU-04 | Garantizar que los inmuebles se guardan correctamente | Parcial |
-| FP-02 | Rechazar inmuebles sin título válido | HU-04 | Evitar almacenar inmuebles con información obligatoria incorrecta | Parcial |
-| FP-03 | Rechazar inmuebles sin ciudad válida | HU-04 | Garantizar la integridad de los datos almacenados | Parcial |
+| FP-01 | Publicar un inmueble con datos válidos | HU-04 (#4) | Garantizar que los inmuebles se guardan correctamente | Verificado |
+| FP-02 | Rechazar inmuebles sin título válido | HU-04 (#4) | Evitar almacenar inmuebles con información obligatoria incorrecta | Verificado |
+| FP-03 | Rechazar inmuebles sin ciudad válida | HU-04 (#4) | Garantizar la integridad de los datos almacenados | Verificado |
+| FP-04 | Validar las fechas de búsqueda | HU-08 (#8) / INC-01 | Evitar búsquedas con fechas incompletas o incorrectas | Verificado |
+| FP-05 | Buscar alojamientos mediante filtros | HU-07 (#7) / INC-01 | Garantizar que los filtros mantienen su comportamiento | Verificado |
+| FP-06 | Consultar la disponibilidad de alojamientos | HU-06 (#6), HU-08 (#8) / INC-01 | Evitar mostrar inmuebles bloqueados para las fechas solicitadas | Verificado mediante prueba unitaria |
+| FP-07 | Gestionar errores de búsqueda desde el controlador | HU-08 (#8) / INC-01 | Garantizar una respuesta controlada ante fechas incorrectas | Verificado |
 
 ---
 
@@ -80,6 +83,16 @@ correctamente y que los datos inválidos son rechazados.
 | CP-05 | Publicar inmueble | Ciudad obligatoria | Inválido | Ciudad nula | Se lanza IllegalArgumentException y no se guarda | Alta |
 | CP-06 | Publicar inmueble | Ciudad obligatoria | Inválido | Ciudad vacía | Se lanza IllegalArgumentException y no se guarda | Alta |
 | CP-07 | Publicar inmueble | Ciudad obligatoria | Límite | Ciudad formada solo por espacios | Se lanza IllegalArgumentException y no se guarda | Alta |
+| CP-08 | Buscar inmuebles | Fechas completas | Inválido | Entrada mañana y salida ausente | Se lanza IllegalArgumentException indicando que deben introducirse ambas fechas | Alta |
+| CP-09 | Buscar inmuebles | Fechas completas | Inválido | Entrada ausente y salida dentro de dos días | Se lanza IllegalArgumentException indicando que deben introducirse ambas fechas | Alta |
+| CP-10 | Buscar inmuebles | Fecha de entrada válida | Inválido | Entrada ayer y salida mañana | Se rechaza la búsqueda indicando que la entrada no puede estar en el pasado | Alta |
+| CP-11 | Buscar inmuebles | Prioridad de las validaciones | Inválido | Entrada y salida iguales al día anterior | Se rechaza la búsqueda indicando primero que la entrada no puede estar en el pasado | Alta |
+| CP-12 | Buscar inmuebles | Orden de las fechas | Límite | Entrada y salida dentro de dos días, ambas iguales | Se rechaza la búsqueda indicando que la salida debe ser posterior a la entrada | Alta |
+| CP-13 | Buscar inmuebles | Orden de las fechas | Inválido | Entrada dentro de dos días y salida mañana | Se rechaza la búsqueda indicando que la salida debe ser posterior a la entrada | Alta |
+| CP-14 | Buscar inmuebles | Aplicación de filtros | Regresión | Filtros combinados de ciudad, tipo, huéspedes, precio, reserva instantánea y equipamientos, sin fechas | Se devuelven únicamente los inmuebles compatibles, incluyendo los límites de precio, sin consultar disponibilidad | Alta |
+| CP-15 | Buscar inmuebles | Disponibilidad | Límite / Regresión | Entrada hoy y salida dentro de dos días, con un inmueble disponible y otro bloqueado | Se acepta la búsqueda y se devuelve únicamente el inmueble disponible | Alta |
+| CP-16 | Buscar inmuebles desde la web | Gestión de errores | Regresión | Petición GET /properties con ciudad y fecha de entrada, pero sin fecha de salida | Se muestra el mensaje de error y se recupera el listado completo | Alta |
+
 ### Convención
 
 - **Válido:** comprueba comportamiento esperado con datos correctos.
@@ -98,12 +111,20 @@ correctamente y que los datos inválidos son rechazados.
 |---|---|---|---|
 | Título del inmueble | Texto no vacío con caracteres distintos de espacios | Valor nulo, cadena vacía o solo espacios | CP-01, CP-02, CP-03, CP-04 |
 | Ciudad del inmueble | Texto no vacío con caracteres distintos de espacios | Valor nulo, cadena vacía o solo espacios | CP-01, CP-05, CP-06, CP-07 |
+| Fechas de búsqueda | Ambas fechas ausentes o ambas presentes y válidas | Una única fecha presente, entrada pasada o salida no posterior a la entrada | CP-08 a CP-15 |
+| Filtros de búsqueda | Inmuebles que cumplen todos los filtros solicitados | Inmuebles que incumplen alguno de los filtros | CP-14 |
+| Disponibilidad | Inmuebles disponibles durante el intervalo solicitado | Inmuebles bloqueados durante el intervalo solicitado | CP-15 |
 
 ### Valores límite
 | Dato / condición | Valores límite relevantes | Comportamiento esperado | Casos asociados |
 |---|---|---|---|
 | Título del inmueble | null, "", "   ", "A" | Rechazar valores nulos, vacíos o con solo espacios; aceptar un carácter válido | CP-01, CP-02, CP-03, CP-04 |
 | Ciudad del inmueble | null, "", "   ", "A" | Rechazar valores nulos, vacíos o con solo espacios; aceptar un carácter válido | CP-01, CP-05, CP-06, CP-07 |
+| Fecha de entrada | Ayer y hoy | Rechazar fechas pasadas y aceptar el día actual cuando el intervalo sea válido | CP-10, CP-11, CP-15 |
+| Fecha de salida | Anterior, igual o posterior a la fecha de entrada | Aceptar únicamente fechas de salida posteriores a la entrada | CP-11, CP-12, CP-13, CP-15 |
+| Precio mínimo | 49.99 y 50 euros | Excluir precios inferiores a 50 y aceptar el límite inferior | CP-14 |
+| Precio máximo | 100 y 100.01 euros | Aceptar el límite superior de 100 y excluir precios superiores | CP-14 |
+| Capacidad de huéspedes | 1 y 2 huéspedes | Excluir inmuebles con capacidad inferior a la solicitada y aceptar la capacidad mínima requerida | CP-14 |
 
 ---
 
@@ -120,6 +141,24 @@ correctamente y que los datos inválidos son rechazados.
 | CP-05 | PropertyServiceTest / rechazarCiudadNula | Unitaria | Rechazo de ciudad nula | Implementadas |
 | CP-06 | PropertyServiceTest / rechazarCiudadVacia | Unitaria | Rechazo de ciudad vacía | Implementadas |
 | CP-07 | PropertyServiceTest / rechazarCiudadConEspacios | Unitaria | Rechazo de ciudad con espacios | Implementadas |
+| CP-08 a CP-13 | PropertySearchTest / rechazarFechasInvalidasAntesDeConsultar | Unitaria parametrizada | Validaciones de fechas, prioridad de las validaciones, mensajes de error y ausencia de consultas a los repositorios | Implementadas |
+| CP-14 | PropertySearchTest / aplicarTodosLosFiltrosSinConsultarDisponibilidadCuandoNoHayFechas | Unitaria | Filtros combinados, límites de precio y capacidad, y ausencia de consultas de disponibilidad cuando no hay fechas | Implementada |
+| CP-15 | PropertySearchTest / aceptarEntradaHoyYExcluirAlojamientoBloqueado | Unitaria | Aceptación de la fecha actual y exclusión de inmuebles bloqueados | Implementada |
+| CP-16 | PropertyPublicationTests / invalidSearchDatesShowErrorAndKeepFullListing | Integración / Web | Gestión de errores de búsqueda y recuperación del listado completo | Implementada |
+
+### Ampliación de las pruebas durante S8
+
+Como preparación para la refactorización de INC-01 se incorporaron nueve ejecuciones de prueba adicionales:
+
+- Seis casos de validación de fechas mediante una prueba parametrizada.
+- Una prueba de filtros combinados.
+- Una prueba de fechas válidas y disponibilidad.
+- Una prueba de integración del controlador de búsqueda.
+
+Las pruebas se incorporaron antes de modificar el código de producción y se ejecutaron nuevamente después de la refactorización.
+
+No se eliminaron ni debilitaron las pruebas existentes.
+
 ### Criterios de diseño
 
 Las pruebas implementadas deberían, cuando resulte aplicable:
@@ -144,7 +183,7 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 - [x] Las pruebas están relacionadas con requisitos, criterios o comportamientos relevantes.
 - [x] Existen casos válidos, inválidos y límite cuando corresponda.
 - [x] Las aserciones comprueban resultados significativos.
-- [x] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido.
+- [ ] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido.
 - [x] No existen pruebas vacías o que siempre pasen.
 - [x] No se mezclan demasiados objetivos no relacionados en una misma prueba.
 - [ ] Se han detectado y corregido pruebas frágiles cuando ha sido necesario.
@@ -155,8 +194,8 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 | Prueba | Problema detectado | Decisión | Estado |
 |---|---|---|---|
-|  |  | Modificar / Dividir / Eliminar / Mantener justificada | Pendiente / Resuelto |
-|  |  |  |  |
+| CP-04 — rechazarTituloConEspacios | La modificación temporal del dato de entrada provocó un fallo, pero no demuestra por sí sola la detección de un defecto en producción | Mantener la prueba correcta y verificar mediante un defecto deliberado en producción | Pendiente de comprobación |
+| Pruebas de búsqueda de inmuebles | Cobertura insuficiente de las validaciones, filtros y disponibilidad antes de la refactorización | Incorporar nueve pruebas de regresión antes de modificar el código | Resuelto en S8 |
 
 ---
 
@@ -164,26 +203,30 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 > Durante S6 el equipo debe introducir de forma controlada al menos un defecto para comprobar si una prueba es capaz de detectarlo.
 
-- **Prueba seleccionada:** CP-04 — rechazarTituloConEspacios
+- **Prueba seleccionada:** CP-04 — rechazarTituloConEspacios.
 - **Comportamiento protegido:** Rechazar inmuebles cuyo título contiene únicamente espacios.
-- **Defecto introducido:** Sustitución de isBlank() por isEmpty() en la validación del título de PropertyService.save().
-- **Resultado esperado:** La prueba debe fallar porque el servicio deja de rechazar títulos formados únicamente por espacios.
+- **Modificación temporal realizada:** Sustitución del título formado únicamente por espacios por un título válido ("Mi piso") en los datos de entrada de la prueba.
+- **Resultado esperado:** La prueba debe fallar al no producirse la excepción esperada.
 - **¿La prueba falló?:** Sí.
-- **Corrección realizada:** Restauración de isBlank() en la validación del título.
-- **Resultado después de corregir:** Las 7 pruebas unitarias vuelven a superarse correctamente. 
+- **Corrección realizada:** Restauración del dato de entrada original.
+- **Resultado después de corregir:** Las siete pruebas unitarias vuelven a superarse correctamente.
 
 ### Evidencia de ejecución
 
-```powershell
-.\mvnw.cmd test
-.\mvnw.cmd verify
-```
+- [Fallo de la prueba](../evidences/s6/Error_rechazarTituloConEspacios.png).
+- [Prueba corregida](../evidences/s6/correccion_rechazarTituloConEspacios.png).
+- [Verificación con fallo](../evidences/s6/Verify_error.png).
+- [Verificación correcta](../evidences/s6/Verify_correcto.png).
 
--**Resultado antes del defecto: **
-- **Resultado con el defecto:**  test
-- **Resultado tras la corrección:**  verify
+### Limitación de la demostración
 
-> La finalidad no es romper el proyecto sin motivo, sino demostrar que la prueba puede detectar el defecto que afirma proteger.
+La modificación realizada permite comprobar que la prueba detecta una discrepancia entre el comportamiento esperado y el resultado obtenido.
+
+Sin embargo, no constituye una demostración completa de detección de un defecto introducido en el código de producción.
+
+Queda pendiente realizar o confirmar esta demostración mediante una modificación controlada de la validación de PropertyService.save(), manteniendo intacta la prueba CP-04.
+
+Referencia: [AI-02 — Hito 2](../ai/AI-02-hito-pruebas-verificacion.md).
 
 ---
 
@@ -191,23 +234,48 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 ### Comandos de referencia
 
+En Windows:
+
 ```powershell
 .\mvnw.cmd test
-.\mvnw.cmd verify
+.\mvnw.cmd clean verify
+```
+
+En Linux:
+
+```bash
+./mvnw test
+./mvnw clean verify
 ```
 
 ### Estado actual
 
 - [x] El conjunto de pruebas puede ejecutarse desde Maven.
 - [x] El build completo finaliza correctamente.
-- [ ] Los fallos existentes están identificados y documentados.
-- [ ] No existen pruebas deshabilitadas o eliminadas únicamente para obtener un build verde.
+- [x] No se han detectado fallos durante la última ejecución.
+- [x] No se han eliminado ni deshabilitado pruebas para obtener un build verde.
+- [x] Se genera correctamente el informe de JaCoCo.
 
 ### Última ejecución
 
-- **Fecha:** 11/11/2026
-- **Resultado:** BUILD SUCCESS 
-- **Incidencias:** Ninguna durante la ejecución.
+- **Fecha:** 09/12/2026.
+- **Sesión:** S8.
+- **Rama:** quality/sesion8-gestion-calidad.
+- **Commit:** e3156b1.
+- **Pruebas ejecutadas:** 20.
+- **Pruebas superadas:** 20.
+- **Fallos:** 0.
+- **Errores:** 0.
+- **Pruebas omitidas:** 0.
+- **Resultado:** BUILD SUCCESS.
+- **Clases analizadas por JaCoCo:** 19.
+- **Informe XML:** target/site/jacoco/jacoco.xml.
+- **Incidencias:** Ninguna durante la ejecución de las pruebas.
+
+### Evidencia
+
+- [Verificación antes de la refactorización](../evidences/s8/verify_antes_refactorizacion.png).
+- [Verificación después de la refactorización](../evidences/s8/verify_despues_refactorizacion.png).
 
 ---
 
@@ -230,8 +298,8 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 .\mvnw.cmd verify
 ```
 
-- ![Resultado de `test`:](docs/evidences/s7/Resultado_defecto_test.png)
-- ![Resultado de `verify`:](docs/evidences/s7/Resultado_defecto_verify.png)  
+- ![Resultado de `test`:](../evidences/s7/Resultado_defecto_test.png)
+- ![Resultado de `verify`:](../evidences/s7/Resultado_defecto_verify.png)  
 - **Número de tests ejecutados:**  11
 - **Fallos o errores relevantes:**  0
 - **Informe Surefire revisado:** `target/surefire-reports/`  
@@ -272,18 +340,61 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 - **Resultado tras repetir `test` / `verify`:** Sin cambios respecto a 10.1 y 10.2: 11 tests ejecutados, 0 fallos, 0 errores, BUILD SUCCESS y cobertura idéntica, al no haberse modificado código ni pruebas. *(Si repites los comandos hoy, indica la fecha de esta nueva ejecución.)*
 - **Relación con AI-02, si procede:**
   La decisión de mantener las pruebas sin cambios y justificar las zonas no cubiertas queda documentada también en la ficha AI-02 del Hito 2. En ella se analizan los resultados de JaCoCo, la capacidad de detección de defectos de las pruebas y las decisiones técnicas adoptadas durante S7.
-- **Evidencia / enlace:** `target/site/jacoco/index.html`, [informe JaCoCo](docs/evidences/s7/jacoco_index.png), [AI-02](docs/testing/AI-02-hito-pruebas-verificacion.md) 
+- **Evidencia / enlace:** `target/site/jacoco/index.html`, [informe JaCoCo](../evidences/s7/jacoco_index.png), [AI-02](../ai/AI-02-hito-pruebas-verificacion.md) 
+
 ### 10.4 Sonar — S8 · Contexto para nuevas necesidades de prueba
 
-- Problemas o incidencias que sugieren añadir o revisar pruebas:
-  - 
-  - 
+#### Problemas o incidencias detectadas
 
-- Pruebas añadidas o modificadas como consecuencia del análisis de calidad:
-  - 
-  - 
+El análisis inicial de SonarQube permitió identificar:
 
-> **La cobertura no se interpreta como un objetivo aislado.** Debe relacionarse con requisitos, casos de prueba, defectos que se pretende detectar y zonas relevantes del código.
+- Cobertura insuficiente del código nuevo.
+- Cobertura global de condiciones inferior al umbral establecido.
+- Complejidad cognitiva excesiva en el método search() de PropertyService.java (INC-01).
+- Necesidad de proteger el comportamiento de búsqueda antes de realizar una refactorización.
+
+#### Decisión adoptada
+
+Se decidió incorporar pruebas de regresión antes de modificar el código de producción.
+
+Las pruebas debían proteger las validaciones de fechas, los mensajes de error, los filtros de búsqueda, la disponibilidad de los inmuebles y la respuesta del controlador ante entradas inválidas.
+
+#### Pruebas añadidas
+
+- PropertySearchTest.java: ocho ejecuciones de prueba.
+- PropertyPublicationTests.java: una nueva prueba de integración.
+
+Los casos correspondientes se recogen en el catálogo de pruebas, CP-08 a CP-16.
+
+#### Verificación antes y después
+
+| Indicador | Línea base S8 | Antes de refactorizar | Después de refactorizar |
+|---|---:|---:|---:|
+| Pruebas ejecutadas | 11 | 20 | 20 |
+| Pruebas superadas | 11 | 20 | 20 |
+| Fallos | 0 | 0 | 0 |
+| Errores | 0 | 0 | 0 |
+| Pruebas omitidas | 0 | 0 | 0 |
+| Resultado Maven | BUILD SUCCESS | BUILD SUCCESS | BUILD SUCCESS |
+| Informe JaCoCo generado | Sí | Sí | Sí |
+
+#### Interpretación y decisión final
+
+Las pruebas ejecutadas no han detectado regresiones en los comportamientos protegidos durante la intervención sobre INC-01.
+
+La cobertura del código nuevo ha superado el umbral del 60 %, aunque todavía existen carencias relacionadas con la cobertura global de condiciones.
+
+Se mantendrán las pruebas incorporadas y se valorará la ampliación de la cobertura en comportamientos relevantes durante las próximas iteraciones.
+
+#### Documentación y evidencias
+
+- [Verificación antes de refactorizar](../evidences/s8/verify_antes_refactorizacion.png).
+- [Verificación después de refactorizar](../evidences/s8/verify_despues_refactorizacion.png).
+- [Plan de Calidad — Comparación de métricas](../quality/QUALITY_PLAN.md).
+- [Registro de incidencias de calidad](../quality/QUALITY_ISSUES.md).
+- [AI-03 — Intervención de mantenimiento](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+> La cobertura no se interpreta como un objetivo aislado. Debe relacionarse con requisitos, casos de prueba, defectos que se pretende detectar y zonas relevantes del código.
 
 ---
 
@@ -291,12 +402,19 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 | Pendiente / mejora | Motivo | Prioridad | Responsable | Estado |
 |---|---|---|---|---|
-| Implementar pruebas unitarias de PropertyService | Verificar las validaciones de HU-04 mediante los casos CP-01 a CP-07 | Alta | Equipo Nexova | Realizado |
-| Ejecutar pruebas con Maven | Comprobar que las pruebas funcionan correctamente y de forma reproducible | Alta | Equipo Nexova | Realizado |
-| Realizar demostración verde-rojo-verde | Demostrar que una prueba detecta un defecto real | Alta | Equipo Nexova | Realizado |
+| Implementar pruebas unitarias de PropertyService | Verificar las validaciones de HU-04 | Alta | Equipo Nexova | Realizado |
+| Ejecutar pruebas con Maven | Garantizar una ejecución reproducible | Alta | Equipo Nexova | Realizado |
+| Demostración verde-rojo-verde | Comprobar la capacidad de detección de errores | Alta | Equipo Nexova | Realizada sobre datos de prueba |
+| Verificar defecto deliberado en producción | Demostrar la detección de un defecto real | Alta | Equipo Nexova | Pendiente de comprobación |
 | Revisar calidad de las pruebas JUnit | Detectar pruebas débiles o frágiles | Alta | Equipo Nexova | En revisión |
-| Analizar cobertura con JaCoCo en S7 | Identificar comportamientos relevantes sin probar y justificar las zonas no cubiertas | Media | Equipo Nexova | Realizado |
-| Analizar calidad con Sonar en S8 | Detectar problemas de calidad y nuevas necesidades de pruebas | Media | Equipo Nexova | Pendiente |
+| Analizar cobertura con JaCoCo en S7 | Identificar comportamientos relevantes sin probar | Media | Equipo Nexova | Realizado |
+| Analizar calidad con Sonar en S8 | Detectar nuevas necesidades de pruebas | Media | Equipo Nexova | Realizado |
+| Incorporar pruebas de regresión de INC-01 | Proteger la búsqueda de inmuebles | Alta | Hugo Fernández Blanco | Realizado |
+| Verificar INC-01 antes y después de refactorizar | Comprobar la ausencia de regresiones detectadas | Alta | Hugo Fernández Blanco | Realizado |
+| Mejorar la cobertura global de condiciones | Proteger alternativas de ejecución relevantes | Media | Por asignar | Pendiente |
+| Ampliar las pruebas de controladores | Proteger comportamientos web relevantes | Media | Por asignar | Parcial |
+| Incorporar pruebas de integración de disponibilidad | Verificar las consultas reales de disponibilidad y sus intervalos | Media | Por asignar | Pendiente |
+| Verificar main después de integrar los cambios | Garantizar la estabilidad de la versión integrada | Alta | Equipo Nexova | Pendiente |
 
 El plan debe actualizarse cuando:
 
@@ -314,8 +432,14 @@ El plan debe actualizarse cuando:
 
 ## 12. Resumen del estado de pruebas
 
-- **Principales comportamientos protegidos:** Publicación de inmuebles con datos válidos y validación de los campos obligatorios (título y ciudad).
-- **Pruebas automatizadas relevantes:** 11 pruebas ejecutadas relacionadas con HU-04, incluyendo los casos CP-01 a CP-07 de PropertyService.
-- **Carencias actuales:** No existen tests directos de los controladores del paquete Web. Se mantiene pendiente valorar su incorporación cuando se definan requisitos y casos de prueba asociados.
-- **Próxima prioridad de pruebas:** Revisar la necesidad de incorporar pruebas de los controladores Web y continuar con el análisis de calidad mediante Sonar en S8.
-- **Estado general:** En progreso.
+- **Principales comportamientos protegidos:** Publicación de inmuebles, validación de campos obligatorios, validación de fechas de búsqueda, filtros, disponibilidad y gestión de errores de búsqueda.
+- **Pruebas automatizadas ejecutadas:** 20.
+- **Pruebas incorporadas durante S8:** 9.
+- **Resultado de la última verificación:** BUILD SUCCESS, sin fallos, errores ni pruebas omitidas.
+- **Carencias actuales:** Cobertura global de condiciones insuficiente, necesidad de ampliar las pruebas de controladores y de verificar la disponibilidad mediante pruebas de integración con persistencia real.
+- **Próxima prioridad de pruebas:** Proteger los comportamientos afectados por las futuras intervenciones de mantenimiento durante S9 y comprobar la estabilidad de main después de integrar los cambios.
+- **Estado general:** En progreso, con resultados satisfactorios en la última ejecución.
+
+La evolución de las métricas de calidad se documenta en el [Plan de Calidad](../quality/QUALITY_PLAN.md).
+
+Las pruebas específicas de la intervención de mantenimiento sobre INC-01 se relacionan con la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).

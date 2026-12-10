@@ -81,15 +81,7 @@ public class PropertyService {
     }
 
     public List<Property> search(PropertySearch c) {
-        if ((c.checkIn() == null) != (c.checkOut() == null)) {
-            throw new IllegalArgumentException("Indica tanto la fecha de entrada como la de salida.");
-        }
-        if (c.checkIn() != null && c.checkIn().isBefore(LocalDate.now())) {
-            throw new IllegalArgumentException("La fecha de entrada no puede estar en el pasado.");
-        }
-        if (c.checkIn() != null && !c.checkOut().isAfter(c.checkIn())) {
-            throw new IllegalArgumentException("La fecha de salida debe ser posterior a la de entrada.");
-        }
+        validateSearchDates(c);
         return propertyRepository.findAll().stream()
                 .filter(p -> isBlank(c.city())
                         || (p.getCity() != null && p.getCity().toLowerCase().contains(c.city().trim().toLowerCase())))
@@ -103,6 +95,18 @@ public class PropertyService {
                 .filter(p -> c.amenities() == null || p.getAmenities().containsAll(c.amenities()))
                 .filter(p -> isAvailable(p, c.checkIn(), c.checkOut()))
                 .toList();
+    }
+
+    private void validateSearchDates(PropertySearch c) {
+        if ((c.checkIn() == null) != (c.checkOut() == null)) {
+            throw new IllegalArgumentException("Indica tanto la fecha de entrada como la de salida.");
+        }
+        if (c.checkIn() != null && c.checkIn().isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de entrada no puede estar en el pasado.");
+        }
+        if (c.checkIn() != null && !c.checkOut().isAfter(c.checkIn())) {
+            throw new IllegalArgumentException("La fecha de salida debe ser posterior a la de entrada.");
+        }
     }
 
     /** Libre si no hay bloqueo del propietario ni reserva pendiente/confirmada que se solape con la estancia. */
