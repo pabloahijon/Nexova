@@ -4,15 +4,17 @@
 > identificar los problemas, limitaciones y deuda técnica conocidos
 > y planificar las acciones de mejora.
 
-Esta versión incorpora los resultados del análisis de SonarQube realizado durante la sesión S8, la línea base de calidad, la priorización de incidencias y la preparación del Hito 3.
+Esta versión recoge la línea base de calidad obtenida mediante SonarQube durante S8, la evolución de las métricas y la planificación de las acciones de mejora.
+
+El análisis detallado de las incidencias se recoge en [QUALITY_ISSUES.md](QUALITY_ISSUES.md), mientras que la intervención de mantenimiento con IA agéntica se documenta en [AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
 
 El Plan de Calidad se actualizará conforme evolucione el proyecto y se evaluará íntegramente en la entrega final.
 
 ## 1. Identificación
 
 - **Equipo / empresa:** Nexova (Grupo 05).
-- **Fecha:** 09/12/2026.
-- **Versión del documento:** 0.2
+- **Fecha:** 10/12/2026.
+- **Versión del documento:** 0.4
 - **Responsable de mantener el plan:** Pendiente de confirmar por el equipo.
 - **Sprint actual del equipo:** Sprint 5 - Gestión de Reservas y Pagos.
 
@@ -152,69 +154,44 @@ Criterios actuales:
 
 ## 4. Problemas, limitaciones y aspectos pendientes
 
-Tras el análisis realizado mediante SonarQube durante la sesión S8, se han identificado los siguientes problemas y aspectos pendientes relacionados con la calidad del proyecto.
+Los análisis de SonarQube realizados durante S8 han permitido identificar los principales aspectos de calidad que requieren seguimiento.
 
-| Aspecto pendiente | Tipo | Acción prevista | Responsable | Estado |
+| Aspecto | Tipo | Acción prevista | Responsable | Estado |
 |---|---|---|---|---|
-| Quality Gate no superado | Calidad | Analizar las condiciones incumplidas y planificar acciones de mejora | Por asignar | Pendiente |
-| Cobertura del código nuevo del 34,5 % | Verificación | Incorporar pruebas sobre las nuevas funcionalidades | Por asignar | Pendiente |
-| Cobertura global de condiciones del 19,2 % | Verificación | Ampliar las pruebas de condiciones y casos límite | Por asignar | Pendiente |
-| 14 Code Smells detectados | Mantenibilidad | Analizar y priorizar las incidencias de SonarQube | Por asignar | Pendiente |
-| 2 incidencias en código nuevo | Mantenibilidad | Revisar las incidencias y valorar su corrección | Por asignar | Pendiente |
-| Complejidad cognitiva de 16 en PropertyService.java | Diseño | Evaluar una posible refactorización del método afectado | Por asignar | Pendiente |
-| Literales duplicados en los controladores | Mantenibilidad | Valorar la utilización de constantes | Por asignar | Pendiente |
-| Nombre del paquete Web con mayúscula | Convenciones | Valorar el cambio de nombre del paquete y sus referencias | Por asignar | Pendiente |
-| Gestión de excepciones mejorable en SecurityConfig.java | Mantenibilidad | Revisar las declaraciones y el uso de excepciones | Por asignar | Pendiente |
-| Lambdas con varias invocaciones en las pruebas | Verificación | Revisar las aserciones y las operaciones que pueden lanzar excepciones | Por asignar | Pendiente |
-| Pruebas unitarias susceptibles de parametrización | Mantenibilidad | Evaluar la parametrización sin perder casos de prueba | Por asignar | Pendiente |
-| Security Hotspot en UserService.java | Seguridad | Revisar el riesgo asociado a la expresión regular utilizada | Por asignar | Pendiente |
+| Quality Gate no superado | Calidad | Tratar las condiciones incumplidas | Equipo | Mejora parcial |
+| Cobertura del código nuevo | Verificación | Mantener una cobertura mínima del 60 % | Equipo | Objetivo alcanzado |
+| Cobertura global de condiciones | Verificación | Ampliar las pruebas hasta alcanzar el 60 % | Por asignar | Mejora parcial |
+| Incidencias de mantenibilidad | Mantenibilidad | Priorizar y tratar las incidencias pendientes | Por asignar | Mejora parcial |
+| Security Hotspot | Seguridad | Evaluar el riesgo real asociado | Por asignar | Pendiente |
+| Integración de las mejoras de S8 | Configuración | Revisar e integrar la Pull Request | Equipo | Pendiente |
 
-Los problemas identificados se analizarán teniendo en cuenta su impacto real sobre el proyecto, y no únicamente la severidad asignada automáticamente por SonarQube.
+El diagnóstico, impacto, prioridad, tratamiento y estado individual de las incidencias se mantienen en el [Registro de incidencias de calidad](QUALITY_ISSUES.md).
 
-Las decisiones de corrección, aceptación o aplazamiento deberán estar justificadas y contar con la aprobación del equipo.
+La evolución cuantitativa de estos aspectos se recoge en el apartado 15.
 
 ---
 
 ## 5. Deuda técnica conocida
 
-Durante la sesión S8 se ha realizado un análisis de calidad
-mediante SonarQube que ha permitido identificar y cuantificar
-la deuda técnica existente en Nexova.
-
 ### 5.1. Deuda técnica detectada por SonarQube
 
-| Métrica | Código nuevo | Código completo |
-|---|---|---|
-| Code Smells | 2 | 14 |
-| Deuda técnica estimada | 20 minutos | 2 horas y 13 minutos |
-| Ratio de deuda técnica | 0,0 % | 0,5 % |
-| Calificación de mantenibilidad | A | A |
+La deuda técnica se identifica mediante los análisis de SonarQube y se evalúa teniendo en cuenta su impacto real sobre el proyecto.
 
-Aunque la calificación de mantenibilidad es A, existen
-incidencias que deben analizarse para evitar que la deuda
-técnica aumente conforme evoluciona el proyecto.
+La evolución de la deuda técnica, su ratio y la calificación de mantenibilidad se recoge en los apartados 11 y 15.
 
-El esfuerzo indicado por SonarQube constituye una estimación
-y no representa necesariamente el tiempo real necesario
-para corregir las incidencias.
+El esfuerzo indicado por SonarQube constituye una estimación y no representa necesariamente el tiempo real necesario para corregir las incidencias.
 
 ### 5.2. Gestión de la deuda técnica
 
-Las incidencias detectadas se analizarán individualmente para determinar su impacto, prioridad y posible tratamiento.
+Las incidencias se clasifican según su impacto, prioridad, esfuerzo estimado y riesgo asociado a su tratamiento.
 
-El equipo decidirá qué incidencias deben corregirse de forma prioritaria y cuáles pueden aplazarse justificadamente.
+Su diagnóstico, decisión, responsable, estado y evidencias se mantienen en el [Registro de incidencias de calidad](QUALITY_ISSUES.md).
 
-| Deuda técnica aplazada | Motivo por el que se pospone | Prioridad | Acción futura |
-|---|---|---|---|
-| Pendiente de determinar | Pendiente de análisis y decisión del equipo | Por determinar | Revisar durante la sesión S8 |
-
-Esta tabla se actualizará una vez realizado el análisis
-y la priorización de las incidencias.
+La deuda que no se corrija inmediatamente deberá quedar registrada y su aplazamiento deberá justificarse.
 
 ### 5.3. Evidencias
 
-- [Métricas de mantenibilidad y deuda técnica](../evidences/s8/baseline_maintainability.png).
-- [Resultados globales de SonarQube](../evidences/s8/baseline_overall_code.png).
+Las evidencias de la deuda técnica inicial y su evolución se encuentran en los apartados 11 y 15 de este documento.
 
 > La deuda técnica debe ser visible, justificada y planificada.
 
@@ -227,7 +204,7 @@ Antes de considerar una issue lista para integrarse, se comprobará:
 - [ ] Tiene criterios de aceptación.
 - [ ] El cambio es trazable y está correctamente aislado cuando corresponde.
 - [ ] El código compila.
-- [ ] El proyecto ejecuta correctamente el comando `mvn clean verify`.
+- [ ] El proyecto ejecuta correctamente el comando `.\mvnw.cmd clean verify` en Windows o `./mvnw clean verify` en Linux.
 - [ ] Todas las pruebas automatizadas finalizan sin fallos ni errores.
 - [ ] Se han incorporado o actualizado las pruebas necesarias.
 - [ ] Se genera correctamente el informe de cobertura de JaCoCo.
@@ -254,60 +231,46 @@ A partir de los resultados obtenidos durante las sesiones de pruebas, verificaci
 
 | Acción | Responsable | Fecha límite / sesión | Estado |
 |---|---|---|---|
-| Comprobar main desde limpio | Equipo | S8 | Realizado |
-| Ejecutar las pruebas automatizadas mediante Maven | Equipo | S8 | Realizado |
-| Generar el informe de cobertura de JaCoCo | Equipo | S8 | Realizado |
-| Configurar SonarQube en el proyecto | Equipo | S8 | Realizado |
-| Ejecutar el análisis actualizado de SonarQube | Equipo | S8 | Realizado |
-| Obtener la línea base de calidad | Equipo | S8 | Realizado |
-| Registrar las evidencias del análisis | Equipo | S8 | Realizado |
-| Documentar la línea base en QUALITY_PLAN.md | Equipo | S8 | En progreso |
-| Interpretar las condiciones incumplidas del Quality Gate | Equipo | S8 | En progreso |
-| Analizar y priorizar las incidencias detectadas | Por asignar | S8 | Pendiente |
-| Revisar el Security Hotspot detectado | Por asignar | S8 | Pendiente |
-| Incorporar la skill de análisis de calidad en AGENTS.md | Por asignar | S8 | Pendiente |
-| Analizar una incidencia con ayuda de IA agéntica | Por asignar | S8 | Pendiente |
-| Registrar las decisiones sobre las incidencias | Por asignar | S8 | Pendiente |
-| Seleccionar y justificar un candidato para el Hito 3 | Equipo | S8 | Pendiente |
-| Mejorar la cobertura de las pruebas | Por asignar | Por planificar | Pendiente |
-| Reducir la deuda técnica y las incidencias de mantenibilidad | Por asignar | Por planificar | Pendiente |
-| Actualizar la planificación del proyecto | Equipo | S8 | Pendiente |
-| Revisar la evolución de la calidad mediante un nuevo análisis | Por asignar | S9 | Pendiente |
+| Verificar el proyecto mediante Maven y JaCoCo | Equipo | S8 | Realizado |
+| Configurar SonarQube y obtener la línea base | Equipo | S8 | Realizado |
+| Interpretar el Quality Gate | Equipo | S8 | Realizado |
+| Registrar y priorizar las incidencias detectadas | Equipo | S8 | Realizado |
+| Incorporar la skill de calidad en AGENTS.md | Equipo | S8 | Realizado |
+| Diagnosticar, tratar y verificar INC-01 | Hugo Fernández Blanco | S8 | Realizado |
+| Ampliar las pruebas de regresión | Hugo Fernández Blanco | S8 | Realizado |
+| Comparar los resultados de calidad antes y después | Hugo Fernández Blanco | S8 | Realizado |
+| Mejorar la cobertura del código nuevo hasta superar el 60 % | Equipo | S8 | Realizado |
+| Revisar el Security Hotspot | Por asignar | Por planificar | Pendiente |
+| Mejorar la cobertura global de condiciones | Por asignar | Por planificar | Pendiente |
+| Tratar las incidencias de mantenibilidad restantes | Por asignar | Por planificar | Pendiente |
+| Seleccionar un candidato para continuar el Hito 3 | Equipo | S8/S9 | Pendiente |
+| Actualizar la planificación del proyecto | Equipo | S8 | En progreso |
+| Integrar los cambios mediante Pull Request | Equipo | S8 | Pendiente |
+| Comprobar main después de la integración | Equipo | S8 | Pendiente |
 
-El estado de estas acciones se actualizará conforme avance el proyecto. Las acciones de mejora deberán incorporarse a la planificación del equipo según su prioridad, impacto
-y esfuerzo necesario.
+El desarrollo detallado de la intervención sobre INC-01 se recoge en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+Las acciones de mejora deberán incorporarse a la planificación del equipo según su prioridad, impacto y esfuerzo necesario.
 
 ---
 
 ## 8. Preparación para el siguiente bloque de trabajo
 
-Tras las sesiones S6 y S7, Nexova dispone de pruebas automatizadas mediante JUnit, verificación mediante Maven y Surefire, y medición de cobertura mediante JaCoCo.
+Tras las sesiones S6, S7 y S8, Nexova dispone de un proceso de verificación automatizada mediante JUnit, Maven, Surefire, JaCoCo y SonarQube.
 
-Durante la sesión S8 se ha incorporado SonarQube como herramienta de análisis de calidad y se ha obtenido una línea base que permite conocer el estado actual del proyecto.
+Durante S8 se ha establecido una línea base de calidad, se han priorizado las incidencias detectadas y se ha realizado una intervención acotada sobre INC-01.
 
-Antes de la sesión S9, el equipo deberá:
+Estos resultados servirán como punto de partida para:
 
-- Analizar las incidencias detectadas por SonarQube.
-- Comprender las reglas asociadas a cada incidencia.
-- Evaluar su impacto real sobre el proyecto.
-- Establecer prioridades de corrección.
-- Identificar las incidencias que pueden aplazarse justificadamente.
-- Seleccionar un candidato adecuado para el Hito 3.
-- Realizar un diagnóstico humano previo a la intervención de la IA.
-- Identificar los riesgos asociados a las posibles modificaciones.
-- Determinar las pruebas necesarias para verificar que se mantiene
-  el comportamiento funcional de la aplicación.
+- **Seguimiento II:** revisión de las decisiones, evidencias y evolución de la calidad.
+- **S9:** mantenimiento, evolución y refactorización del código.
+- **Hito 3:** continuación de las actividades de mantenimiento de la calidad con IA agéntica.
+- **S10:** auditoría y cierre del Hito 3.
 
-Estos elementos servirán como punto de partida para:
+Las próximas intervenciones deberán partir del registro de incidencias, contar con aprobación humana y verificarse mediante pruebas de regresión y análisis de calidad.
 
-- **S9:** mantenimiento de la calidad y refactorización del código.
-- **Hito 3:** mantenimiento y mejora de la calidad con IA agéntica.
+La planificación específica del Hito 3 se recoge en el apartado 14.
 
-Las mejoras realizadas deberán verificarse mediante las pruebas automatizadas y un nuevo análisis de SonarQube, comparando los resultados obtenidos con la línea base registrada durante la S8.
-
-El equipo incorporará estas actividades a su planificación, teniendo en cuenta las prioridades de calidad.
-
----
 ---
 
 ## 9. Revisión del plan
@@ -340,8 +303,20 @@ Los resultados de los nuevos análisis de SonarQube se compararán con la línea
 ## 10. Resumen
 
 Los principales objetivos de calidad de Nexova son garantizar la fiabilidad de las funcionalidades, mantener una arquitectura comprensible y asegurar la trazabilidad de los cambios.
-El análisis realizado mediante SonarQube durante la sesión S8 ha permitido identificar problemas de cobertura, incidencias de mantenibilidad y un Security Hotspot pendiente de revisión.
-Las acciones prioritarias son mejorar la cobertura de las pruebas, analizar las incidencias detectadas y seleccionar un candidato adecuado para el Hito 3, garantizando que las mejoras no alteren el comportamiento funcional de la aplicación.
+
+Durante S8 se ha establecido una línea base de calidad mediante SonarQube y se ha realizado una primera intervención de mantenimiento sobre INC-01.
+
+Los resultados muestran una mejora de la mantenibilidad y de la cobertura, sin detectar regresiones en las pruebas ejecutadas. Sin embargo, el Quality Gate continúa sin superarse.
+
+La deuda técnica restante se mantiene registrada y priorizada para futuras intervenciones.
+
+### Documentación relacionada
+
+- [Registro de incidencias de calidad](QUALITY_ISSUES.md).
+- [Plan de pruebas y verificación](../testing/TEST_PLAN.md).
+- [AI-03 — Mantenimiento de la calidad con IA agéntica](../ai/AI-03-hito-mantenimiento-calidad.md).
+- [Declaración de uso de IA](../../AI_USAGE.md).
+- [Instrucciones para agentes](../../AGENTS.md).
 
 ---
 ## 11. Línea base de calidad de SonarQube
@@ -354,7 +329,8 @@ Las acciones prioritarias son mejorar la cobertura de las pruebas, analizar las 
 - **Commit analizado:** `812203f`.
 - **Rama de referencia:** `main`.
 - **Rama de trabajo:** `quality/sesion8-gestion-calidad`.
-- **Versión del proyecto:** 0.0.1
+- **Versión del proyecto:** 0.0.1-SNAPSHOT.
+- **Quality Profile:** Sonar way (Java).
 - **Quality Gate:** PlayTime-Code-Gate.
 - **Resultado del Quality Gate:** FAILED.
 
@@ -430,9 +406,12 @@ Estos resultados constituyen la línea base de referencia para evaluar las futur
 - [Security Hotspot detectado](../evidences/s8/security_hotspot.png).
 
 ---
-## 12. Interpretación del Quality Gate
+## 12. Interpretación inicial del Quality Gate
 
 El análisis realizado el 09/12/2026 ha obtenido un resultado FAILED en el Quality Gate PlayTime-Code-Gate debido al incumplimiento de cuatro condiciones.
+El Quality Profile Sonar way establece las reglas aplicables al análisis del código Java, mientras que el Quality Gate PlayTime-Code-Gate determina las condiciones que deben cumplirse para considerar aceptable el resultado del análisis.
+
+No se han realizado modificaciones intencionadas en estos mecanismos durante la intervención de S8.
 
 ### 12.1. Condiciones incumplidas
 
@@ -497,45 +476,160 @@ Después de realizar las acciones de mejora se deberá:
 6. Registrar las mejoras y las incidencias pendientes.
 7. Actualizar el Plan de Calidad.
 
+Los resultados de la aplicación de este procedimiento durante S8 se recogen en el apartado 15.
+
 ---
 ## 13. Registro y priorización de incidencias
 
-Las incidencias detectadas durante el análisis de SonarQube se han documentado en el siguiente registro:
+Las incidencias detectadas mediante SonarQube se documentan en el [Registro de incidencias de calidad](QUALITY_ISSUES.md).
 
-[Registro de incidencias de calidad](QUALITY_ISSUES.md).
+Este registro constituye la referencia principal para consultar:
 
-El registro incluye las reglas afectadas, los problemas detectados, su impacto, las prioridades propuestas, las posibles acciones de mejora, las decisiones, las evidencias y los resultados.
-Se han registrado los 14 Code Smells y el Security Hotspot identificados en la línea base de la sesión S8.
-Las decisiones y los resultados se actualizarán conforme se aprueben y verifiquen las intervenciones.
+- Identificador y regla asociada.
+- Archivo y componente afectado.
+- Descripción del problema.
+- Impacto sobre el proyecto.
+- Prioridad y esfuerzo estimado.
+- Diagnóstico humano.
+- Propuesta de tratamiento.
+- Decisión adoptada.
+- Estado y evidencias.
+
+Las incidencias se priorizan según su impacto real sobre el proyecto, y no únicamente según la severidad asignada automáticamente por SonarQube.
+
+El registro se actualizará conforme se realicen nuevas intervenciones o se detecten nuevos problemas de calidad.
+
+---
 
 ## 14. Preparación del Hito 3
 
-### Incidencia candidata
+### 14.1. Candidato inicial
 
 INC-01 — Complejidad cognitiva del método search() de PropertyService.java (java:S3776).
 
-### Intervención propuesta
+Esta incidencia se seleccionó por presentar un problema de mantenibilidad localizado, comprensible y verificable mediante pruebas de regresión.
 
-Extraer la validación de fechas a un método privado independiente, manteniendo el comportamiento funcional y los filtros de búsqueda existentes.
+### 14.2. Intervención realizada durante S8
 
-### Objetivo de calidad
+Durante S8 se ha realizado una intervención acotada sobre INC-01 mediante diagnóstico humano, análisis agéntico, aprobación, refactorización y verificación.
 
-Reducir la complejidad cognitiva del método hasta situarla dentro del límite establecido por SonarQube y mejorar la separación de responsabilidades.
+- **Rama:** quality/sesion8-gestion-calidad.
+- **Commit de refactorización:** e3156b1.
+- **Resultado:** incidencia resuelta y verificada.
+- **Integración en main:** pendiente.
 
-### Criterios de aceptación
+El proceso completo, incluyendo el diagnóstico, la comparación humano–agente, el plan aprobado, la implementación y las pruebas de regresión, se documenta en:
 
-- Mantener el comportamiento funcional existente.
-- Conservar las validaciones y los mensajes de error.
-- Incorporar pruebas de regresión de búsqueda.
-- Superar las pruebas automatizadas mediante Maven.
-- Verificar la resolución de INC-01 mediante SonarQube.
-- Comparar los resultados con la línea base de S8.
+[AI-03 — Hito 3 · Mantenimiento de la calidad con IA agéntica](../ai/AI-03-hito-mantenimiento-calidad.md).
 
-### Planificación
+### 14.3. Preparación de futuras intervenciones
 
-- Sesión prevista: S9.
-- Responsable: equipo nexova.
-- Estado: propuesta pendiente de aprobación.
-- Referencia: [Registro de incidencias](QUALITY_ISSUES.md).
+Para continuar las actividades de mantenimiento durante S9 se valorará la selección de un nuevo candidato entre las incidencias pendientes.
 
-La intervención se realizará en una rama independiente y será revisada antes de su integración en main.
+La selección deberá tener en cuenta:
+
+- El impacto real sobre la mantenibilidad.
+- La existencia de una causa concreta y localizable.
+- La posibilidad de realizar un cambio acotado.
+- La disponibilidad de pruebas de regresión.
+- La posibilidad de verificar los resultados mediante SonarQube.
+
+La selección y aprobación definitiva del nuevo candidato queda pendiente.
+
+Referencia: [Registro de incidencias de calidad](QUALITY_ISSUES.md).
+
+La intervención realizada durante S8 constituye un avance del Hito 3, pero no supone su cierre definitivo.
+
+---
+## 15. Comparación de calidad antes y después de la intervención (S8)
+
+### 15.1. Intervención realizada
+
+Durante S8 se incorporaron nueve pruebas de regresión y se realizó una refactorización acotada para resolver INC-01.
+
+El desarrollo detallado de la intervención se recoge en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+### 15.2. Identificación de los análisis
+
+| Elemento | Antes | Después |
+|---|---|---|
+| Fecha | 09/12/2026 | 09/12/2026 |
+| Commit | 812203f | e3156b1 |
+| Proyecto | Nexova | Nexova |
+| Versión | 0.0.1-SNAPSHOT | 0.0.1-SNAPSHOT |
+| Quality Gate | PlayTime-Code-Gate | PlayTime-Code-Gate |
+
+El Quality Profile identificado es Sonar way (Java). No se han realizado cambios intencionados en el perfil durante la intervención, aunque queda pendiente comprobar su coincidencia histórica.
+
+El análisis posterior se realizó desde la rama quality/sesion8-gestion-calidad, utilizando el mismo proyecto y criterio de código nuevo en SonarQube.
+
+Aunque SonarQube muestra los resultados bajo main, el segundo análisis corresponde a la rama de trabajo, todavía pendiente de integración.
+
+### 15.3. Comparación de métricas
+
+| Métrica | Antes | Después | Evolución |
+|---|---:|---:|---|
+| Code Smells | 14 | 13 | -1 |
+| Incidencias en código nuevo | 2 | 1 | -1 |
+| Cobertura global | 40,9 % | 51,9 % | +11 puntos porcentuales |
+| Cobertura de código nuevo | 34,5 % | 62,7 % | +28,2 puntos porcentuales |
+| Cobertura global de condiciones | 19,2 % | 42,4 % | +23,2 puntos porcentuales |
+| Duplicación | 0,0 % | 0,0 % | Sin cambios |
+| Deuda técnica global | 2 h 13 min | 2 h 7 min | -6 min |
+| Deuda técnica de código nuevo | 20 min | 14 min | -6 min |
+| Ratio de deuda técnica global | 0,5 % | 0,4 % | -0,1 puntos porcentuales |
+| Ratio de deuda técnica de código nuevo | 0,0 % | 0,0 % | Sin cambios |
+| Calificación de mantenibilidad | A | A | Sin cambios |
+| Security Hotspots | 1 | 1 | Sin cambios |
+| Problemas de fiabilidad | 0 | 0 | Sin cambios |
+| Problemas de seguridad | 0 | 0 | Sin cambios |
+| Condiciones incumplidas | 4 | 3 | -1 |
+| Quality Gate | FAILED | FAILED | Mejora parcial |
+
+### 15.4. Evolución del Quality Gate
+
+| Condición | Umbral | Antes | Después | Estado actual |
+|---|---|---:|---:|---|
+| Cobertura del código nuevo | >= 60 % | 34,5 % | 62,7 % | Cumplida |
+| Nuevas incidencias | 0 | 2 | 1 | Incumplida |
+| Cobertura global de condiciones | >= 60 % | 19,2 % | 42,4 % | Incumplida |
+| Code Smells totales | <= 10 | 14 | 13 | Incumplida |
+
+El Quality Gate continúa en estado FAILED, aunque se ha conseguido superar una de las cuatro condiciones inicialmente incumplidas.
+
+### 15.5. Verificación de regresión
+
+Las 20 pruebas automatizadas se ejecutaron correctamente antes y después de la refactorización, sin fallos, errores ni pruebas omitidas.
+
+En ambos casos, Maven finalizó con BUILD SUCCESS y se generó correctamente el informe de JaCoCo.
+
+El detalle de las pruebas se recoge en el [Plan de pruebas](../testing/TEST_PLAN.md) y en el apartado 8 de la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+### 15.6. Interpretación y decisión
+
+El nuevo análisis de SonarQube confirma que no quedan incidencias abiertas correspondientes a la regla java:S3776.
+
+La reducción de una incidencia de mantenibilidad y de seis minutos de deuda técnica refleja el efecto de la intervención sobre INC-01.
+
+Las mejoras de cobertura corresponden al conjunto de cambios realizados, incluyendo la incorporación de nueve pruebas de regresión, por lo que no deben atribuirse exclusivamente a la refactorización.
+
+Se acepta la corrección de INC-01 tras la revisión humana del código y la verificación de los resultados.
+
+Las incidencias restantes se mantienen registradas para su tratamiento posterior. No se realizarán correcciones adicionales únicamente con el objetivo de superar el Quality Gate.
+
+### 15.7. Evidencias
+
+**Línea base:**
+
+Las evidencias iniciales se encuentran en el apartado 11.6.
+
+**Resultados posteriores:**
+
+- [Nuevo análisis de SonarQube](../evidences/s8/analisis_sonar_despues_refactorizacion.png).
+- [Resultados de código nuevo](../evidences/s8/despues_new_code.png).
+- [Resultados globales](../evidences/s8/despues_overall_code.png).
+- [Resultados de mantenibilidad](../evidences/s8/despues_maintainability.png).
+- [Incidencias restantes](../evidences/s8/despues_issues.png).
+- [Resolución de INC-01](../evidences/s8/inc01_resuelta.png).
+
+Las evidencias específicas del uso de IA, la implementación y las pruebas de regresión se encuentran en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).

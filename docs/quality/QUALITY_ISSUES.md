@@ -4,8 +4,12 @@
 
 - **Equipo:** Nexova (Grupo 05).
 - **Sesión:** S8.
-- **Fecha del análisis:** 09/12/2026.
+- **Fecha de los análisis:** 09/12/2026.
+- **Última actualización:** 10/12/2026.
 - **Herramienta:** SonarQube.
+- **Commit de la línea base:** 812203f.
+- **Commit posterior a la intervención:** e3156b1.
+- **Rama de trabajo:** quality/sesion8-gestion-calidad.
 
 ## 2. Objetivo
 
@@ -13,7 +17,10 @@ Este documento recoge las incidencias de calidad detectadas mediante SonarQube, 
 
 El objetivo no es corregir automáticamente todas las incidencias, sino evaluar su impacto real sobre el proyecto y justificar las acciones de mejora.
 
-Documento relacionado: [Plan de Calidad](QUALITY_PLAN.md).
+### Documentación relacionada
+
+- [Plan de Calidad](QUALITY_PLAN.md): objetivos, criterios y evolución global de la calidad.
+- [AI-03 — Mantenimiento de la calidad con IA agéntica](../ai/AI-03-hito-mantenimiento-calidad.md): análisis e intervención supervisada sobre INC-01.
 
 ---
 
@@ -39,24 +46,42 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 ### INC-01. Complejidad cognitiva en PropertyService
 
 - **Regla:** java:S3776 — Complejidad cognitiva excesiva.
-- **Archivo y línea:** PropertyService.java, línea 78.
+- **Archivo y línea inicial:** PropertyService.java, línea 78.
 - **Método:** search(PropertySearch c).
 - **Tipo:** Code Smell.
-- **Severidad:** Critical.
-- **Esfuerzo estimado:** 6 minutos.
+- **Severidad inicial:** Critical.
+- **Esfuerzo estimado inicial:** 6 minutos.
 - **Prioridad propuesta:** Alta.
+- **Responsable de la intervención:** Hugo Fernández Blanco.
+- **Estado:** Resuelta y verificada. Pendiente de integración en main.
 
-**Problema:** El método search concentra numerosas validaciones y filtros, alcanzando una complejidad cognitiva de 16 frente al máximo permitido de 15.
+**Problema:** El método search concentra numerosas validaciones y filtros, alcanzando inicialmente una complejidad cognitiva de 16 frente al máximo permitido de 15.
 
-**Impacto:** Dificulta la comprensión y el mantenimiento de la lógica de búsqueda de inmuebles, aumentando el riesgo de introducir errores al modificarla. Se considera de prioridad alta por afectar a una funcionalidad relevante del proyecto.
+**Impacto:** Dificulta la comprensión y el mantenimiento de la lógica de búsqueda de inmuebles, aumentando el riesgo de introducir errores al modificarla. No se ha identificado un defecto funcional asociado.
 
-**Propuesta:** Extraer validaciones y condiciones de filtrado a métodos auxiliares, manteniendo el comportamiento original.
+**Propuesta:** Extraer las validaciones de fechas a un método privado independiente, manteniendo los filtros y el comportamiento original.
 
-**Decisión:** Pendiente de aprobación. Se considera una posible candidata para el Hito 3.
+**Decisión:** Se aprueba la refactorización acotada tras el diagnóstico humano y el análisis asistido por IA. Se establece como requisito incorporar y ejecutar pruebas de regresión antes de modificar el código de producción.
 
-**Evidencia:** [Incidencia de complejidad cognitiva](../evidences/s8/incidencia_complejidad_cognitiva.png).
+**Tratamiento realizado:** Extracción de las tres validaciones de fechas al método privado validateSearchDates().
 
-**Resultado:** Pendiente de intervención y verificación.
+**Verificación:** Se incorporaron nueve pruebas de regresión. Las 20 pruebas automatizadas se ejecutaron correctamente antes y después de la refactorización mediante Maven.
+
+**Resultado:** El nuevo análisis de SonarQube no muestra incidencias abiertas correspondientes a la regla java:S3776. Se elimina un Code Smell y se reduce la deuda técnica estimada en seis minutos.
+
+**Commit de refactorización:** e3156b1.
+
+**Evidencias:**
+
+- [Incidencia inicial](../evidences/s8/incidencia_complejidad_cognitiva.png).
+- [Resolución de INC-01](../evidences/s8/inc01_resuelta.png).
+- [Verificación después de la refactorización](../evidences/s8/verify_despues_refactorizacion.png).
+
+**Documentación relacionada:**
+
+- Diagnóstico humano previo: apartado 6 de este documento.
+- [Ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md): análisis agéntico, aprobación, implementación y verificación.
+- [Plan de Calidad](QUALITY_PLAN.md): comparación global de métricas antes y después, apartado 15.
 
 ---
 
@@ -232,7 +257,9 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Resultado:** Pendiente de intervención y verificación.
 
----### INC-09. Expresión regular en UserService
+---
+
+### INC-09. Expresión regular en UserService
 
 - **Regla:** java:S5852 — Uso de expresiones regulares potencialmente lentas.
 - **Archivo y línea:** UserService.java, línea 43.
@@ -257,38 +284,52 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 ---
 ## 5. Resumen de priorización
 
-| Incidencia | Cantidad | Prioridad propuesta | Acción propuesta |
-|---|---:|---|---|
-| INC-01. Complejidad cognitiva | 1 | Alta | Valorar refactorización para el Hito 3 |
-| INC-02. Literal properties | 1 | Media | Centralizar literal |
-| INC-03. Literal error | 1 | Media | Centralizar literal |
-| INC-04. Excepción genérica | 1 | Media | Revisar declaración |
-| INC-05. Excepción innecesaria | 1 | Media | Analizar junto con INC-04 |
-| INC-06. Lambdas en pruebas | 2 | Media | Mejorar precisión de las pruebas |
-| INC-07. Parametrización de pruebas | 1 | Baja | Valorar refactorización posterior |
-| INC-08. Nombre del paquete Web | 6 | Baja | Valorar cambio de nombre |
-| INC-09. Security Hotspot | 1 | Alta | Evaluar el riesgo de seguridad |
+| Incidencia | Cantidad inicial | Prioridad propuesta | Acción | Estado |
+|---|---:|---|---|---|
+| INC-01. Complejidad cognitiva | 1 | Alta | Extraer validaciones de fechas | Resuelta y verificada |
+| INC-02. Literal properties | 1 | Media | Centralizar literal | Pendiente |
+| INC-03. Literal error | 1 | Media | Centralizar literal | Pendiente |
+| INC-04. Excepción genérica | 1 | Media | Revisar declaración | Pendiente |
+| INC-05. Excepción innecesaria | 1 | Media | Analizar junto con INC-04 | Pendiente |
+| INC-06. Lambdas en pruebas | 2 | Media | Mejorar precisión de las pruebas | Pendiente |
+| INC-07. Parametrización de pruebas | 1 | Baja | Valorar refactorización posterior | Pendiente |
+| INC-08. Nombre del paquete Web | 6 | Baja | Valorar cambio de nombre | Pendiente |
+| INC-09. Security Hotspot | 1 | Alta | Evaluar el riesgo de seguridad | Pendiente de revisión |
+
+### Evolución de las incidencias
+
+| Indicador | Línea base S8 | Después de la intervención |
+|---|---:|---:|
+| Code Smells pendientes | 14 | 13 |
+| Security Hotspots pendientes | 1 | 1 |
+| Incidencias pendientes de prioridad alta | 2 | 1 |
+| Incidencias pendientes de prioridad media | 6 | 6 |
+| Incidencias pendientes de prioridad baja | 7 | 7 |
+| Total de incidencias pendientes, incluyendo Hotspots | 15 | 14 |
+| Deuda técnica estimada | 2 h 13 min | 2 h 7 min |
 
 ### Valoración general
 
-El análisis ha identificado 14 Code Smells y un Security Hotspot, distribuidos según la prioridad propuesta:
+La intervención realizada durante S8 ha permitido resolver INC-01, reduciendo el número de incidencias de mantenibilidad y la deuda técnica estimada.
 
-- Prioridad alta: 2.
-- Prioridad media: 6.
-- Prioridad baja: 7.
+La integración de esta corrección en main queda pendiente de la revisión de la Pull Request.
 
-La deuda técnica estimada por SonarQube para los Code Smells es de 2 horas y 13 minutos.
-Se propone prestar especial atención a la complejidad cognitiva de PropertyService y a la revisión del Security Hotspot de UserService.
-Las prioridades y acciones propuestas deberán ser revisadas y aprobadas por el equipo antes de realizar modificaciones en el código.
+Se mantiene como prioridad alta la revisión del Security Hotspot de UserService.java.
 
-## 6. Diagnóstico humano previo a la intervención con IA
+Las incidencias restantes deberán tratarse según su impacto real, esfuerzo y riesgo, previa aprobación humana.
+
+La evolución global de las métricas de calidad se recoge en el apartado 15 del [Plan de Calidad](QUALITY_PLAN.md).
+
+---
+
+## 6. Diagnóstico humano previo a la intervención con IA (S8)
 
 ### Incidencia seleccionada: INC-01
 
 - **Regla:** java:S3776.
 - **Archivo:** PropertyService.java.
 - **Método:** search().
-- **Complejidad cognitiva actual:** 16.
+- **Complejidad cognitiva inicial:** 16.
 - **Límite establecido:** 15.
 
 ### Causa del problema
@@ -321,50 +362,42 @@ Extraer la validación de las fechas a un método privado independiente, manteni
 
 ### Justificación de la selección
 
-Se selecciona esta incidencia como candidata para el Hito 3 porque afecta a una funcionalidad relevante de Nexova.
+Se seleccionó esta incidencia por afectar a una funcionalidad relevante de Nexova y presentar una causa concreta, localizada y comprensible.
 
-## 7. Análisis asistido por IA
+La intervención propuesta permitía mejorar la mantenibilidad mediante un cambio acotado y verificable, sin añadir nuevas funcionalidades.
 
-### Incidencia analizada
+Este apartado conserva el diagnóstico humano realizado antes de solicitar el análisis al agente de IA. La decisión posterior y el tratamiento realizado se documentan en INC-01 y en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+## 7. Análisis asistido por IA e intervención realizada
+
+### Incidencia seleccionada
 
 INC-01 — Complejidad cognitiva del método search() de PropertyService.java.
 
-### Propuesta del agente
+### Herramienta utilizada
 
-El agente ha aplicado la skill Software quality analysis definida en AGENTS.md.
+OpenAI Codex, aplicando la skill Software quality analysis definida en AGENTS.md.
 
-Su propuesta consiste en extraer la validación de fechas a un método privado independiente, conservando el
-comportamiento funcional existente.
+### Decisión adoptada
 
-Estima una reducción de la complejidad cognitiva de search() de 16 a 11 puntos, pendiente de verificar
-mediante un nuevo análisis de SonarQube.
+Tras comparar el diagnóstico humano con la propuesta del agente, se aprobó una refactorización acotada consistente en extraer las validaciones de fechas a un método privado independiente.
 
-También propone ampliar las pruebas de regresión para comprobar las fechas, los filtros de búsqueda y la
-disponibilidad de los alojamientos.
-
-### Comparación con el diagnóstico humano
-
-La propuesta del agente coincide con el diagnóstico humano inicial y aporta una identificación más detallada
-de los riesgos y las pruebas de regresión necesarias.
-
-### Decisión humana propuesta
-
-Aceptar la propuesta del agente y seleccionar INC-01 como candidata para el Hito 3, pendiente de aprobación por el equipo.
-Se prioriza una refactorización acotada frente a una reestructuración completa del método.
-
-### Justificación
-
-La intervención permite mejorar la mantenibilidad de una funcionalidad relevante sin introducir nuevos
-requisitos ni modificar su comportamiento.
-
-### Evidencia
-
-- [Análisis del agente de IA - Parte 1](../evidences/s8/analisis_ia_complejidad_cognitiva_1.png).
-- [Análisis del agente de IA - Parte 2](../evidences/s8/analisis_ia_complejidad_cognitiva_2.png).
-- [Análisis del agente de IA - Parte 3](../evidences/s8/analisis_ia_complejidad_cognitiva_3.png).
-- [Análisis del agente de IA - Parte 4](../evidences/s8/analisis_ia_complejidad_cognitiva_4.png).
+La intervención se realizó después de incorporar y verificar las pruebas de regresión necesarias.
 
 ### Resultado
 
-Análisis completado. No se ha modificado el código de producción.
-La refactorización y su verificación quedan pendientes de la intervención correspondiente.
+- Incidencia resuelta y verificada mediante SonarQube.
+- Nueve pruebas de regresión incorporadas.
+- 20 pruebas automatizadas superadas antes y después de la refactorización.
+- Commit de refactorización: e3156b1.
+- Integración en main pendiente.
+
+### Trazabilidad de la intervención
+
+El análisis completo del agente, el prompt utilizado, la comparación humano–agente, el plan aprobado, la revisión del código y las evidencias de verificación se documentan en:
+
+[AI-03 — Hito 3 · Mantenimiento de la calidad con IA agéntica](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+La evolución global de la calidad se recoge en el apartado 15 del [Plan de Calidad](QUALITY_PLAN.md).
+
+La intervención realizada durante S8 constituye un avance del Hito 3, cuyo desarrollo y cierre definitivo se completarán durante S9 y S10.

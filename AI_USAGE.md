@@ -74,24 +74,20 @@ Estas comprobaciones se realizaron satisfactoriamente.
 
 Durante el desarrollo del modulo "Consultar Inmuebles" y la integración del campo Descripción, usamos a nuestro agente como un asistente tecnico convencional.
 
-Casos de Uso
+### Casos de Uso
 
-# Diseño y arquitectura de consultar inmuebles
+- Diseño y arquitectura de consultar inmuebles
 Confirmar las necesidades de la historia del usuario, cumpliendo asi la navegacion entre la vista general y la ficha de detalle.
 Validacion de nuestra pagina web siguiendo la arquitectura de 4 capas (Entidad, Repositorio, Servicio y Controlador)guiando el diseño de las buenas practicas con esta arquitectura, confirmando la vista detallada mediante enlace directo.
 
-
-# Creacion de la ficha detalle y Enlace de Visitas
+- Creacion de la ficha detalle y Enlace de Visitas
 Conexion de nuestro listado principal 'properties.html' con la nueva lista individual 'property-detail.html'
 Nos indico exactamente como poner el boton o enlace en cada tarjeta de nuestro listado para que al pulsarlo abra la ficha individual del inmueble correcto.
 Nos ayudo a configurar la ruta web en el codigo del servidor ('PropertyController') para que detecte que inmueble ha pinchado nuestro usuario, recupere sus datos y se los mande a pantalla.
 
-
-
-# Añadiendo el campo description
+- Añadiendo el campo description
 
 Diseñamos la incorporación del atributo 'description' en la entidad property sin romper los test y el constructor legacy. Debido a la observacion de que no habria informacion mas extendidada al consultar el inmueble mas a detalles por parte del cliente. La IA identifico la necesidad de sobrecargar los constructores para java pasando se soportar de 3 a 4 parametros, al igual que los tests.
-
 
 ### Resultado
 
@@ -165,60 +161,71 @@ La demostración verde-rojo-verde permitió comprobar que la prueba CP-04 detect
 
 La IA se utilizó como herramienta de apoyo. La ejecución de los comandos, la comprobación de resultados y las decisiones sobre los cambios se realizaron mediante intervención humana.
 
-## S8 – Análisis de calidad con IA agéntica
+## S8 — Análisis y mantenimiento de la calidad con IA agéntica
 
 ### Objetivo
 
-Analizar una incidencia detectada por SonarQube y valorar una posible intervención de mejora de la mantenibilidad del código de Nexova.
+Utilizar IA agéntica como apoyo para analizar y resolver una incidencia de mantenibilidad detectada mediante SonarQube, manteniendo la supervisión humana y el comportamiento funcional de Nexova.
 
-### Plan humano previo
+### Herramienta utilizada
 
-Se revisaron los resultados de SonarQube y se registraron y priorizaron las incidencias detectadas.
+OpenAI Codex, integrado en Visual Studio Code, aplicando la skill Software quality analysis definida en AGENTS.md.
 
-Se seleccionó INC-01 (java:S3776), relativa a la complejidad cognitiva del método search() de PropertyService.java, como posible candidata para el Hito 3.
+### Planificación humana previa
 
-La propuesta humana inicial consistió en extraer la validación de fechas a un método privado independiente.
+Se revisaron los resultados de SonarQube, se registraron y priorizaron las incidencias y se seleccionó INC-01 (java:S3776), relativa a la complejidad cognitiva del método search() de PropertyService.java.
+
+La propuesta humana inicial consistió en extraer las validaciones de fechas a un método privado independiente.
 
 ### Uso de la IA
 
-Se utilizó el agente de IA de Visual Studio Code aplicando la skill Software quality analysis definida en AGENTS.md.
+El agente colaboró en:
 
-Se solicitó un análisis de la regla, su impacto, las alternativas de tratamiento, los riesgos y las pruebas de regresión necesarias, sin permitir modificaciones en los archivos.
+- El análisis de la incidencia, su causa e impacto.
+- La identificación de alternativas de tratamiento y riesgos.
+- El diseño e implementación de nueve pruebas de regresión.
+- La refactorización acotada del método search().
+- La documentación de la intervención.
 
-### Evaluación de la propuesta
+El trabajo se realizó de forma progresiva, diferenciando el análisis inicial, la incorporación de pruebas y la modificación del código de producción.
 
-La propuesta del agente coincidió con el diagnóstico humano inicial y aportó una descripción más detallada de los riesgos y las pruebas de regresión.
+### Revisión y decisiones humanas
 
-El agente estimó una reducción de la complejidad cognitiva de 16 a 11 puntos, pendiente de verificar mediante SonarQube.
+Se aceptó la propuesta de extraer las validaciones de fechas a un método privado denominado validateSearchDates().
 
-### Decisión humana
+Se establecieron los siguientes límites:
 
-Se propone aceptar la intervención planteada por el agente y seleccionar INC-01 como candidata para el Hito 3, pendiente de aprobación por el equipo.
+- Mantener las validaciones y los mensajes de error.
+- Conservar los filtros de búsqueda y la lógica de disponibilidad.
+- Incorporar y verificar las pruebas antes de refactorizar.
+- No modificar otras funcionalidades ni corregir incidencias ajenas.
+- Revisar los cambios generados antes de aceptar la intervención.
 
 ### Verificación y resultado
 
-Se revisó la respuesta del agente y se comparó con el diagnóstico humano previo.
+La intervención se verificó mediante Maven, JaCoCo y SonarQube.
 
-No se realizaron modificaciones en el código de producción. La refactorización, las pruebas de
-regresión y el nuevo análisis de SonarQube quedan pendientes.
+- Nueve pruebas de regresión incorporadas.
+- 20 pruebas automatizadas superadas antes y después de la refactorización.
+- BUILD SUCCESS en ambas verificaciones.
+- INC-01 resuelta y verificada mediante SonarQube.
+- Reducción de un Code Smell y seis minutos de deuda técnica estimada.
+- Mejora de la cobertura de pruebas.
+- Quality Gate todavía en estado FAILED.
 
-### Evidencias
+La intervención se realizó en la rama quality/sesion8-gestion-calidad y queda identificada mediante el commit e3156b1.
 
+La integración en main queda pendiente de la revisión de la Pull Request.
+
+### Documentación y evidencias
+
+El proceso completo de diagnóstico humano, análisis agéntico, aprobación, implementación, revisión y verificación se documenta en:
+
+- [AI-03 — Hito 3 · Mantenimiento de la calidad con IA agéntica](docs/ai/AI-03-hito-mantenimiento-calidad.md).
 - [Plan de Calidad](docs/quality/QUALITY_PLAN.md).
-- [Registro de incidencias](docs/quality/QUALITY_ISSUES.md).
-- [Respuesta del agente - Parte 1](docs/evidences/s8/analisis_ia_complejidad_cognitiva_1.png).
-- [Respuesta del agente - Parte 2](docs/evidences/s8/analisis_ia_complejidad_cognitiva_2.png).
-- [Respuesta del agente - Parte 3](docs/evidences/s8/analisis_ia_complejidad_cognitiva_3.png).
-- [Respuesta del agente - Parte 4](docs/evidences/s8/analisis_ia_complejidad_cognitiva_4.png).
+- [Registro de incidencias de calidad](docs/quality/QUALITY_ISSUES.md).
+- [Plan de pruebas y verificación](docs/testing/TEST_PLAN.md).
 
-## Seguimiento del uso de IA
+Las evidencias específicas de la intervención se encuentran referenciadas en la ficha AI-03.
 
-Los futuros usos relevantes de inteligencia artificial se documentarán indicando:
-
-- La tarea o historia de usuario relacionada.
-- El objetivo de la intervención.
-- El plan humano previo.
-- La propuesta realizada por la IA.
-- Las decisiones de aceptación, modificación o rechazo.
-- Las pruebas y verificaciones realizadas.
-- Las evidencias asociadas en GitHub.
+Esta intervención constituye un avance del Hito 3, cuyo desarrollo y cierre definitivo se completarán durante S9 y S10.
