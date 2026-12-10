@@ -21,7 +21,7 @@ class PropertySearchTest {
 
     private final PropertyRepository properties = mock(PropertyRepository.class);
     private final AvailabilityPeriodRepository availability = mock(AvailabilityPeriodRepository.class);
-    private final PropertyService service = new PropertyService(properties, availability);
+    private final PropertyService service = new PropertyService(properties, null, availability);
 
     @ParameterizedTest
     @CsvSource({
