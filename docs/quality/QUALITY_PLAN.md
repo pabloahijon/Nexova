@@ -555,7 +555,7 @@ Se selecciona porque:
 - Permite un cambio acotado, verificable mediante pruebas de regresión y un nuevo análisis de SonarQube.
 - Requiere una decisión justificada entre varias alternativas de tratamiento.
 
-El diagnóstico humano, el análisis agéntico, el plan aprobado y la verificación se documentarán en el [Registro de incidencias de calidad](QUALITY_ISSUES.md) y en la ficha AI-04.
+El diagnóstico humano, el análisis agéntico, el plan aprobado y la verificación se documentarán en el [Registro de incidencias de calidad](QUALITY_ISSUES.md) y en el apartado 14 de la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
 
 La intervención realizada durante S8 constituye un avance del Hito 3, pero no supone su cierre definitivo.
 
