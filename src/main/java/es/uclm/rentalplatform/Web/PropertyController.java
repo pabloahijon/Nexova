@@ -111,7 +111,12 @@ public class PropertyController {
             }
         } catch (IllegalArgumentException exception) {
             model.addAttribute("publicationError", exception.getMessage());
-            populateFormOptions(model, new LinkedHashMap<>(), EnumSet.noneOf(Amenity.class));
+            Map<String, Object> filters = new LinkedHashMap<>();
+            for (String key : new String[] {"city", "type", "checkIn", "checkOut", "guests", "minPrice", "maxPrice"}) {
+                filters.put(key, null);
+            }
+            filters.put("instant", false);
+            populateFormOptions(model, filters, EnumSet.noneOf(Amenity.class));
             model.addAttribute("properties", propertyService.findAll());
             return "properties";
         }
