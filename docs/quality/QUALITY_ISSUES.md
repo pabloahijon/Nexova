@@ -3,13 +3,14 @@
 ## 1. Identificación
 
 - **Equipo:** Nexova (Grupo 05).
-- **Sesión:** S8.
+- **Sesión:** S8 y S9.
 - **Fecha de los análisis:** 09/12/2026.
-- **Última actualización:** 10/12/2026.
+- **Última actualización:** 16/12/2026.
 - **Herramienta:** SonarQube.
 - **Commit de la línea base:** 812203f.
 - **Commit posterior a la intervención:** e3156b1.
-- **Rama de trabajo:** quality/sesion8-gestion-calidad.
+- **Rama de trabajo S8:** quality/sesion8-gestion-calidad.
+- **Rama de trabajo S9:** quality/sesion9-mantenimiento-calidad.
 
 ## 2. Objetivo
 
@@ -268,6 +269,8 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 - **Categoría:** Denial of Service (DoS).
 - **Prioridad de revisión de SonarQube:** Medium.
 - **Prioridad propuesta:** Alta.
+- **Responsable de la intervención:** Irene Caraballo Jerez.
+- **Estado:** Seleccionada como objetivo de mantenimiento de S9.
 
 **Problema:** La expresión regular utilizada para validar el correo electrónico durante el registro de usuarios podría presentar un tiempo de ejecución excesivo ante determinadas entradas.
 
@@ -275,7 +278,16 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Revisar la expresión regular EMAIL_PATTERN, comprobar las restricciones de longitud de las entradas y valorar alternativas de validación más seguras si se confirma el riesgo.
 
-**Decisión:** Pendiente de revisión y aprobación por el equipo.
+**Decisión:** Seleccionada como objetivo de la intervención de mantenimiento del Hito 3 durante S9. El tratamiento definitivo queda pendiente del diagnóstico humano, el análisis agéntico y la aprobación del plan por el equipo.
+
+**Justificación de la selección:**
+
+- Es la única incidencia pendiente con prioridad alta.
+- Afecta a un flujo funcional relevante: el registro de usuarios.
+- Mantiene la calificación de revisión de seguridad en E mientras no se revise.
+- La causa está localizada en una única constante y un único método.
+- Permite un cambio acotado y verificable mediante pruebas de regresión y un nuevo análisis de SonarQube.
+- Exige una decisión justificada entre varias alternativas: modificar la expresión regular, limitar la longitud de la entrada, sustituirla por otra validación o marcar el hotspot como seguro.
 
 **Evidencia:** [Security Hotspot detectado](../evidences/s8/security_hotspot.png).
 
@@ -294,7 +306,7 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 | INC-06. Lambdas en pruebas | 2 | Media | Mejorar precisión de las pruebas | Pendiente |
 | INC-07. Parametrización de pruebas | 1 | Baja | Valorar refactorización posterior | Pendiente |
 | INC-08. Nombre del paquete Web | 6 | Baja | Valorar cambio de nombre | Pendiente |
-| INC-09. Security Hotspot | 1 | Alta | Evaluar el riesgo de seguridad | Pendiente de revisión |
+| INC-09. Security Hotspot | 1 | Alta | Evaluar el riesgo de seguridad | Seleccionada para S9 |
 
 ### Evolución de las incidencias
 
