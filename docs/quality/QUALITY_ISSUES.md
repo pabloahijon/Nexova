@@ -482,4 +482,4 @@ Combinar las alternativas 1 y 2:
 
 La justificación de la selección de INC-09 se recoge en su ficha del apartado 4.
 
-Este apartado conserva el diagnóstico humano realizado antes de solicitar el análisis al agente de IA. La comparación con la propuesta del agente y la decisión final se documentarán en la ficha AI-04.
+Este apartado conserva el diagnóstico humano realizado antes de solicitar el análisis al agente de IA. La comparación con la propuesta del agente y la decisión final se documentan en el apartado 14 de la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
