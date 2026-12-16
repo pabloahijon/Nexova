@@ -127,7 +127,58 @@ Consulta el Plan de Calidad (docs/quality/QUALITY_PLAN.md), el registro de incid
 
 ## 5. Análisis y propuesta del agente
 
-Pendiente.
+### Interpretación del problema
+
+La regla java:S5852 señala expresiones regulares cuyo tiempo de ejecución puede crecer de forma superlineal con la longitud de la entrada debido al backtracking.
+
+En `^[^@\s]+@[^@\s]+\.[^@\s]+$`, la parte del dominio está formada por `[^@\s]+`, un punto literal y otro `[^@\s]+`. Como el primer bloque también acepta puntos, una misma entrada puede repartirse de muchas formas entre los tres elementos.
+
+El agente matiza el caso de riesgo descrito en el diagnóstico humano:
+
+- Un correo largo **sin ningún punto** en el dominio se rechaza en tiempo lineal, ya que el motor solo busca un punto que no existe.
+- El caso problemático es un dominio con **muchos puntos consecutivos seguido de un carácter que impide la coincidencia final**, por ejemplo `"a@" + "." * n + "@"`. Para cada posible reparto de los puntos entre el primer bloque y el punto literal, el segundo bloque vuelve a recorrer el resto de la cadena antes de fallar, por lo que el tiempo crece de forma **cuadrática**.
+
+### ¿Es un riesgo real en Nexova?
+
+Sí. El método register() aplica la expresión regular sin comprobar antes la longitud del correo, y la restricción `type="email"` del formulario solo actúa en el navegador. Con el tamaño máximo de petición por defecto de Tomcat (2 MB) es posible enviar un correo de cerca de dos millones de caracteres, lo que podría mantener ocupado un hilo del servidor durante un tiempo muy elevado.
+
+### Alternativas propuestas
+
+| Alternativa | Valoración del agente |
+|---|---|
+| 1. Limitar la longitud del correo a 254 caracteres antes de la expresión regular | Mitiga el riesgo: con 254 caracteres el peor caso es de unas 64.000 operaciones, un coste despreciable. No elimina la causa |
+| 2. Reescribir la expresión regular como `^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$` | Elimina la causa: las etiquetas del dominio no admiten puntos y solo pueden separarse por un punto literal, por lo que no existe ambigüedad ni backtracking excesivo |
+| 3. Utilizar la anotación `@Email` de Jakarta Bean Validation | Descartada: añade una dependencia, desplaza la validación fuera del servicio y cambia el conjunto de correos aceptados |
+| 4. Marcar el Security Hotspot como seguro sin cambios | Descartada: el riesgo es explotable |
+
+### Cambios de comportamiento detectados
+
+La nueva expresión regular dejaría de aceptar correos que actualmente se aceptan:
+
+- `a@.b.c` (dominio que empieza por punto).
+- `a@b..c` (puntos consecutivos).
+- `a@b.c.` (dominio que termina en punto), caso no identificado en el diagnóstico humano.
+
+Ninguno de ellos es una dirección válida, por lo que el cambio se considera aceptable.
+
+### Riesgos y pruebas de regresión recomendadas
+
+- Correos válidos que deben seguir aceptándose: `ana@uclm.es`, `a.b@sub.dominio.com`, correos con mayúsculas o espacios al inicio y al final (se normalizan).
+- Correos inválidos que deben seguir rechazándose: sin `@`, sin dominio, sin punto en el dominio, con espacios intermedios y con más de una `@`.
+- Correo de 255 caracteres: debe rechazarse con el mensaje de formato no válido.
+- Prueba de tiempo con `"a@" + "." * 50000 + "@"`: debe resolverse en menos de un segundo. **Con el código actual esta prueba fallará**, lo que sirve como evidencia del problema antes de la refactorización.
+- Comprobar que los mensajes de error no cambian.
+
+### Recomendación del agente
+
+Aplicar la combinación de las alternativas 1 y 2, coincidiendo con la propuesta humana:
+
+1. Añadir una constante `MAX_EMAIL_LENGTH = 254` y comprobar la longitud antes de aplicar la expresión regular, reutilizando el mensaje actual de formato no válido.
+2. Sustituir EMAIL_PATTERN por la expresión regular sin solapamiento.
+
+Tras el nuevo análisis, si SonarQube mantiene el Security Hotspot, el equipo deberá revisarlo manualmente y marcarlo como revisado, justificando la decisión.
+
+El agente no ha modificado ningún archivo y queda a la espera de la aprobación humana.
 
 ---
 
