@@ -12,7 +12,8 @@ import es.uclm.rentalplatform.repository.UserRepository;
 @Service
 public class UserService {
 
-    private static final String EMAIL_PATTERN = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$";
+    private static final String EMAIL_PATTERN = "^[^@\\s]+@[^@\\s.]+(\\.[^@\\s.]+)+$";
+    private static final int MAX_EMAIL_LENGTH = 254;
     private static final int MIN_PASSWORD_LENGTH = 8;
 
     private final UserRepository userRepository;
@@ -40,7 +41,7 @@ public class UserService {
         }
 
         String email = user.getEmail().trim().toLowerCase();
-        if (!email.matches(EMAIL_PATTERN)) {
+        if (email.length() > MAX_EMAIL_LENGTH || !email.matches(EMAIL_PATTERN)) {
             throw new IllegalArgumentException("El correo electrónico no tiene un formato válido.");
         }
         if (isBlank(user.getPassword()) || user.getPassword().length() < MIN_PASSWORD_LENGTH) {
