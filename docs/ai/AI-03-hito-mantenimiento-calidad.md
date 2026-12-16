@@ -733,6 +733,27 @@ Se acepta que la nueva expresión regular rechace `a@.b.c`, `a@b..c` y `a@b.c.`,
 - No se tratan otras incidencias del registro.
 - El agente implementará únicamente el cambio aprobado. Cualquier cambio adicional requerirá una nueva aprobación humana.
 
+#### Ampliación del plan aprobado tras el análisis posterior
+
+**Hallazgo:** el análisis de SonarQube realizado tras la refactorización (commit 5ce1861) detectó una nueva incidencia en la expresión regular introducida: java:S5998 — *Regular expressions should not overflow the stack* (Bug, severidad Major), en la constante EMAIL_PATTERN de UserService.java.
+
+El grupo repetido `(\.[^@\s.]+)+` hace que el motor de expresiones regulares de Java utilice recursión por cada repetición. Se ha comprobado que la expresión regular, aplicada sin límite de longitud, provoca `StackOverflowError` a partir de unos 10.000 caracteres. En register() el riesgo está mitigado, ya que la longitud máxima de 254 caracteres se comprueba antes de aplicar la expresión regular, pero el plan aprobado exigía no introducir nuevas incidencias en el código modificado.
+
+**Cambio aprobado:** sustituir el grupo repetido por un grupo no capturador con cuantificador posesivo:
+
+`^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)++$`
+
+El cuantificador posesivo evita la recursión y el backtracking sobre las repeticiones del grupo, manteniendo el mismo conjunto de correos aceptados y rechazados.
+
+**Alcance:** únicamente la constante EMAIL_PATTERN. Se mantienen el límite de 254 caracteres, los mensajes de error y las pruebas existentes.
+
+**Verificación prevista:**
+
+- Las 37 pruebas automatizadas, incluidas las 17 de UserServiceTest, deben seguir superándose.
+- En el nuevo análisis de SonarQube debe desaparecer java:S5998 y no debe reaparecer el Security Hotspot java:S5852.
+
+**Criterio de reversión:** si falla alguna prueba o SonarQube mantiene alguna de las dos incidencias, se documentará el resultado y se decidirá de nuevo el tratamiento.
+
 ### 14.7. Implementación supervisada
 
 - **Tipo de mantenimiento:** preventivo.
