@@ -184,7 +184,61 @@ El agente no ha modificado ningún archivo y queda a la espera de la aprobación
 
 ## 6. Comparación humano–agente y decisión aprobada
 
-Pendiente.
+### Comparación de los análisis
+
+| Resultado | Detalle |
+|---|---|
+| **Coincide** | Misma regla, archivo y método afectados. Misma valoración de las alternativas 3 y 4. Misma recomendación: limitar la longitud a 254 caracteres y reescribir la expresión regular sin solapamiento. Mismas pruebas básicas de correos válidos e inválidos |
+| **Aporta** | Identifica correctamente la entrada que provoca el backtracking cuadrático (dominio con muchos puntos consecutivos seguido de un carácter que impide la coincidencia). Cuantifica el riesgo con el tamaño máximo de petición de Tomcat. Detecta un cambio de comportamiento adicional (`a@b.c.`). Advierte de que el hotspot puede requerir una revisión manual en SonarQube |
+| **Contradice** | El diagnóstico humano situaba el riesgo en un correo largo sin ningún punto en el dominio. El agente demuestra que ese caso se resuelve en tiempo lineal |
+| **Rechazado** | No se ha rechazado ninguna parte de la propuesta: el agente no inventa datos, no oculta la incidencia, no cambia requisitos ni propone modificar código ajeno |
+
+### Revisión humana de la propuesta
+
+El equipo ha revisado la discrepancia sobre el caso de riesgo y acepta la corrección del agente, ya que el punto literal solo puede colocarse de muchas formas distintas cuando el dominio contiene puntos. La propuesta de tratamiento no cambia, pero la prueba de rendimiento se diseñará con la entrada indicada por el agente.
+
+Se acepta que la nueva expresión regular rechace `a@.b.c`, `a@b..c` y `a@b.c.`, por no tratarse de direcciones válidas.
+
+### Plan final aprobado
+
+**Alcance**
+
+- Archivo de producción: UserService.java.
+- Elementos afectados: constante EMAIL_PATTERN, nueva constante MAX_EMAIL_LENGTH y la comprobación del correo en register().
+- Archivo de pruebas nuevo: UserServiceTest.java.
+
+**Cambio**
+
+- Tipo de mantenimiento: preventivo.
+- Añadir `MAX_EMAIL_LENGTH = 254` y rechazar los correos que la superen antes de aplicar la expresión regular, con el mensaje actual de formato no válido.
+- Sustituir EMAIL_PATTERN por `^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$`.
+
+**Orden de la intervención**
+
+1. Añadir pruebas de correos válidos e inválidos, que deben superarse con el código actual.
+2. Añadir la prueba de rendimiento, que debe fallar con el código actual como evidencia del problema.
+3. Ejecutar `.\mvnw.cmd clean verify` y registrar el resultado previo.
+4. Aplicar la refactorización aprobada.
+5. Ejecutar `.\mvnw.cmd clean verify` y comprobar que todas las pruebas se superan.
+6. Ejecutar un nuevo análisis de SonarQube y compararlo con la línea base.
+
+**Criterio de aceptación**
+
+- Todas las pruebas automatizadas se superan, sin eliminar ni debilitar pruebas existentes.
+- La prueba de rendimiento se resuelve en menos de un segundo.
+- El Security Hotspot desaparece o queda revisado y justificado en SonarQube.
+- No aparecen nuevas incidencias en el código modificado.
+
+**Criterio de reversión**
+
+- Se revertirá el cambio si deja de aceptarse algún correo válido o si se produce cualquier regresión funcional.
+
+### Límites de la intervención
+
+- No se modifican el resto de validaciones de register(), los mensajes de error, el formulario de registro ni la entidad User.
+- No se modifican el Quality Profile ni el Quality Gate.
+- No se tratan otras incidencias del registro.
+- El agente implementará únicamente el cambio aprobado. Cualquier cambio adicional requerirá una nueva aprobación humana.
 
 ---
 
