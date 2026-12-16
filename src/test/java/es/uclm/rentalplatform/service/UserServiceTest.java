@@ -10,8 +10,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.time.Duration;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -95,6 +98,49 @@ class UserServiceTest {
 
         // ASSERT
         assertEquals(MENSAJE_FORMATO_INVALIDO, ex.getMessage());
+        verify(repository, never()).save(any(User.class));
+    }
+
+    @Test
+    void rechazarEmailQueSuperaLaLongitudMaxima() {
+        // ARRANGE: 247 + 8 = 255 caracteres
+        String email = "a".repeat(247) + "@uclm.es";
+
+        // ACT
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> service.register(usuarioConEmail(email)));
+
+        // ASSERT
+        assertEquals(MENSAJE_FORMATO_INVALIDO, ex.getMessage());
+        verify(repository, never()).save(any(User.class));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "ana@.uclm.es",
+            "ana@uclm..es",
+            "ana@uclm.es."
+    })
+    void rechazarEmailConPuntosIncorrectosEnElDominio(String email) {
+        // ACT
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> service.register(usuarioConEmail(email)));
+
+        // ASSERT
+        assertEquals(MENSAJE_FORMATO_INVALIDO, ex.getMessage());
+        verify(repository, never()).save(any(User.class));
+    }
+
+    @Test
+    void rechazarEntradaMaliciosaEnTiempoAcotado() {
+        // ARRANGE: dominio con muchos puntos seguido de un carácter que impide
+        // la coincidencia final (caso de backtracking identificado en INC-09)
+        String email = "a@" + ".".repeat(100_000) + "@";
+
+        // ACT + ASSERT: la validación debe terminar en menos de un segundo
+        assertTimeoutPreemptively(Duration.ofSeconds(1), () ->
+                assertThrows(IllegalArgumentException.class,
+                        () -> service.register(usuarioConEmail(email))));
         verify(repository, never()).save(any(User.class));
     }
 }
