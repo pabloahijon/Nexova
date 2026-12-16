@@ -413,3 +413,73 @@ El análisis completo del agente, el prompt utilizado, la comparación humano–
 La evolución global de la calidad se recoge en el apartado 15 del [Plan de Calidad](QUALITY_PLAN.md).
 
 La intervención realizada durante S8 constituye un avance del Hito 3, cuyo desarrollo y cierre definitivo se completarán durante S9 y S10.
+
+---
+
+## 8. Diagnóstico humano previo a la intervención con IA (S9)
+
+### Incidencia seleccionada: INC-09
+
+- **Regla:** java:S5852 — Expresiones regulares potencialmente lentas.
+- **Tipo:** Security Hotspot (Denial of Service).
+- **Archivo:** UserService.java.
+- **Método:** register(User user), línea 43.
+- **Elemento afectado:** constante EMAIL_PATTERN.
+- **Commit analizado:** 3712a6d (main).
+
+### Causa del problema
+
+La validación del correo electrónico utiliza la expresión regular `^[^@\s]+@[^@\s]+\.[^@\s]+$`.
+
+En la parte del dominio, el bloque `[^@\s]+` también acepta puntos, por lo que se solapa con el `\.` que aparece a continuación. Ante un correo muy largo que no contiene ningún punto en el dominio, el motor de expresiones regulares prueba un gran número de combinaciones antes de rechazar la entrada (backtracking), y el tiempo de validación crece de forma cuadrática con la longitud.
+
+Además, el servidor no limita la longitud del correo antes de aplicar la expresión regular. El atributo `type="email"` del formulario solo actúa en el navegador y puede evitarse enviando la petición directamente.
+
+### Impacto
+
+Una petición de registro con un correo de varios miles de caracteres podría consumir un tiempo de CPU elevado y afectar a la disponibilidad de la aplicación.
+
+Con correos de longitud normal la validación funciona correctamente y no se ha identificado ningún defecto funcional asociado.
+
+### Alternativas consideradas
+
+| Alternativa | Valoración |
+|---|---|
+| 1. Limitar la longitud del correo a 254 caracteres antes de aplicar la expresión regular | Acota el coste de la validación y coincide con la longitud máxima habitual de un correo electrónico |
+| 2. Reescribir la expresión regular eliminando el solapamiento | Elimina la causa del backtracking manteniendo una validación equivalente |
+| 3. Sustituir la expresión regular por una validación manual (indexOf / lastIndexOf) | Descartada: supone reescribir más código del necesario y aumenta el riesgo de cambiar el comportamiento |
+| 4. Marcar el Security Hotspot como seguro | Descartada: el riesgo existe y no puede justificarse sin modificar el código |
+
+### Propuesta humana inicial
+
+Combinar las alternativas 1 y 2:
+
+- Comprobar que el correo no supera los 254 caracteres antes de aplicar la expresión regular.
+- Reescribir la expresión regular sin solapamiento, por ejemplo: `^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$`.
+
+### Qué no se va a modificar
+
+- El resto de validaciones del método register().
+- Los mensajes de error existentes.
+- El formulario de registro.
+- La entidad User.
+
+### Riesgos
+
+- Rechazar correos que actualmente se aceptan, como `a@.b.c` o `a@b..c`, que no son direcciones válidas.
+- Aceptar involuntariamente correos que actualmente se rechazan.
+- Modificar los mensajes de error mostrados al usuario.
+
+### Verificación prevista
+
+- Pruebas con correos válidos.
+- Pruebas con correos inválidos, incluyendo un correo de 255 caracteres.
+- Prueba de tiempo de ejecución con una entrada maliciosa.
+- Ejecución de `.\mvnw.cmd clean verify`.
+- Nuevo análisis de SonarQube y comparación con la línea base de S8.
+
+### Justificación de la selección
+
+La justificación de la selección de INC-09 se recoge en su ficha del apartado 4.
+
+Este apartado conserva el diagnóstico humano realizado antes de solicitar el análisis al agente de IA. La comparación con la propuesta del agente y la decisión final se documentarán en la ficha AI-04.
