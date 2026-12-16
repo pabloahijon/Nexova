@@ -12,7 +12,7 @@ import es.uclm.rentalplatform.repository.UserRepository;
 @Service
 public class UserService {
 
-    private static final String EMAIL_PATTERN = "^[^@\\s]+@[^@\\s.]+(\\.[^@\\s.]+)+$";
+    private static final String EMAIL_PATTERN = "^[^@\\s]+@[^@\\s.]+(?:\\.[^@\\s.]+)++$";
     private static final int MAX_EMAIL_LENGTH = 254;
     private static final int MIN_PASSWORD_LENGTH = 8;
 
