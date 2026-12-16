@@ -111,12 +111,7 @@ public class PropertyController {
             }
         } catch (IllegalArgumentException exception) {
             model.addAttribute("publicationError", exception.getMessage());
-            Map<String, Object> filters = new LinkedHashMap<>();
-            for (String key : new String[] {"city", "type", "checkIn", "checkOut", "guests", "minPrice", "maxPrice"}) {
-                filters.put(key, null);
-            }
-            filters.put("instant", false);
-            populateFormOptions(model, filters, EnumSet.noneOf(Amenity.class));
+            populateFormOptions(model, emptyFilters(), EnumSet.noneOf(Amenity.class));
             model.addAttribute("properties", propertyService.findAll());
             return "properties";
         }
@@ -127,6 +122,15 @@ public class PropertyController {
     public String ownerProperties(Principal principal, Model model) {
         model.addAttribute("properties", propertyService.findByOwnerEmail(principal.getName()));
         return "owner-properties";
+    }
+
+    private Map<String, Object> emptyFilters() {
+        Map<String, Object> filters = new LinkedHashMap<>();
+        for (String key : List.of("city", "type", "checkIn", "checkOut", "guests", "minPrice", "maxPrice")) {
+            filters.put(key, null);
+        }
+        filters.put("instant", false);
+        return filters;
     }
 
     private void populateFormOptions(Model model, Map<String, Object> filters, Set<Amenity> selected) {

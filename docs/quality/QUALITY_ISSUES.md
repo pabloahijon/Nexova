@@ -3,13 +3,14 @@
 ## 1. Identificación
 
 - **Equipo:** Nexova (Grupo 05).
-- **Sesión:** S8.
+- **Sesión:** S8 y S9.
 - **Fecha de los análisis:** 09/12/2026.
-- **Última actualización:** 10/12/2026.
+- **Última actualización:** 16/12/2026.
 - **Herramienta:** SonarQube.
 - **Commit de la línea base:** 812203f.
 - **Commit posterior a la intervención:** e3156b1.
-- **Rama de trabajo:** quality/sesion8-gestion-calidad.
+- **Rama de trabajo S8:** quality/sesion8-gestion-calidad.
+- **Rama de trabajo S9:** quality/sesion9-mantenimiento-calidad.
 
 ## 2. Objetivo
 
@@ -268,6 +269,8 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 - **Categoría:** Denial of Service (DoS).
 - **Prioridad de revisión de SonarQube:** Medium.
 - **Prioridad propuesta:** Alta.
+- **Responsable de la intervención:** Irene Caraballo Jerez.
+- **Estado:** Seleccionada como objetivo de mantenimiento de S9.
 
 **Problema:** La expresión regular utilizada para validar el correo electrónico durante el registro de usuarios podría presentar un tiempo de ejecución excesivo ante determinadas entradas.
 
@@ -275,7 +278,16 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Revisar la expresión regular EMAIL_PATTERN, comprobar las restricciones de longitud de las entradas y valorar alternativas de validación más seguras si se confirma el riesgo.
 
-**Decisión:** Pendiente de revisión y aprobación por el equipo.
+**Decisión:** Seleccionada como objetivo de la intervención de mantenimiento del Hito 3 durante S9. El tratamiento definitivo queda pendiente del diagnóstico humano, el análisis agéntico y la aprobación del plan por el equipo.
+
+**Justificación de la selección:**
+
+- Es la única incidencia pendiente con prioridad alta.
+- Afecta a un flujo funcional relevante: el registro de usuarios.
+- Mantiene la calificación de revisión de seguridad en E mientras no se revise.
+- La causa está localizada en una única constante y un único método.
+- Permite un cambio acotado y verificable mediante pruebas de regresión y un nuevo análisis de SonarQube.
+- Exige una decisión justificada entre varias alternativas: modificar la expresión regular, limitar la longitud de la entrada, sustituirla por otra validación o marcar el hotspot como seguro.
 
 **Evidencia:** [Security Hotspot detectado](../evidences/s8/security_hotspot.png).
 
@@ -294,7 +306,7 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 | INC-06. Lambdas en pruebas | 2 | Media | Mejorar precisión de las pruebas | Pendiente |
 | INC-07. Parametrización de pruebas | 1 | Baja | Valorar refactorización posterior | Pendiente |
 | INC-08. Nombre del paquete Web | 6 | Baja | Valorar cambio de nombre | Pendiente |
-| INC-09. Security Hotspot | 1 | Alta | Evaluar el riesgo de seguridad | Pendiente de revisión |
+| INC-09. Security Hotspot | 1 | Alta | Evaluar el riesgo de seguridad | Seleccionada para S9 |
 
 ### Evolución de las incidencias
 
@@ -401,3 +413,73 @@ El análisis completo del agente, el prompt utilizado, la comparación humano–
 La evolución global de la calidad se recoge en el apartado 15 del [Plan de Calidad](QUALITY_PLAN.md).
 
 La intervención realizada durante S8 constituye un avance del Hito 3, cuyo desarrollo y cierre definitivo se completarán durante S9 y S10.
+
+---
+
+## 8. Diagnóstico humano previo a la intervención con IA (S9)
+
+### Incidencia seleccionada: INC-09
+
+- **Regla:** java:S5852 — Expresiones regulares potencialmente lentas.
+- **Tipo:** Security Hotspot (Denial of Service).
+- **Archivo:** UserService.java.
+- **Método:** register(User user), línea 43.
+- **Elemento afectado:** constante EMAIL_PATTERN.
+- **Commit analizado:** 3712a6d (main).
+
+### Causa del problema
+
+La validación del correo electrónico utiliza la expresión regular `^[^@\s]+@[^@\s]+\.[^@\s]+$`.
+
+En la parte del dominio, el bloque `[^@\s]+` también acepta puntos, por lo que se solapa con el `\.` que aparece a continuación. Ante un correo muy largo que no contiene ningún punto en el dominio, el motor de expresiones regulares prueba un gran número de combinaciones antes de rechazar la entrada (backtracking), y el tiempo de validación crece de forma cuadrática con la longitud.
+
+Además, el servidor no limita la longitud del correo antes de aplicar la expresión regular. El atributo `type="email"` del formulario solo actúa en el navegador y puede evitarse enviando la petición directamente.
+
+### Impacto
+
+Una petición de registro con un correo de varios miles de caracteres podría consumir un tiempo de CPU elevado y afectar a la disponibilidad de la aplicación.
+
+Con correos de longitud normal la validación funciona correctamente y no se ha identificado ningún defecto funcional asociado.
+
+### Alternativas consideradas
+
+| Alternativa | Valoración |
+|---|---|
+| 1. Limitar la longitud del correo a 254 caracteres antes de aplicar la expresión regular | Acota el coste de la validación y coincide con la longitud máxima habitual de un correo electrónico |
+| 2. Reescribir la expresión regular eliminando el solapamiento | Elimina la causa del backtracking manteniendo una validación equivalente |
+| 3. Sustituir la expresión regular por una validación manual (indexOf / lastIndexOf) | Descartada: supone reescribir más código del necesario y aumenta el riesgo de cambiar el comportamiento |
+| 4. Marcar el Security Hotspot como seguro | Descartada: el riesgo existe y no puede justificarse sin modificar el código |
+
+### Propuesta humana inicial
+
+Combinar las alternativas 1 y 2:
+
+- Comprobar que el correo no supera los 254 caracteres antes de aplicar la expresión regular.
+- Reescribir la expresión regular sin solapamiento, por ejemplo: `^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$`.
+
+### Qué no se va a modificar
+
+- El resto de validaciones del método register().
+- Los mensajes de error existentes.
+- El formulario de registro.
+- La entidad User.
+
+### Riesgos
+
+- Rechazar correos que actualmente se aceptan, como `a@.b.c` o `a@b..c`, que no son direcciones válidas.
+- Aceptar involuntariamente correos que actualmente se rechazan.
+- Modificar los mensajes de error mostrados al usuario.
+
+### Verificación prevista
+
+- Pruebas con correos válidos.
+- Pruebas con correos inválidos, incluyendo un correo de 255 caracteres.
+- Prueba de tiempo de ejecución con una entrada maliciosa.
+- Ejecución de `.\mvnw.cmd clean verify`.
+- Nuevo análisis de SonarQube y comparación con la línea base de S8.
+
+### Justificación de la selección
+
+La justificación de la selección de INC-09 se recoge en su ficha del apartado 4.
+
+Este apartado conserva el diagnóstico humano realizado antes de solicitar el análisis al agente de IA. La comparación con la propuesta del agente y la decisión final se documentan en el apartado 14 de la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).

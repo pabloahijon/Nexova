@@ -13,8 +13,8 @@ El Plan de Calidad se actualizará conforme evolucione el proyecto y se evaluar�
 ## 1. Identificación
 
 - **Equipo / empresa:** Nexova (Grupo 05).
-- **Fecha:** 10/12/2026.
-- **Versión del documento:** 0.4
+- **Fecha:** 16/12/2026.
+- **Versión del documento:** 0.5
 - **Responsable de mantener el plan:** Pendiente de confirmar por el equipo.
 - **Sprint actual del equipo:** Sprint 5 - Gestión de Reservas y Pagos.
 
@@ -240,10 +240,10 @@ A partir de los resultados obtenidos durante las sesiones de pruebas, verificaci
 | Ampliar las pruebas de regresión | Hugo Fernández Blanco | S8 | Realizado |
 | Comparar los resultados de calidad antes y después | Hugo Fernández Blanco | S8 | Realizado |
 | Mejorar la cobertura del código nuevo hasta superar el 60 % | Equipo | S8 | Realizado |
-| Revisar el Security Hotspot | Por asignar | Por planificar | Pendiente |
+| Revisar el Security Hotspot (INC-09) | Irene Caraballo Jerez | S9 | En progreso |
 | Mejorar la cobertura global de condiciones | Por asignar | Por planificar | Pendiente |
 | Tratar las incidencias de mantenibilidad restantes | Por asignar | Por planificar | Pendiente |
-| Seleccionar un candidato para continuar el Hito 3 | Equipo | S8/S9 | Pendiente |
+| Seleccionar un candidato para continuar el Hito 3 | Equipo | S9 | Realizado (INC-09) |
 | Actualizar la planificación del proyecto | Equipo | S8 | En progreso |
 | Integrar los cambios mediante Pull Request | Equipo | S8 | Pendiente |
 | Comprobar main después de la integración | Equipo | S8 | Pendiente |
@@ -534,9 +534,28 @@ La selección deberá tener en cuenta:
 - La disponibilidad de pruebas de regresión.
 - La posibilidad de verificar los resultados mediante SonarQube.
 
-La selección y aprobación definitiva del nuevo candidato queda pendiente.
+### 14.4. Objetivo de mantenimiento seleccionado en S9
 
-Referencia: [Registro de incidencias de calidad](QUALITY_ISSUES.md).
+Durante S9 el equipo ha seleccionado como nuevo objetivo de mantenimiento:
+
+**INC-09 — Expresión regular potencialmente lenta en UserService.java (java:S5852, Security Hotspot).**
+
+- **Archivo y método:** UserService.java, register(User user), línea 43.
+- **Elemento afectado:** constante EMAIL_PATTERN utilizada para validar el correo electrónico.
+- **Tipo de mantenimiento previsto:** preventivo.
+- **Responsable:** Irene Caraballo Jerez.
+- **Rama de trabajo:** quality/sesion9-mantenimiento-calidad.
+
+Se selecciona porque:
+
+- Es la única incidencia pendiente de prioridad alta.
+- Mantiene la calificación de revisión de seguridad en E.
+- Afecta a un flujo funcional relevante, el registro de usuarios.
+- La causa es concreta y está localizada en un único punto del código.
+- Permite un cambio acotado, verificable mediante pruebas de regresión y un nuevo análisis de SonarQube.
+- Requiere una decisión justificada entre varias alternativas de tratamiento.
+
+El diagnóstico humano, el análisis agéntico, el plan aprobado y la verificación se documentarán en el [Registro de incidencias de calidad](QUALITY_ISSUES.md) y en el apartado 14 de la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
 
 La intervención realizada durante S8 constituye un avance del Hito 3, pero no supone su cierre definitivo.
 
