@@ -4,11 +4,13 @@
 
 - **Equipo:** Nexova (Grupo 05).
 - **Sesión:** S8 y S9.
-- **Fecha de los análisis:** 09/12/2026.
-- **Última actualización:** 16/12/2026.
+- **Fecha de los análisis:** 09/12/2026 (S8) y 19/12/2026 (S9).
+- **Última actualización:** 19/12/2026.
 - **Herramienta:** SonarQube.
 - **Commit de la línea base:** 812203f.
 - **Commit posterior a la intervención:** e3156b1.
+- **Commits analizados en S9:** 3712a6d (antes) y 987d2e0 (después).
+- **Quality Profile y Quality Gate en S9:** Software&Solutions.
 - **Rama de trabajo S8:** quality/sesion8-gestion-calidad.
 - **Rama de trabajo S9:** quality/sesion9-mantenimiento-calidad.
 
@@ -270,7 +272,7 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 - **Prioridad de revisión de SonarQube:** Medium.
 - **Prioridad propuesta:** Alta.
 - **Responsable de la intervención:** Irene Caraballo Jerez.
-- **Estado:** Seleccionada como objetivo de mantenimiento de S9.
+- **Estado:** Resuelta y verificada. Pendiente de integración en main.
 
 **Problema:** La expresión regular utilizada para validar el correo electrónico durante el registro de usuarios podría presentar un tiempo de ejecución excesivo ante determinadas entradas.
 
@@ -278,7 +280,7 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Revisar la expresión regular EMAIL_PATTERN, comprobar las restricciones de longitud de las entradas y valorar alternativas de validación más seguras si se confirma el riesgo.
 
-**Decisión:** Seleccionada como objetivo de la intervención de mantenimiento del Hito 3 durante S9. El tratamiento definitivo queda pendiente del diagnóstico humano, el análisis agéntico y la aprobación del plan por el equipo.
+**Decisión:** Seleccionada como objetivo de la intervención de mantenimiento del Hito 3 durante S9. Tras el diagnóstico humano y el análisis asistido por IA, se aprueba limitar la longitud del correo y reescribir la expresión regular sin solapamiento. Se establece como requisito incorporar pruebas de regresión antes de modificar el código de producción.
 
 **Justificación de la selección:**
 
@@ -289,9 +291,75 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 - Permite un cambio acotado y verificable mediante pruebas de regresión y un nuevo análisis de SonarQube.
 - Exige una decisión justificada entre varias alternativas: modificar la expresión regular, limitar la longitud de la entrada, sustituirla por otra validación o marcar el hotspot como seguro.
 
-**Evidencia:** [Security Hotspot detectado](../evidences/s8/security_hotspot.png).
+**Tratamiento realizado:** Se añadió la constante MAX_EMAIL_LENGTH con un límite de 254 caracteres, que se comprueba antes de aplicar la expresión regular. Además, se sustituyó EMAIL_PATTERN por una expresión regular sin solapamiento en la parte del dominio.
 
-**Resultado:** Pendiente de evaluación del riesgo y verificación.
+El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al utilizar un grupo repetido que puede desbordar la pila con entradas muy largas. Se amplió el plan aprobado y se sustituyó el grupo por un grupo no capturador con cuantificador posesivo.
+
+**Verificación:** Se creó la clase UserServiceTest con 17 pruebas de regresión. Antes de la refactorización fallaban cinco pruebas, que comprobaban el nuevo comportamiento esperado. Después de la refactorización se superan las 37 pruebas automatizadas del proyecto.
+
+**Resultado:** El nuevo análisis de SonarQube no muestra el Security Hotspot java:S5852 y la calificación de revisión de seguridad pasa de E a A. La incidencia java:S5998 tampoco aparece en el análisis final. Las incidencias que ya existían en UserService.java se mantienen sin cambios.
+
+**Commits de refactorización:** 26eac04 y 987d2e0.
+
+**Evidencias:**
+
+- [Security Hotspot detectado en S8](../evidences/s8/security_hotspot.png).
+- [Verificación antes de la refactorización](../evidences/s9/verify_antes_refactorizacion.png).
+- [Verificación después de la refactorización](../evidences/s9/verify_despues_refactorizacion.png).
+- [SonarQube antes de la intervención](../evidences/s9/sonar_antes_overall.png).
+- [Security Hotspots antes de la intervención](../evidences/s9/sonar_antes_hotspots.png).
+- [SonarQube después de la intervención](../evidences/s9/sonar_despues_overall.png).
+- [Security Hotspots después de la intervención](../evidences/s9/sonar_despues_hotspots.png).
+
+**Documentación relacionada:**
+
+- Diagnóstico humano previo: apartado 8 de este documento.
+- [Ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md), apartado 14: análisis agéntico, aprobación, implementación y verificación.
+- [Plan de Calidad](QUALITY_PLAN.md): comparación global de métricas antes y después, apartado 16.
+
+---
+
+### INC-10. Error al mostrar los fallos de publicación de inmuebles
+
+- **Origen:** Prueba automatizada PropertyPublicationTests.invalidFormShowsErrorAndPreservesInputWithoutSaving.
+- **Archivo:** PropertyController.java.
+- **Método:** createProperty(...).
+- **Tipo:** Defecto funcional.
+- **Tipo de mantenimiento:** Correctivo.
+- **Prioridad propuesta:** Alta.
+- **Estado:** Resuelta e integrada en main mediante la PR #44.
+
+**Problema:** Al publicar un inmueble con datos no válidos, el controlador enviaba a la vista un mapa de filtros vacío. La plantilla properties.html accede a filters.city y Thymeleaf lanzaba una excepción.
+
+**Impacto:** El usuario veía una página de error en lugar del mensaje de validación. La prueba automatizada asociada fallaba en main.
+
+**Decisión:** Se detectó durante la verificación de INC-09. Al estar fuera del alcance aprobado para esa intervención, se corrigió en una rama independiente.
+
+**Tratamiento realizado:** Se añadió el método privado emptyFilters(), que inicializa todas las claves del formulario de búsqueda, y se utiliza en el tratamiento del error de createProperty(...).
+
+**Verificación:** La prueba PropertyPublicationTests.invalidFormShowsErrorAndPreservesInputWithoutSaving se supera y el build termina en BUILD SUCCESS.
+
+**Resultado:** Defecto corregido. El cambio introduce un Code Smell menor (java:S2325, el método emptyFilters() podría ser estático).
+
+**Observación:** La PR #44 se integró sin revisión previa de otro miembro del equipo.
+
+---
+
+### INC-11. Incidencias de mantenibilidad en UserServiceTest
+
+- **Reglas:** java:S2698 (11), java:S3578 (7) y java:S5778 (4).
+- **Archivo:** UserServiceTest.java.
+- **Tipo:** Code Smell.
+- **Prioridad propuesta:** Baja.
+- **Estado:** Pendiente.
+
+**Problema:** Las pruebas añadidas en S9 no incluyen mensajes en las aserciones, sus nombres no siguen el patrón definido en el Quality Profile y cuatro expresiones lambda de assertThrows contienen más de una llamada.
+
+**Impacto:** No afecta al comportamiento de la aplicación ni al resultado de las pruebas. Reduce ligeramente la claridad de los informes de fallo.
+
+**Propuesta:** Añadir mensajes a las aserciones, adaptar los nombres de las pruebas y preparar los datos fuera de las expresiones lambda.
+
+**Decisión:** Se registra como deuda técnica introducida en S9 y se pospone, al no formar parte del objetivo de la intervención.
 
 ---
 ## 5. Resumen de priorización
@@ -306,7 +374,9 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 | INC-06. Lambdas en pruebas | 2 | Media | Mejorar precisión de las pruebas | Pendiente |
 | INC-07. Parametrización de pruebas | 1 | Baja | Valorar refactorización posterior | Pendiente |
 | INC-08. Nombre del paquete Web | 6 | Baja | Valorar cambio de nombre | Pendiente |
-| INC-09. Security Hotspot | 1 | Alta | Evaluar el riesgo de seguridad | Seleccionada para S9 |
+| INC-09. Security Hotspot | 1 | Alta | Limitar la longitud y reescribir la expresión regular | Resuelta y verificada |
+| INC-10. Error en publicación de inmuebles | 1 | Alta | Inicializar los filtros de la vista | Resuelta |
+| INC-11. Incidencias en UserServiceTest | 22 | Baja | Mejorar mensajes y nombres de las pruebas | Pendiente |
 
 ### Evolución de las incidencias
 
@@ -320,13 +390,29 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 | Total de incidencias pendientes, incluyendo Hotspots | 15 | 14 |
 | Deuda técnica estimada | 2 h 13 min | 2 h 7 min |
 
+### Evolución de las incidencias en S9
+
+| Indicador | Antes (3712a6d) | Después (987d2e0) | Evolución |
+|---|---:|---:|---|
+| Security Hotspots pendientes | 1 | 0 | -1 |
+| Bugs | 0 | 0 | Sin cambios |
+| Code Smells | 184 | 207 | +23 |
+| Incidencias en UserService.java | 6 | 6 | Sin cambios |
+| Deuda técnica estimada | 18 h 40 min | 20 h 35 min | +1 h 55 min |
+
+Los valores de S9 no son comparables con los de S8, porque el Quality Profile y el Quality Gate se modificaron entre ambas sesiones. Los dos análisis de S9 se realizaron el 19/12/2026 con la misma configuración.
+
+El aumento de Code Smells se debe a las 22 incidencias de UserServiceTest (INC-11) y a una incidencia en PropertyController.java (INC-10).
+
 ### Valoración general
 
 La intervención realizada durante S8 ha permitido resolver INC-01, reduciendo el número de incidencias de mantenibilidad y la deuda técnica estimada.
 
 La integración de esta corrección en main queda pendiente de la revisión de la Pull Request.
 
-Se mantiene como prioridad alta la revisión del Security Hotspot de UserService.java.
+Durante S9 se ha resuelto INC-09, eliminando el único Security Hotspot del proyecto. También se ha corregido el defecto INC-10, detectado durante la verificación.
+
+La intervención introduce nuevas incidencias de mantenibilidad en las pruebas, registradas como INC-11.
 
 Las incidencias restantes deberán tratarse según su impacto real, esfuerzo y riesgo, previa aprobación humana.
 
@@ -483,3 +569,43 @@ Combinar las alternativas 1 y 2:
 La justificación de la selección de INC-09 se recoge en su ficha del apartado 4.
 
 Este apartado conserva el diagnóstico humano realizado antes de solicitar el análisis al agente de IA. La comparación con la propuesta del agente y la decisión final se documentan en el apartado 14 de la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+---
+
+## 9. Análisis asistido por IA e intervención realizada (S9)
+
+### Incidencia seleccionada
+
+INC-09 — Expresión regular potencialmente lenta en el método register() de UserService.java.
+
+### Herramienta utilizada
+
+Claude (Anthropic), aplicando la skill Software quality analysis definida en AGENTS.md.
+
+### Decisión adoptada
+
+Tras comparar el diagnóstico humano con la propuesta del agente, se aprobó limitar la longitud del correo a 254 caracteres y reescribir la expresión regular sin solapamiento.
+
+El agente corrigió el caso de entrada que provoca el backtracking indicado en el diagnóstico humano. El equipo revisó la corrección y la aceptó.
+
+La intervención se realizó después de incorporar las pruebas de regresión y comprobar que las nuevas pruebas fallaban con el código original.
+
+### Ampliación del plan
+
+El análisis posterior a la refactorización detectó la incidencia java:S5998 en la nueva expresión regular. Se aprobó una corrección adicional, limitada a hacer posesivo el grupo repetido.
+
+### Resultado
+
+- INC-09 resuelta y verificada mediante SonarQube.
+- 17 pruebas de regresión incorporadas.
+- 37 pruebas automatizadas superadas después de la refactorización.
+- Security Hotspots: de 1 a 0.
+- Calificación de revisión de seguridad: de E a A.
+- Commits de refactorización: 26eac04 y 987d2e0.
+- Integración en main pendiente de la revisión de la Pull Request.
+
+### Trazabilidad de la intervención
+
+El análisis completo del agente, el prompt utilizado, la comparación humano–agente, el plan aprobado y su ampliación, la implementación y las evidencias de verificación se documentan en el apartado 14 de la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+La evolución global de la calidad se recoge en el apartado 16 del [Plan de Calidad](QUALITY_PLAN.md).
