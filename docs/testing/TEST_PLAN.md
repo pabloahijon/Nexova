@@ -463,6 +463,28 @@ Antes de refactorizar, los cinco fallos corresponden a las pruebas nuevas que co
 
 Después de refactorizar se superan las 37 pruebas sin fallos, errores ni pruebas omitidas.
 
+#### Comandos ejecutados
+
+```powershell
+# Verificación antes y después de la refactorización
+.\mvnw.cmd clean verify
+
+# Análisis de SonarQube del commit inicial (3712a6d), con la prueba de INC-10 fallando
+.\mvnw.cmd clean verify -Dmaven.test.failure.ignore=true
+.\mvnw.cmd sonar:sonar
+
+# Análisis de SonarQube del commit final (987d2e0)
+.\mvnw.cmd clean verify
+.\mvnw.cmd sonar:sonar
+```
+
+#### Limitaciones
+
+- La prueba de tiempo depende de la máquina en la que se ejecuta. Se usa una entrada de 100.000 caracteres para que la expresión original falle de forma estable.
+- Los resultados de SonarQube de S9 no se pueden comparar con los de S8, porque cambiaron el Quality Profile y el Quality Gate del servidor.
+- Las pruebas de UserServiceTest son unitarias y usan dobles de UserRepository y PasswordEncoder. No comprueban el formulario de registro.
+- Siguen sin pruebas automatizadas las reservas, la disponibilidad y la lista de deseos.
+
 #### Interpretación y decisión final
 
 Las pruebas confirman que la nueva expresión mantiene los correos válidos, rechaza los inválidos y responde en un tiempo acotado ante la entrada maliciosa.
