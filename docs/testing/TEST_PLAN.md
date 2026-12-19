@@ -451,7 +451,7 @@ Los casos correspondientes se recogen en el catálogo de pruebas, CP-17 a CP-23.
 
 | Indicador | Antes de refactorizar | Después de refactorizar |
 |---|---:|---:|
-| Commit | 3712a6d | 987d2e0 |
+| Commit | 9799943 | 987d2e0 |
 | Pruebas ejecutadas | 37 | 37 |
 | Pruebas superadas | 31 | 37 |
 | Fallos | 5 | 0 |
