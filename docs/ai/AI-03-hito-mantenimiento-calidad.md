@@ -706,6 +706,8 @@ Se acepta que la nueva expresión regular rechace `a@.b.c`, `a@b..c` y `a@b.c.`,
 - Tipo de mantenimiento: preventivo.
 - Añadir `MAX_EMAIL_LENGTH = 254` y rechazar los correos que la superen antes de aplicar la expresión regular, con el mensaje actual de formato no válido.
 - Sustituir EMAIL_PATTERN por `^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$`.
+- Alternativa elegida: combinación de las alternativas 1 y 2.
+- Riesgo asumido: la nueva expresión rechaza `a@.b.c`, `a@b..c` y `a@b.c.`, que antes se aceptaban. El riesgo de rechazar algún correo válido se cubre con las pruebas de correos válidos.
 
 **Orden de la intervención**
 
