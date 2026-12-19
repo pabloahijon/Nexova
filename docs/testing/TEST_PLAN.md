@@ -1,7 +1,7 @@
 # TEST_PLAN — Plan de Pruebas del Proyecto
 
 > **Ingeniería del Software II · Laboratorio 2026-2027**  
-> Este documento recoge la estrategia global de pruebas del proyecto y se actualiza progresivamente durante las sesiones S6–S8 y el resto del desarrollo.
+> Este documento recoge la estrategia global de pruebas del proyecto y se actualiza progresivamente durante las sesiones S6–S9 y el resto del desarrollo.
 >
 > **Es un único documento para todo el proyecto.** No debe duplicarse por cada issue, historia de usuario o prueba. Los casos y pruebas relevantes se registran de forma resumida en las tablas y solo se documentan con mayor detalle cuando exista una decisión, carencia, defecto o evidencia especialmente significativa.
 >
@@ -13,10 +13,10 @@
 
 - **Equipo / empresa:** Nexova (Grupo 05).
 - **Repositorio:** https://github.com/pabloahijon/Nexova
-- **Versión del documento:** 0.2.
+- **Versión del documento:** 0.3.
 - **Responsable de mantener el plan:** Equipo Nexova.
 - **Sprint / iteración actual:** Sprint 5 - Gestión de Reservas y Pagos.
-- **Última actualización:** 10/12/2026.
+- **Última actualización:** 19/12/2026.
 
 ---
 
@@ -68,6 +68,8 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | FP-05 | Buscar alojamientos mediante filtros | HU-07 (#7) / INC-01 | Garantizar que los filtros mantienen su comportamiento | Verificado |
 | FP-06 | Consultar la disponibilidad de alojamientos | HU-06 (#6), HU-08 (#8) / INC-01 | Evitar mostrar inmuebles bloqueados para las fechas solicitadas | Verificado mediante prueba unitaria |
 | FP-07 | Gestionar errores de búsqueda desde el controlador | HU-08 (#8) / INC-01 | Garantizar una respuesta controlada ante fechas incorrectas | Verificado |
+| FP-08 | Validar el correo electrónico en el registro | INC-09 | Rechazar correos incorrectos sin aceptar entradas que provoquen tiempos de respuesta excesivos | Verificado |
+| FP-09 | Mostrar el formulario de publicación tras un error | INC-10 | Evitar un error interno al mostrar el mensaje de validación | Verificado |
 
 ---
 
@@ -92,6 +94,14 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-14 | Buscar inmuebles | Aplicación de filtros | Regresión | Filtros combinados de ciudad, tipo, huéspedes, precio, reserva instantánea y equipamientos, sin fechas | Se devuelven únicamente los inmuebles compatibles, incluyendo los límites de precio, sin consultar disponibilidad | Alta |
 | CP-15 | Buscar inmuebles | Disponibilidad | Límite / Regresión | Entrada hoy y salida dentro de dos días, con un inmueble disponible y otro bloqueado | Se acepta la búsqueda y se devuelve únicamente el inmueble disponible | Alta |
 | CP-16 | Buscar inmuebles desde la web | Gestión de errores | Regresión | Petición GET /properties con ciudad y fecha de entrada, pero sin fecha de salida | Se muestra el mensaje de error y se recupera el listado completo | Alta |
+| CP-17 | Registrar usuario | Formato del correo | Válido | ana@uclm.es, a.b@sub.dominio.com y ana-garcia_1@alu.uclm.es | El usuario se registra correctamente | Alta |
+| CP-18 | Registrar usuario | Normalización del correo | Válido | Correo con mayúsculas y espacios al principio y al final | El correo se guarda en minúsculas y sin espacios | Media |
+| CP-19 | Registrar usuario | Longitud del correo | Límite | Correo de 254 caracteres | El usuario se registra correctamente | Alta |
+| CP-20 | Registrar usuario | Formato del correo | Inválido | Siete correos sin @, sin dominio, sin usuario, con espacios o con varias @ | Se lanza IllegalArgumentException y no se guarda | Alta |
+| CP-21 | Registrar usuario | Longitud del correo | Límite | Correo de 255 caracteres | Se lanza IllegalArgumentException y no se guarda | Alta |
+| CP-22 | Registrar usuario | Puntos en el dominio | Inválido | ana@.uclm.es, ana@uclm..es y ana@uclm.es. | Se lanza IllegalArgumentException y no se guarda | Alta |
+| CP-23 | Registrar usuario | Tiempo de respuesta | Regresión | "a@" seguido de 100.000 puntos y "@" | Se rechaza el correo en menos de un segundo | Alta |
+| CP-24 | Publicar inmueble desde la web | Gestión de errores | Regresión | Petición POST /properties con ciudad formada solo por espacios | Se muestra el mensaje de error, se conservan los datos y no se guarda el inmueble | Alta |
 
 ### Convención
 
@@ -114,6 +124,7 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | Fechas de búsqueda | Ambas fechas ausentes o ambas presentes y válidas | Una única fecha presente, entrada pasada o salida no posterior a la entrada | CP-08 a CP-15 |
 | Filtros de búsqueda | Inmuebles que cumplen todos los filtros solicitados | Inmuebles que incumplen alguno de los filtros | CP-14 |
 | Disponibilidad | Inmuebles disponibles durante el intervalo solicitado | Inmuebles bloqueados durante el intervalo solicitado | CP-15 |
+| Correo electrónico | Usuario y dominio sin espacios, una sola @ y dominio con al menos un punto entre partes no vacías | Sin @, varias @, espacios, dominio sin punto o con puntos al principio, al final o seguidos | CP-17, CP-18, CP-20, CP-22 |
 
 ### Valores límite
 | Dato / condición | Valores límite relevantes | Comportamiento esperado | Casos asociados |
@@ -125,6 +136,7 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | Precio mínimo | 49.99 y 50 euros | Excluir precios inferiores a 50 y aceptar el límite inferior | CP-14 |
 | Precio máximo | 100 y 100.01 euros | Aceptar el límite superior de 100 y excluir precios superiores | CP-14 |
 | Capacidad de huéspedes | 1 y 2 huéspedes | Excluir inmuebles con capacidad inferior a la solicitada y aceptar la capacidad mínima requerida | CP-14 |
+| Longitud del correo | 254 y 255 caracteres | Aceptar hasta 254 caracteres y rechazar correos más largos | CP-19, CP-21 |
 
 ---
 
@@ -145,6 +157,14 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-14 | PropertySearchTest / aplicarTodosLosFiltrosSinConsultarDisponibilidadCuandoNoHayFechas | Unitaria | Filtros combinados, límites de precio y capacidad, y ausencia de consultas de disponibilidad cuando no hay fechas | Implementada |
 | CP-15 | PropertySearchTest / aceptarEntradaHoyYExcluirAlojamientoBloqueado | Unitaria | Aceptación de la fecha actual y exclusión de inmuebles bloqueados | Implementada |
 | CP-16 | PropertyPublicationTests / invalidSearchDatesShowErrorAndKeepFullListing | Integración / Web | Gestión de errores de búsqueda y recuperación del listado completo | Implementada |
+| CP-17 | UserServiceTest / registrarUsuarioConEmailValido | Unitaria parametrizada | Registro con correos válidos | Implementada |
+| CP-18 | UserServiceTest / normalizarEmailConMayusculasYEspacios | Unitaria | Normalización del correo | Implementada |
+| CP-19 | UserServiceTest / aceptarEmailDeLongitudMaxima | Unitaria | Aceptación de la longitud máxima | Implementada |
+| CP-20 | UserServiceTest / rechazarEmailConFormatoInvalido | Unitaria parametrizada | Rechazo de correos con formato incorrecto | Implementada |
+| CP-21 | UserServiceTest / rechazarEmailQueSuperaLaLongitudMaxima | Unitaria | Rechazo de correos demasiado largos | Implementada |
+| CP-22 | UserServiceTest / rechazarEmailConPuntosIncorrectosEnElDominio | Unitaria parametrizada | Rechazo de dominios con puntos incorrectos | Implementada |
+| CP-23 | UserServiceTest / rechazarEntradaMaliciosaEnTiempoAcotado | Unitaria | Tiempo de respuesta acotado ante una entrada maliciosa | Implementada |
+| CP-24 | PropertyPublicationTests / invalidFormShowsErrorAndPreservesInputWithoutSaving | Integración / Web | Gestión de errores del formulario de publicación | Implementada (corregida en S9) |
 
 ### Ampliación de las pruebas durante S8
 
@@ -158,6 +178,18 @@ Como preparación para la refactorización de INC-01 se incorporaron nueve ejecu
 Las pruebas se incorporaron antes de modificar el código de producción y se ejecutaron nuevamente después de la refactorización.
 
 No se eliminaron ni debilitaron las pruebas existentes.
+
+### Ampliación de las pruebas durante S9
+
+Como preparación para la intervención sobre INC-09 se creó UserServiceTest.java, con 7 métodos y 17 ejecuciones de prueba:
+
+- Cinco casos de correos válidos, incluida la normalización y la longitud máxima.
+- Once casos de correos inválidos, incluida la longitud máxima superada y los puntos incorrectos en el dominio.
+- Una prueba de tiempo con una entrada maliciosa, que comprueba que la validación termina en menos de un segundo.
+
+Las pruebas se incorporaron antes de modificar el código de producción. Cinco de ellas fallaban con la expresión original, como se esperaba, y todas se superan después de la refactorización.
+
+La prueba invalidFormShowsErrorAndPreservesInputWithoutSaving ya fallaba en main antes de S9. No se modificó la prueba, sino el controlador, en la corrección de INC-10 (PR #44).
 
 ### Criterios de diseño
 
@@ -196,6 +228,8 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 |---|---|---|---|
 | CP-04 — rechazarTituloConEspacios | La modificación temporal del dato de entrada provocó un fallo, pero no demuestra por sí sola la detección de un defecto en producción | Mantener la prueba correcta y verificar mediante un defecto deliberado en producción | Pendiente de comprobación |
 | Pruebas de búsqueda de inmuebles | Cobertura insuficiente de las validaciones, filtros y disponibilidad antes de la refactorización | Incorporar nueve pruebas de regresión antes de modificar el código | Resuelto en S8 |
+| UserServiceTest | SonarQube detecta 22 incidencias de mantenibilidad: mensajes de aserción ausentes (java:S2698), nombres de métodos (java:S3578) y lambdas con más de una llamada que puede lanzar excepciones (java:S5778) | Registrar como deuda en INC-11 sin modificar el comportamiento de las pruebas | Pendiente |
+| CP-23 — rechazarEntradaMaliciosaEnTiempoAcotado | El tiempo depende de la máquina. Con 50.000 caracteres la expresión original no siempre superaba el segundo | Usar 100.000 caracteres, con los que la expresión original sí falla de forma estable | Resuelto en S9 |
 
 ---
 
@@ -258,24 +292,25 @@ En Linux:
 
 ### Última ejecución
 
-- **Fecha:** 09/12/2026.
-- **Sesión:** S8.
-- **Rama:** quality/sesion8-gestion-calidad.
-- **Commit:** e3156b1.
-- **Pruebas ejecutadas:** 20.
-- **Pruebas superadas:** 20.
+- **Fecha:** 19/12/2026.
+- **Sesión:** S9.
+- **Rama:** quality/sesion9-mantenimiento-calidad-parte2.
+- **Commit:** 987d2e0.
+- **Pruebas ejecutadas:** 37.
+- **Pruebas superadas:** 37.
 - **Fallos:** 0.
 - **Errores:** 0.
 - **Pruebas omitidas:** 0.
 - **Resultado:** BUILD SUCCESS.
-- **Clases analizadas por JaCoCo:** 19.
 - **Informe XML:** target/site/jacoco/jacoco.xml.
 - **Incidencias:** Ninguna durante la ejecución de las pruebas.
 
 ### Evidencia
 
-- [Verificación antes de la refactorización](../evidences/s8/verify_antes_refactorizacion.png).
-- [Verificación después de la refactorización](../evidences/s8/verify_despues_refactorizacion.png).
+- [Verificación antes de la refactorización (S8)](../evidences/s8/verify_antes_refactorizacion.png).
+- [Verificación después de la refactorización (S8)](../evidences/s8/verify_despues_refactorizacion.png).
+- [Verificación antes de la refactorización (S9)](../evidences/s9/verify_antes_refactorizacion.png).
+- [Verificación después de la refactorización (S9)](../evidences/s9/verify_despues_refactorizacion.png).
 
 ---
 
@@ -396,6 +431,54 @@ Se mantendrán las pruebas incorporadas y se valorará la ampliación de la cobe
 
 > La cobertura no se interpreta como un objetivo aislado. Debe relacionarse con requisitos, casos de prueba, defectos que se pretende detectar y zonas relevantes del código.
 
+### 10.5 Mantenimiento — S9 · Pruebas de regresión de INC-09
+
+#### Problema detectado
+
+SonarQube detectó un Security Hotspot en la expresión regular que valida el correo electrónico en UserService.java (java:S5852). La expresión podía tardar un tiempo excesivo con algunas entradas maliciosas. UserService no tenía ninguna prueba antes de S9.
+
+#### Decisión adoptada
+
+Se decidió crear las pruebas de regresión antes de modificar la expresión. Las pruebas debían proteger los correos válidos, los inválidos, los límites de longitud y el tiempo de respuesta ante una entrada maliciosa.
+
+#### Pruebas añadidas
+
+- UserServiceTest.java: 17 ejecuciones de prueba.
+
+Los casos correspondientes se recogen en el catálogo de pruebas, CP-17 a CP-23.
+
+#### Verificación antes y después
+
+| Indicador | Antes de refactorizar | Después de refactorizar |
+|---|---:|---:|
+| Commit | 3712a6d | 987d2e0 |
+| Pruebas ejecutadas | 37 | 37 |
+| Pruebas superadas | 31 | 37 |
+| Fallos | 5 | 0 |
+| Errores | 1 | 0 |
+| Pruebas omitidas | 0 | 0 |
+| Resultado Maven | BUILD FAILURE | BUILD SUCCESS |
+
+Antes de refactorizar, los cinco fallos corresponden a las pruebas nuevas que comprueban el comportamiento esperado tras el cambio. El error corresponde a CP-24, que ya fallaba en main y se corrigió en INC-10.
+
+Después de refactorizar se superan las 37 pruebas sin fallos, errores ni pruebas omitidas.
+
+#### Interpretación y decisión final
+
+Las pruebas confirman que la nueva expresión mantiene los correos válidos, rechaza los inválidos y responde en un tiempo acotado ante la entrada maliciosa.
+
+Tras el primer cambio, SonarQube detectó un problema de fiabilidad en la expresión (java:S5998). Se corrigió haciendo posesivo el grupo repetido y las mismas 17 pruebas se volvieron a superar.
+
+Se mantendrán las pruebas incorporadas. Las incidencias de mantenibilidad detectadas en UserServiceTest se registran como deuda en INC-11.
+
+#### Documentación y evidencias
+
+- [Verificación antes de refactorizar](../evidences/s9/verify_antes_refactorizacion.png).
+- [Verificación después de refactorizar](../evidences/s9/verify_despues_refactorizacion.png).
+- [Plan de Calidad — Comparación de S9](../quality/QUALITY_PLAN.md).
+- [Registro de incidencias de calidad](../quality/QUALITY_ISSUES.md).
+- [AI-03 — Intervención de mantenimiento](../ai/AI-03-hito-mantenimiento-calidad.md).
+
 ---
 
 ## 11. Pendientes y evolución del plan
@@ -414,7 +497,13 @@ Se mantendrán las pruebas incorporadas y se valorará la ampliación de la cobe
 | Mejorar la cobertura global de condiciones | Proteger alternativas de ejecución relevantes | Media | Por asignar | Pendiente |
 | Ampliar las pruebas de controladores | Proteger comportamientos web relevantes | Media | Por asignar | Parcial |
 | Incorporar pruebas de integración de disponibilidad | Verificar las consultas reales de disponibilidad y sus intervalos | Media | Por asignar | Pendiente |
-| Verificar main después de integrar los cambios | Garantizar la estabilidad de la versión integrada | Alta | Equipo Nexova | Pendiente |
+| Verificar main después de integrar los cambios de S8 | Garantizar la estabilidad de la versión integrada | Alta | Equipo Nexova | Realizado |
+| Incorporar pruebas de regresión de INC-09 | Proteger la validación del correo electrónico | Alta | Irene Caraballo Jerez | Realizado |
+| Verificar INC-09 antes y después de refactorizar | Comprobar la ausencia de regresiones detectadas | Alta | Pablo Ahijón Hormigos | Realizado |
+| Corregir la prueba de publicación con error (CP-24) | Recuperar un build sin errores | Alta | Pablo Ahijón Hormigos | Realizado (INC-10) |
+| Tratar las incidencias de UserServiceTest (INC-11) | Mejorar la mantenibilidad de las pruebas | Baja | Por asignar | Pendiente |
+| Ampliar las pruebas de reservas, disponibilidad y lista de deseos | Proteger funcionalidades sin pruebas automatizadas | Media | Por asignar | Pendiente |
+| Verificar main después de integrar los cambios de S9 | Garantizar la estabilidad de la versión final | Alta | Equipo Nexova | Pendiente |
 
 El plan debe actualizarse cuando:
 
@@ -432,14 +521,15 @@ El plan debe actualizarse cuando:
 
 ## 12. Resumen del estado de pruebas
 
-- **Principales comportamientos protegidos:** Publicación de inmuebles, validación de campos obligatorios, validación de fechas de búsqueda, filtros, disponibilidad y gestión de errores de búsqueda.
-- **Pruebas automatizadas ejecutadas:** 20.
+- **Principales comportamientos protegidos:** Publicación de inmuebles, validación de campos obligatorios, validación de fechas de búsqueda, filtros, disponibilidad, gestión de errores de búsqueda y de publicación, y validación del correo electrónico en el registro.
+- **Pruebas automatizadas ejecutadas:** 37.
 - **Pruebas incorporadas durante S8:** 9.
+- **Pruebas incorporadas durante S9:** 17.
 - **Resultado de la última verificación:** BUILD SUCCESS, sin fallos, errores ni pruebas omitidas.
-- **Carencias actuales:** Cobertura global de condiciones insuficiente, necesidad de ampliar las pruebas de controladores y de verificar la disponibilidad mediante pruebas de integración con persistencia real.
-- **Próxima prioridad de pruebas:** Proteger los comportamientos afectados por las futuras intervenciones de mantenimiento durante S9 y comprobar la estabilidad de main después de integrar los cambios.
+- **Carencias actuales:** Cobertura global de condiciones insuficiente (35,3 %), sin pruebas de reservas, disponibilidad y lista de deseos, y 22 incidencias de mantenibilidad en UserServiceTest.
+- **Próxima prioridad de pruebas:** Comprobar la estabilidad de main después de integrar los cambios de S9 y repetir la verificación en un entorno limpio durante S10.
 - **Estado general:** En progreso, con resultados satisfactorios en la última ejecución.
 
 La evolución de las métricas de calidad se documenta en el [Plan de Calidad](../quality/QUALITY_PLAN.md).
 
-Las pruebas específicas de la intervención de mantenimiento sobre INC-01 se relacionan con la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+Las pruebas específicas de las intervenciones de mantenimiento sobre INC-01 e INC-09 se relacionan con la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
