@@ -513,12 +513,13 @@ La intervención realizada durante S8 queda documentada como avance para el Hito
 - **Equipo / empresa:** Nexova (Grupo 05).
 - **Integrantes:** Pablo Ahijón Hormigos, Irene Caraballo Jerez, Anaís Chiquito Patiño, Hugo Fernández Blanco y Ronald Denis Pilataxi Lema.
 - **Repositorio:** https://github.com/pabloahijon/Nexova
-- **Rama de trabajo:** quality/sesion9-mantenimiento-calidad.
+- **Rama de trabajo:** quality/sesion9-mantenimiento-calidad (parte 1) y quality/sesion9-mantenimiento-calidad-parte2 (parte 2).
 - **Commit / versión de partida:** 3712a6d, 0.0.1-SNAPSHOT.
+- **Commit final de la intervención:** 987d2e0.
 - **Problema de calidad / deuda / issue seleccionada:** INC-09, expresión regular potencialmente lenta en UserService.register().
 - **Regla Sonar, métrica o referencia asociada:** java:S5852 (Security Hotspot, categoría Denial of Service).
-- **Quality Profile activo:** Sonar way (Java).
-- **Quality Gate aplicado:** PlayTime-Code-Gate.
+- **Quality Profile activo:** Sonar way (Java) al iniciar la intervención. Software&Solutions en el análisis final (ver apartado 14.9).
+- **Quality Gate aplicado:** PlayTime-Code-Gate al iniciar la intervención. Software&Solutions en el análisis final (ver apartado 14.9).
 - **Responsable principal de la intervención:** Irene Caraballo Jerez.
 - **Participantes y contribución de cada uno:** Irene Caraballo Jerez (selección, diagnóstico y pruebas de regresión) y Pablo Ahijón Hormigos (análisis con el agente, refactorización y verificación).
 
@@ -705,6 +706,8 @@ Se acepta que la nueva expresión regular rechace `a@.b.c`, `a@b..c` y `a@b.c.`,
 - Tipo de mantenimiento: preventivo.
 - Añadir `MAX_EMAIL_LENGTH = 254` y rechazar los correos que la superen antes de aplicar la expresión regular, con el mensaje actual de formato no válido.
 - Sustituir EMAIL_PATTERN por `^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$`.
+- Alternativa elegida: combinación de las alternativas 1 y 2.
+- Riesgo asumido: la nueva expresión rechaza `a@.b.c`, `a@b..c` y `a@b.c.`, que antes se aceptaban. El riesgo de rechazar algún correo válido se cubre con las pruebas de correos válidos.
 
 **Orden de la intervención**
 
@@ -733,6 +736,27 @@ Se acepta que la nueva expresión regular rechace `a@.b.c`, `a@b..c` y `a@b.c.`,
 - No se tratan otras incidencias del registro.
 - El agente implementará únicamente el cambio aprobado. Cualquier cambio adicional requerirá una nueva aprobación humana.
 
+#### Ampliación del plan aprobado tras el análisis posterior
+
+**Hallazgo:** el análisis de SonarQube realizado tras la refactorización (commit 5ce1861) detectó una nueva incidencia en la expresión regular introducida: java:S5998 — *Regular expressions should not overflow the stack* (Bug, severidad Major), en la constante EMAIL_PATTERN de UserService.java.
+
+El grupo repetido `(\.[^@\s.]+)+` hace que el motor de expresiones regulares de Java utilice recursión por cada repetición. Se ha comprobado que la expresión regular, aplicada sin límite de longitud, provoca `StackOverflowError` a partir de unos 10.000 caracteres. En register() el riesgo está mitigado, ya que la longitud máxima de 254 caracteres se comprueba antes de aplicar la expresión regular, pero el plan aprobado exigía no introducir nuevas incidencias en el código modificado.
+
+**Cambio aprobado:** sustituir el grupo repetido por un grupo no capturador con cuantificador posesivo:
+
+`^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)++$`
+
+El cuantificador posesivo evita la recursión y el backtracking sobre las repeticiones del grupo, manteniendo el mismo conjunto de correos aceptados y rechazados.
+
+**Alcance:** únicamente la constante EMAIL_PATTERN. Se mantienen el límite de 254 caracteres, los mensajes de error y las pruebas existentes.
+
+**Verificación prevista:**
+
+- Las 37 pruebas automatizadas, incluidas las 17 de UserServiceTest, deben seguir superándose.
+- En el nuevo análisis de SonarQube debe desaparecer java:S5998 y no debe reaparecer el Security Hotspot java:S5852.
+
+**Criterio de reversión:** si falla alguna prueba o SonarQube mantiene alguna de las dos incidencias, se documentará el resultado y se decidirá de nuevo el tratamiento.
+
 ### 14.7. Implementación supervisada
 
 - **Tipo de mantenimiento:** preventivo.
@@ -744,16 +768,214 @@ Se acepta que la nueva expresión regular rechace `a@.b.c`, `a@b..c` y `a@b.c.`,
 - **Commit de refactorización:** 26eac04.
 - **Revisión del diff:** cambio de dos líneas en la lógica de validación y una constante nueva, sin cambios ajenos al plan aprobado.
 
+**Segundo cambio, tras la ampliación del plan aprobado:**
+
+- **Cambio realizado:** el grupo repetido pasa a ser un grupo no capturador con cuantificador posesivo. La expresión final es `^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)++$`.
+- **Commit de refactorización:** 987d2e0.
+- **Revisión del diff:** cambio de una sola línea en la constante EMAIL_PATTERN. No se modifican el límite de longitud, los mensajes de error ni las pruebas.
+
 ### 14.8. Pruebas de regresión y verificación
 
 - **Pruebas añadidas:** nueva clase UserServiceTest con 17 ejecuciones (correos válidos, normalización, longitud máxima, correos inválidos, puntos incorrectos en el dominio y entrada maliciosa).
 - **Antes de la refactorización:** 37 pruebas, 5 fallos esperados en UserServiceTest (4 casos de comportamiento nuevo y el timeout de 1 s con la entrada maliciosa). [Evidencia](../evidences/s9/verify_antes_refactorizacion.png).
 - **Después de la refactorización:** 37 pruebas y 0 fallos. UserServiceTest supera sus 17 pruebas en 0,43 s.
+- **Después del segundo cambio (987d2e0):** 37 pruebas, 0 fallos y 0 errores. UserServiceTest supera sus 17 pruebas y Maven finaliza con BUILD SUCCESS. [Evidencia](../evidences/s9/verify_despues_refactorizacion.png).
 - **Incidencia ajena detectada:** durante la verificación apareció un error ya existente en main en PropertyPublicationTests.invalidFormShowsErrorAndPreservesInputWithoutSaving. Al estar fuera del alcance aprobado, se corrigió de forma independiente en la PR #44.
 
 ### 14.9. Nuevo análisis de calidad y comparación antes/después
 
-Pendiente de completar en la segunda parte de la intervención, tras ejecutar el nuevo análisis de SonarQube sobre main actualizado.
+#### Ejecución de Sonar
+
+Los comandos utilizados durante la sesión S9 fueron:
+
+```powershell
+.\mvnw.cmd clean verify -Dmaven.test.failure.ignore=true
+.\mvnw.cmd sonar:sonar
+```
+
+- **Fecha de los análisis:** 19/12/2026.
+- **Commit inicial:** 3712a6d.
+- **Commit posterior a la intervención:** 987d2e0.
+- **Rama de trabajo:** quality/sesion9-mantenimiento-calidad-parte2.
+- **Proyecto analizado:** Nexova.
+
+El commit inicial es el estado de main antes de la intervención, sin UserServiceTest. En él se usó la opción -Dmaven.test.failure.ignore=true, porque ya fallaba la prueba corregida después en INC-10. En el commit final todas las pruebas se superan.
+
+#### Cambio de Quality Profile y Quality Gate
+
+Entre el diagnóstico de la incidencia y el análisis final se cambiaron en el servidor el Quality Profile (de Sonar way a Software&Solutions) y el Quality Gate (de PlayTime-Code-Gate a Software&Solutions). Estos cambios no los hizo el equipo.
+
+Para que la comparación sea válida, se volvió a analizar el commit inicial el mismo día y con la misma configuración que el commit final. No se compara con los análisis de S8.
+
+#### Comparación
+
+| Indicador | Antes | Después | Interpretación |
+|---|---:|---:|---|
+| Security Hotspots | 1 | 0 | Se resuelve INC-09 |
+| Calificación de revisión de seguridad | E | A | Mejora al no quedar hotspots pendientes |
+| Bugs | 0 | 0 | La incidencia java:S5998 del primer cambio no aparece en el análisis final |
+| Code Smells | 184 | 207 | 22 en UserServiceTest (INC-11) y 1 en PropertyController.java (INC-10) |
+| Incidencias en UserService.java | 6 | 6 | El cambio no añade incidencias al código de producción modificado |
+| Cobertura global | 38,5 % | 43,8 % | Mejora por las nuevas pruebas |
+| Cobertura de condiciones | 29,8 % | 35,3 % | Mejora por las nuevas pruebas |
+| Deuda técnica | 18 h 40 min | 20 h 35 min | Aumenta por las incidencias de las pruebas |
+| Pruebas | 20 | 37 | Se añaden las 17 pruebas de UserServiceTest |
+| Quality Gate | FAILED | FAILED | Siguen incumplidas las mismas cuatro condiciones |
+
+El detalle completo de la comparación se recoge en el apartado 16 del [Plan de Calidad](../quality/QUALITY_PLAN.md).
+
+**Interpretación del cambio:**
+
+La nueva expresión regular elimina el Security Hotspot sin cambiar los correos válidos aceptados. El límite de 254 caracteres reduce además el tamaño de las entradas que se validan.
+
+El aumento de Code Smells no procede del código de producción modificado, sino de las pruebas nuevas y de la corrección de INC-10.
+
+**¿La mejora de la métrica corresponde realmente a una mejora del código?:** Sí.
+
+**Justificación:**
+
+El hotspot no se ha marcado como seguro en SonarQube. Desaparece porque la expresión ya no tiene partes que se solapen.
+
+La prueba con una entrada maliciosa fallaba con la expresión original y se supera con la nueva, lo que confirma la mejora fuera de SonarQube.
+
+La mejora no se ha conseguido desactivando reglas, suprimiendo incidencias ni eliminando pruebas.
+
+> La comparación se ha hecho sobre el mismo proyecto, el mismo día y con el mismo Quality Profile y Quality Gate.
+
+### 14.10. Actualización de documentación y deuda técnica
+
+#### docs/quality/QUALITY_PLAN.md
+
+- [x] Se ha actualizado la incidencia seleccionada.
+- [x] Se ha registrado la decisión adoptada.
+- [x] Se ha añadido la evidencia antes/después.
+- [x] Se ha registrado el Quality Profile y Quality Gate utilizados.
+- [x] Se ha indicado el commit / fecha correspondiente.
+- [x] Se han actualizado las acciones de mejora correspondientes.
+
+Documentación relacionada:
+
+- [Plan de Calidad](../quality/QUALITY_PLAN.md), apartado 16.
+- [Registro de incidencias de calidad](../quality/QUALITY_ISSUES.md), INC-09, INC-10 e INC-11.
+- [Plan de pruebas](../testing/TEST_PLAN.md), apartado 10.5.
+
+#### Deuda pendiente
+
+- **Qué queda pendiente después de la intervención:** 207 Code Smells, entre ellos las 22 incidencias de UserServiceTest (INC-11) y la de PropertyController.java. El Quality Gate sigue sin superarse por la cobertura del código nuevo y por el número de incidencias nuevas.
+- **Qué se acepta conscientemente:** las incidencias de UserServiceTest, porque no afectan al comportamiento de las pruebas ni del código de producción.
+- **Motivo:** se prioriza mantener una intervención acotada y no modificar código fuera del alcance aprobado solo para mejorar las métricas.
+- **Prioridad futura:** tratar INC-11 y ampliar las pruebas de reservas, disponibilidad y lista de deseos.
+
+### 14.11. Evidencias
+
+| Evidencia | Captura / enlace |
+|---|---|
+| Línea base Sonar / evidencia inicial | [Código completo](../evidences/s9/sonar_antes_overall.png), [Security Hotspots](../evidences/s9/sonar_antes_hotspots.png) |
+| Quality Profile y reglas relevantes | Apartado 14.9 de esta ficha y apartado 16.2 del [Plan de Calidad](../quality/QUALITY_PLAN.md) |
+| Quality Gate y condiciones relevantes | Apartado 16.4 del [Plan de Calidad](../quality/QUALITY_PLAN.md) |
+| Problema / issue / deuda seleccionada | INC-09 en el [Registro de incidencias](../quality/QUALITY_ISSUES.md) |
+| Diagnóstico humano previo | Apartado 8 del [Registro de incidencias](../quality/QUALITY_ISSUES.md) |
+| Prompt y análisis del agente | Apartados 14.4 y 14.5 de esta ficha |
+| Comparación humano–agente | Apartado 14.6 de esta ficha |
+| Plan final aprobado | Apartado 14.6 de esta ficha |
+| Diff / refactorización realizada | [Commit 26eac04](https://github.com/pabloahijon/Nexova/commit/26eac04), [Commit 987d2e0](https://github.com/pabloahijon/Nexova/commit/987d2e0) |
+| Pruebas de regresión | [Commit fc7af9c](https://github.com/pabloahijon/Nexova/commit/fc7af9c), [Commit 9799943](https://github.com/pabloahijon/Nexova/commit/9799943) |
+| clean verify correcto | [Antes](../evidences/s9/verify_antes_refactorizacion.png), [Después](../evidences/s9/verify_despues_refactorizacion.png) |
+| Sonar antes/después | [Antes](../evidences/s9/sonar_antes_overall.png), [Después](../evidences/s9/sonar_despues_overall.png) |
+| Resolución de INC-09 | [Security Hotspots después de la intervención](../evidences/s9/sonar_despues_hotspots.png) |
+| QUALITY_PLAN.md actualizado | [Plan de Calidad](../quality/QUALITY_PLAN.md) |
+| QUALITY_ISSUES.md actualizado | [Registro de incidencias](../quality/QUALITY_ISSUES.md) |
+| Pull Request / revisión | [PR #45](https://github.com/pabloahijon/Nexova/pull/45). Parte 2 pendiente de apertura |
+
+### 14.12. Pull Request, integración y revisión
+
+- **PR parte 1:** [#45](https://github.com/pabloahijon/Nexova/pull/45), integrada en main (5ce1861).
+- **PR parte 2:** pendiente de apertura.
+- **PR relacionada:** [#44](https://github.com/pabloahijon/Nexova/pull/44), corrección de INC-10, integrada en main.
+- **Issue / deuda vinculada:** INC-09, documentada en QUALITY_ISSUES.md.
+- **Rama origen:** quality/sesion9-mantenimiento-calidad (parte 1) y quality/sesion9-mantenimiento-calidad-parte2 (parte 2).
+- **Rama destino:** main.
+- **Revisor/a:** Hugo Fernández Blanco.
+- **Estado:** parte 1 integrada. Parte 2 pendiente de revisión.
+
+La intervención se dividió en dos Pull Requests porque, tras integrar la PR #44 en main, la rama de trabajo no se podía actualizar desde GitHub. Se integró la parte 1 y la parte 2 continúa en una rama nueva creada desde main.
+
+#### Revisión de la PR
+
+- [x] El problema de calidad está claramente identificado.
+- [x] La intervención está justificada.
+- [x] El alcance es correcto.
+- [x] El diff es comprensible y acotado.
+- [x] Las pruebas de regresión son suficientes.
+- [x] Build y tests son correctos.
+- [x] Existe evidencia Sonar antes/después.
+- [x] El Quality Profile y Quality Gate utilizados están identificados y comprendidos.
+- [x] Cualquier cambio de Quality Profile / Quality Gate está justificado y no busca únicamente mejorar métricas.
+- [x] La documentación afectada está actualizada.
+- [x] El uso de IA está declarado.
+- [x] Las decisiones humanas relevantes son trazables.
+
+#### Observaciones del revisor
+
+- La PR #44 se integró sin revisión previa de otro integrante. Se deja constancia en INC-10.
+- La parte 2 queda pendiente de la revisión de Hugo Fernández Blanco antes de integrarse en main.
+
+### 14.13. Conclusión y defensa
+
+#### Conclusión
+
+- **Problema de calidad seleccionado:** expresión regular potencialmente lenta en la validación del correo de UserService.register(), correspondiente a INC-09 y a la regla java:S5852.
+- **Por qué se priorizó:** era el único Security Hotspot del proyecto, afecta al registro de usuarios y permite una intervención localizada y verificable.
+- **Qué diagnosticó inicialmente el equipo:** el solapamiento entre el dominio y el punto de la expresión, y la falta de un límite de longitud.
+- **Qué aportó el agente:** Claude identificó la entrada que provoca realmente el problema, detectó un cambio de comportamiento adicional y propuso las pruebas de regresión.
+- **En qué coincidieron o discreparon ambos análisis:** coincidieron en la causa general y en el tratamiento. Discreparon en la entrada de riesgo, y el equipo aceptó la corrección del agente.
+- **Qué decisión humana fue más importante:** exigir las pruebas antes del cambio y ampliar el plan cuando SonarQube detectó java:S5998, en lugar de aceptar el primer resultado.
+- **Qué cambio se realizó:** límite de 254 caracteres y nueva expresión regular sin solapamiento y con grupo posesivo.
+- **Cómo se protegió frente a regresiones:** con 17 pruebas nuevas y la ejecución de las 37 pruebas antes y después de cada cambio.
+- **Qué cambió en Sonar / calidad:** el hotspot desaparece, la revisión de seguridad pasa de E a A, no hay bugs y la cobertura global sube del 38,5 % al 43,8 %.
+- **Qué Quality Profile y Quality Gate se utilizaron y cómo influyeron en el análisis:** Software&Solutions en ambos análisis de S9. Su cambio en el servidor obligó a repetir el análisis inicial para poder comparar.
+- **Qué deuda queda pendiente:** las 22 incidencias de UserServiceTest (INC-11), la incidencia de PropertyController.java y las cuatro condiciones incumplidas del Quality Gate.
+
+#### Estado final
+
+- [x] Problema real de calidad seleccionado y justificado.
+- [x] Diagnóstico humano realizado antes de usar IA.
+- [x] Análisis agéntico documentado.
+- [x] Comparación humano–agente realizada.
+- [x] Plan aprobado explícitamente.
+- [x] Cambio / refactorización revisado.
+- [x] Pruebas de regresión ejecutadas.
+- [x] Build completo correcto.
+- [x] Sonar ejecutado antes y después.
+- [x] Quality Profile identificado y reglas relevantes comprendidas.
+- [x] Quality Gate identificado e interpretado correctamente.
+- [x] Cualquier cambio de Quality Profile / Quality Gate está justificado.
+- [x] Resultado interpretado, no solo capturado.
+- [x] QUALITY_PLAN.md actualizado.
+- [x] Evidencias completadas.
+- [ ] PR revisable / integrada según corresponda.
+
+#### Resumen breve para defensa
+
+**Problema seleccionado:** expresión regular de validación del correo vulnerable a tiempos de respuesta excesivos.
+
+**Evidencia inicial:** SonarQube detectó un Security Hotspot (java:S5852) en UserService.java y la revisión de seguridad tenía calificación E.
+
+**Diagnóstico humano:** la parte del dominio se solapaba con el punto y no había límite de longitud.
+
+**Qué propuso el agente:** limitar la longitud, reescribir la expresión sin solapamiento y añadir pruebas, incluida una con una entrada maliciosa.
+
+**Qué aceptó / modificó / rechazó el equipo:** se aceptó la propuesta y la corrección sobre la entrada de riesgo. Después se amplió el plan para corregir java:S5998.
+
+**Cambio realizado:** límite de 254 caracteres y nueva expresión `^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)++$`.
+
+**Regresión ejecutada:** 17 pruebas nuevas. Antes del cambio fallaban las 5 esperadas y después se superan las 37.
+
+**Resultado Sonar antes/después:** Security Hotspots de 1 a 0, revisión de seguridad de E a A, 0 bugs y cobertura global del 38,5 % al 43,8 %. Los Code Smells suben de 184 a 207 por las pruebas nuevas.
+
+**Quality Profile / Quality Gate utilizados:** Software&Solutions en los dos análisis comparados.
+
+**Conclusión:** la intervención elimina un riesgo real en el registro de usuarios sin regresiones. El uso de IA ha estado supervisado y el equipo no aceptó el primer resultado hasta comprobarlo en SonarQube.
 
 ---
 

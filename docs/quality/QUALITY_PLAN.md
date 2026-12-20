@@ -4,7 +4,7 @@
 > identificar los problemas, limitaciones y deuda técnica conocidos
 > y planificar las acciones de mejora.
 
-Esta versión recoge la línea base de calidad obtenida mediante SonarQube durante S8, la evolución de las métricas y la planificación de las acciones de mejora.
+Esta versión recoge la línea base de calidad obtenida mediante SonarQube durante S8, la intervención de mantenimiento realizada durante S9, la evolución de las métricas y la planificación de las acciones de mejora.
 
 El análisis detallado de las incidencias se recoge en [QUALITY_ISSUES.md](QUALITY_ISSUES.md), mientras que la intervención de mantenimiento con IA agéntica se documenta en [AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
 
@@ -13,8 +13,8 @@ El Plan de Calidad se actualizará conforme evolucione el proyecto y se evaluar�
 ## 1. Identificación
 
 - **Equipo / empresa:** Nexova (Grupo 05).
-- **Fecha:** 16/12/2026.
-- **Versión del documento:** 0.5
+- **Fecha:** 19/12/2026.
+- **Versión del documento:** 0.6
 - **Responsable de mantener el plan:** Pendiente de confirmar por el equipo.
 - **Sprint actual del equipo:** Sprint 5 - Gestión de Reservas y Pagos.
 
@@ -154,7 +154,7 @@ Criterios actuales:
 
 ## 4. Problemas, limitaciones y aspectos pendientes
 
-Los análisis de SonarQube realizados durante S8 han permitido identificar los principales aspectos de calidad que requieren seguimiento.
+Los análisis de SonarQube realizados durante S8 y S9 han permitido identificar los principales aspectos de calidad que requieren seguimiento.
 
 | Aspecto | Tipo | Acción prevista | Responsable | Estado |
 |---|---|---|---|---|
@@ -162,12 +162,14 @@ Los análisis de SonarQube realizados durante S8 han permitido identificar los p
 | Cobertura del código nuevo | Verificación | Mantener una cobertura mínima del 60 % | Equipo | Objetivo alcanzado |
 | Cobertura global de condiciones | Verificación | Ampliar las pruebas hasta alcanzar el 60 % | Por asignar | Mejora parcial |
 | Incidencias de mantenibilidad | Mantenibilidad | Priorizar y tratar las incidencias pendientes | Por asignar | Mejora parcial |
-| Security Hotspot | Seguridad | Evaluar el riesgo real asociado | Por asignar | Pendiente |
-| Integración de las mejoras de S8 | Configuración | Revisar e integrar la Pull Request | Equipo | Pendiente |
+| Security Hotspot | Seguridad | Evaluar el riesgo real asociado | Irene Caraballo Jerez | Resuelto en S9 (INC-09) |
+| Integración de las mejoras de S8 | Configuración | Revisar e integrar la Pull Request | Equipo | Realizado (PR #43) |
+| Cambio del Quality Profile y del Quality Gate | Configuración | Comparar solo análisis realizados con la misma configuración | Equipo | Documentado (apartado 16.2) |
+| Incidencias en las pruebas añadidas en S9 | Mantenibilidad | Mejorar mensajes y nombres de las pruebas (INC-11) | Por asignar | Pendiente |
 
 El diagnóstico, impacto, prioridad, tratamiento y estado individual de las incidencias se mantienen en el [Registro de incidencias de calidad](QUALITY_ISSUES.md).
 
-La evolución cuantitativa de estos aspectos se recoge en el apartado 15.
+La evolución cuantitativa de estos aspectos se recoge en los apartados 15 y 16.
 
 ---
 
@@ -177,7 +179,7 @@ La evolución cuantitativa de estos aspectos se recoge en el apartado 15.
 
 La deuda técnica se identifica mediante los análisis de SonarQube y se evalúa teniendo en cuenta su impacto real sobre el proyecto.
 
-La evolución de la deuda técnica, su ratio y la calificación de mantenibilidad se recoge en los apartados 11 y 15.
+La evolución de la deuda técnica, su ratio y la calificación de mantenibilidad se recoge en los apartados 11, 15 y 16.
 
 El esfuerzo indicado por SonarQube constituye una estimación y no representa necesariamente el tiempo real necesario para corregir las incidencias.
 
@@ -191,7 +193,7 @@ La deuda que no se corrija inmediatamente deberá quedar registrada y su aplazam
 
 ### 5.3. Evidencias
 
-Las evidencias de la deuda técnica inicial y su evolución se encuentran en los apartados 11 y 15 de este documento.
+Las evidencias de la deuda técnica inicial y su evolución se encuentran en los apartados 11, 15 y 16 de este documento.
 
 > La deuda técnica debe ser visible, justificada y planificada.
 
@@ -240,15 +242,19 @@ A partir de los resultados obtenidos durante las sesiones de pruebas, verificaci
 | Ampliar las pruebas de regresión | Hugo Fernández Blanco | S8 | Realizado |
 | Comparar los resultados de calidad antes y después | Hugo Fernández Blanco | S8 | Realizado |
 | Mejorar la cobertura del código nuevo hasta superar el 60 % | Equipo | S8 | Realizado |
-| Revisar el Security Hotspot (INC-09) | Irene Caraballo Jerez | S9 | En progreso |
+| Revisar el Security Hotspot (INC-09) | Irene Caraballo Jerez | S9 | Realizado |
 | Mejorar la cobertura global de condiciones | Por asignar | Por planificar | Pendiente |
 | Tratar las incidencias de mantenibilidad restantes | Por asignar | Por planificar | Pendiente |
 | Seleccionar un candidato para continuar el Hito 3 | Equipo | S9 | Realizado (INC-09) |
 | Actualizar la planificación del proyecto | Equipo | S8 | En progreso |
-| Integrar los cambios mediante Pull Request | Equipo | S8 | Pendiente |
-| Comprobar main después de la integración | Equipo | S8 | Pendiente |
+| Integrar los cambios mediante Pull Request | Equipo | S8 | Realizado (PR #43) |
+| Comprobar main después de la integración | Equipo | S8 | Realizado |
+| Comparar los resultados de calidad antes y después de INC-09 | Irene Caraballo Jerez | S9 | Realizado |
+| Corregir el defecto de publicación de inmuebles (INC-10) | Pablo Ahijón Hormigos | S9 | Realizado (PR #44) |
+| Integrar la intervención de S9 mediante Pull Request | Equipo | S9 | Parte 1 realizada (PR #45). Parte 2 pendiente |
+| Tratar las incidencias de las pruebas de S9 (INC-11) | Por asignar | Por planificar | Pendiente |
 
-El desarrollo detallado de la intervención sobre INC-01 se recoge en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+El desarrollo detallado de las intervenciones sobre INC-01 e INC-09 se recoge en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
 
 Las acciones de mejora deberán incorporarse a la planificación del equipo según su prioridad, impacto y esfuerzo necesario.
 
@@ -270,6 +276,8 @@ Estos resultados servirán como punto de partida para:
 Las próximas intervenciones deberán partir del registro de incidencias, contar con aprobación humana y verificarse mediante pruebas de regresión y análisis de calidad.
 
 La planificación específica del Hito 3 se recoge en el apartado 14.
+
+Durante S9 se ha realizado una segunda intervención sobre INC-09, cuya comparación de resultados se recoge en el apartado 16.
 
 ---
 
@@ -294,9 +302,9 @@ Los resultados de los nuevos análisis de SonarQube se compararán con la línea
 
 ### Próxima revisión prevista
 
-- **Fecha / sesión:** S9.
+- **Fecha / sesión:** S10.
 - **Responsable:** Pendiente de asignación por el equipo.
-- **Objetivo:** revisar la evolución de la calidad y los resultados de las acciones de mantenimiento y refactorización correspondientes al Hito 3.
+- **Objetivo:** realizar la auditoría final del proyecto y cerrar el Hito 3.
 
 ---
 
@@ -307,6 +315,8 @@ Los principales objetivos de calidad de Nexova son garantizar la fiabilidad de l
 Durante S8 se ha establecido una línea base de calidad mediante SonarQube y se ha realizado una primera intervención de mantenimiento sobre INC-01.
 
 Los resultados muestran una mejora de la mantenibilidad y de la cobertura, sin detectar regresiones en las pruebas ejecutadas. Sin embargo, el Quality Gate continúa sin superarse.
+
+Durante S9 se ha resuelto INC-09, eliminando el único Security Hotspot del proyecto, sin regresiones en las pruebas. La intervención introduce nuevas incidencias de mantenibilidad en las pruebas, que se registran como deuda (INC-11).
 
 La deuda técnica restante se mantiene registrada y priorizada para futuras intervenciones.
 
@@ -650,5 +660,93 @@ Las evidencias iniciales se encuentran en el apartado 11.6.
 - [Resultados de mantenibilidad](../evidences/s8/despues_maintainability.png).
 - [Incidencias restantes](../evidences/s8/despues_issues.png).
 - [Resolución de INC-01](../evidences/s8/inc01_resuelta.png).
+
+Las evidencias específicas del uso de IA, la implementación y las pruebas de regresión se encuentran en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+---
+
+## 16. Comparación de calidad antes y después de la intervención (S9)
+
+### 16.1. Intervención realizada
+
+Durante S9 se incorporaron 17 pruebas de regresión y se modificó la validación del correo electrónico de UserService.java para resolver INC-09.
+
+El desarrollo detallado de la intervención se recoge en el apartado 14 de la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+### 16.2. Identificación de los análisis
+
+| Elemento | Antes | Después |
+|---|---|---|
+| Fecha | 19/12/2026 | 19/12/2026 |
+| Commit | 3712a6d | 987d2e0 |
+| Proyecto | Nexova | Nexova |
+| Versión | 0.0.1-SNAPSHOT | 0.0.1-SNAPSHOT |
+| Quality Profile | Software&Solutions | Software&Solutions |
+| Quality Gate | Software&Solutions | Software&Solutions |
+
+Entre S8 y S9 se modificaron en el servidor el Quality Profile y el Quality Gate asignados al proyecto. El Quality Profile pasó de Sonar way a Software&Solutions y, entre el 17/12/2026 y el 19/12/2026, se desactivaron varias de sus reglas. El Quality Gate pasó de PlayTime-Code-Gate a Software&Solutions.
+
+Por este motivo, los resultados de S9 no se comparan con los de S8. Los dos análisis de S9 se realizaron el mismo día y con la misma configuración, analizando el commit anterior a la intervención y el commit final de la rama de trabajo.
+
+El análisis anterior se realizó con la opción -Dmaven.test.failure.ignore=true, ya que en ese commit fallaba la prueba corregida posteriormente en INC-10.
+
+### 16.3. Comparación de métricas
+
+| Métrica | Antes | Después | Evolución |
+|---|---:|---:|---|
+| Security Hotspots | 1 | 0 | -1 |
+| Calificación de revisión de seguridad | E | A | Mejora |
+| Problemas de fiabilidad | 0 | 0 | Sin cambios |
+| Problemas de seguridad | 0 | 0 | Sin cambios |
+| Code Smells | 184 | 207 | +23 |
+| Calificación de mantenibilidad | A | A | Sin cambios |
+| Cobertura global | 38,5 % | 43,8 % | +5,3 puntos porcentuales |
+| Cobertura global de líneas | 42,1 % | 47,4 % | +5,3 puntos porcentuales |
+| Cobertura global de condiciones | 29,8 % | 35,3 % | +5,5 puntos porcentuales |
+| Duplicación | 0,0 % | 0,0 % | Sin cambios |
+| Deuda técnica global | 18 h 40 min | 20 h 35 min | +1 h 55 min |
+| Ratio de deuda técnica global | 2,5 % | 2,7 % | +0,2 puntos porcentuales |
+| Pruebas automatizadas | 20 | 37 | +17 |
+| Quality Gate | FAILED | FAILED | Sin cambios |
+
+### 16.4. Evolución del Quality Gate
+
+| Condición | Umbral | Antes | Después | Estado actual |
+|---|---|---:|---:|---|
+| Cobertura del código nuevo | >= 75 % | 24,3 % | 27,0 % | Incumplida |
+| Nuevas incidencias de severidad Blocker | 0 | 14 | 14 | Incumplida |
+| Nuevas incidencias de severidad Critical | <= 1 | 6 | 6 | Incumplida |
+| Nuevas incidencias | <= 50 | 83 | 108 | Incumplida |
+| Calificación de mantenibilidad del código nuevo | A | A | A | Cumplida |
+| Duplicación del código nuevo | <= 3 % | 0,0 % | 0,0 % | Cumplida |
+
+El Quality Gate continúa en estado FAILED con las mismas condiciones incumplidas. Estas condiciones dependen del conjunto del código nuevo del proyecto y no de la intervención sobre INC-09.
+
+### 16.5. Verificación de regresión
+
+Antes de la refactorización se ejecutaron 37 pruebas. Fallaron las cinco pruebas que comprobaban el comportamiento esperado tras el cambio, incluida la prueba de tiempo con una entrada maliciosa.
+
+Después de la refactorización se superan las 37 pruebas automatizadas, sin fallos, errores ni pruebas omitidas, y Maven finaliza con BUILD SUCCESS.
+
+El detalle de las pruebas se recoge en el [Plan de pruebas](../testing/TEST_PLAN.md) y en el apartado 14.8 de la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+### 16.6. Interpretación y decisión
+
+El nuevo análisis de SonarQube confirma que no quedan Security Hotspots en el proyecto y que la calificación de revisión de seguridad pasa de E a A.
+
+No aparecen nuevos problemas de fiabilidad. La incidencia java:S5998, detectada tras el primer cambio, no aparece en el análisis final.
+
+El aumento de 23 Code Smells se debe a las 22 incidencias de UserServiceTest (INC-11) y a una incidencia en PropertyController.java introducida al corregir INC-10. La mejora de la cobertura corresponde a las nuevas pruebas de regresión.
+
+Se acepta la corrección de INC-09 tras la revisión humana del código y la verificación de los resultados. Las nuevas incidencias se registran como deuda técnica. No se realizarán correcciones adicionales únicamente con el objetivo de superar el Quality Gate.
+
+### 16.7. Evidencias
+
+- [SonarQube antes de la intervención](../evidences/s9/sonar_antes_overall.png).
+- [Security Hotspots antes de la intervención](../evidences/s9/sonar_antes_hotspots.png).
+- [SonarQube después de la intervención](../evidences/s9/sonar_despues_overall.png).
+- [Security Hotspots después de la intervención](../evidences/s9/sonar_despues_hotspots.png).
+- [Verificación antes de la refactorización](../evidences/s9/verify_antes_refactorizacion.png).
+- [Verificación después de la refactorización](../evidences/s9/verify_despues_refactorizacion.png).
 
 Las evidencias específicas del uso de IA, la implementación y las pruebas de regresión se encuentran en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).

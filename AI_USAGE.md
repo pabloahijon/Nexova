@@ -229,3 +229,75 @@ El proceso completo de diagnóstico humano, análisis agéntico, aprobación, im
 Las evidencias específicas de la intervención se encuentran referenciadas en la ficha AI-03.
 
 Esta intervención constituye un avance del Hito 3, cuyo desarrollo y cierre definitivo se completarán durante S9 y S10.
+## S9 — Mantenimiento de la calidad con IA agéntica (Hito 3)
+
+### Objetivo
+
+Utilizar IA agéntica como apoyo para analizar y resolver una segunda incidencia detectada mediante SonarQube, en este caso un Security Hotspot, manteniendo la supervisión humana y el comportamiento funcional de Nexova.
+
+### Herramienta utilizada
+
+Claude (Anthropic), aplicando la skill Software quality analysis definida en AGENTS.md.
+
+### Planificación humana previa
+
+Se revisó el registro de incidencias y se seleccionó INC-09 (java:S5852), relativa a la expresión regular que valida el correo electrónico en UserService.java. Era el único Security Hotspot del proyecto y la revisión de seguridad tenía calificación E.
+
+Antes de consultar al agente se redactó el diagnóstico humano en el apartado 8 de QUALITY_ISSUES.md. La propuesta inicial consistió en limitar la longitud del correo a 254 caracteres y reescribir la expresión regular sin solapamiento.
+
+### Uso de la IA
+
+El agente colaboró en:
+
+- El análisis de la regla, su causa y el riesgo real en Nexova.
+- El contraste con el diagnóstico humano y la propuesta de alternativas.
+- La propuesta de las pruebas de regresión, incluida la prueba con una entrada maliciosa.
+- La implementación del cambio aprobado en UserService.java.
+- El análisis de la incidencia java:S5998 detectada tras el primer cambio.
+- La redacción de la documentación de la intervención.
+
+El agente no modificó ningún archivo hasta que el equipo aprobó el plan. Cada cambio posterior se aprobó por separado.
+
+### Revisión y decisiones humanas
+
+Se aceptó la propuesta del agente, que coincidía con la del equipo. También se aceptó su corrección sobre la entrada que provoca el problema, ya que el diagnóstico humano la situaba en un caso que se resuelve en tiempo lineal.
+
+Se establecieron los siguientes límites:
+
+- Mantener el resto de validaciones y los mensajes de error de register().
+- Incorporar y ejecutar las pruebas antes de modificar el código.
+- No marcar el hotspot como seguro en SonarQube sin cambiar el código.
+- No modificar el Quality Profile ni el Quality Gate.
+- No corregir incidencias ajenas dentro de la misma intervención.
+
+Tras el nuevo análisis de SonarQube, el equipo no aceptó el primer resultado por la aparición de java:S5998 y aprobó una ampliación del plan limitada a la constante EMAIL_PATTERN.
+
+El error detectado en PropertyPublicationTests se trató por separado como INC-10, fuera del alcance de la intervención.
+
+### Verificación y resultado
+
+La intervención se verificó mediante Maven, JaCoCo y SonarQube.
+
+- 17 pruebas de regresión incorporadas en UserServiceTest.
+- Antes del cambio fallaban las 5 pruebas esperadas.
+- 37 pruebas automatizadas superadas después del cambio.
+- BUILD SUCCESS en la verificación final.
+- INC-09 resuelta: Security Hotspots de 1 a 0 y revisión de seguridad de E a A.
+- Sin nuevos problemas de fiabilidad.
+- 23 nuevos Code Smells, registrados como deuda en INC-11 e INC-10.
+- Quality Gate todavía en estado FAILED.
+
+La intervención se realizó en las ramas quality/sesion9-mantenimiento-calidad y quality/sesion9-mantenimiento-calidad-parte2 y queda identificada mediante los commits 26eac04 y 987d2e0.
+
+La parte 1 se integró en main mediante la PR #45. La parte 2 queda pendiente de la revisión de la Pull Request.
+
+### Documentación y evidencias
+
+El proceso completo se documenta en:
+
+- [AI-03 — Hito 3 · Mantenimiento de la calidad con IA agéntica](docs/ai/AI-03-hito-mantenimiento-calidad.md), apartado 14.
+- [Plan de Calidad](docs/quality/QUALITY_PLAN.md), apartado 16.
+- [Registro de incidencias de calidad](docs/quality/QUALITY_ISSUES.md), apartados 8 y 9.
+- [Plan de pruebas y verificación](docs/testing/TEST_PLAN.md), apartado 10.5.
+
+Las evidencias específicas de la intervención se encuentran en docs/evidences/s9 y están referenciadas en la ficha AI-03.
