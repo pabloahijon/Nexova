@@ -298,17 +298,17 @@ En Linux:
 
 ### Última ejecución
 
-- **Fecha:** 09/12/2026.
-- **Sesión:** S8.
-- **Rama:** quality/sesion8-gestion-calidad.
-- **Commit:** e3156b1.
-- **Pruebas ejecutadas:** 20.
-- **Pruebas superadas:** 20.
+- **Fecha:** 20/12/2026.
+- **Sesión:** S9.
+- **Rama:** quality/mejorar-cobertura-de-condiciones.
+- **Commit:** 5d1326.
+- **Pruebas ejecutadas:** 56.
+- **Pruebas superadas:** 56.
 - **Fallos:** 0.
 - **Errores:** 0.
 - **Pruebas omitidas:** 0.
 - **Resultado:** BUILD SUCCESS.
-- **Clases analizadas por JaCoCo:** 19.
+- **Clases analizadas por JaCoCo:** 27.
 - **Informe XML:** target/site/jacoco/jacoco.xml.
 - **Incidencias:** Ninguna durante la ejecución de las pruebas.
 
