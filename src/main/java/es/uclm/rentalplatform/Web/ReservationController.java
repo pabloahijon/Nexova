@@ -20,6 +20,12 @@ import es.uclm.rentalplatform.service.ReservationService;
 @Controller
 public class ReservationController {
 
+    private static final String SUCCESS = "success";
+    private static final String ERROR = "error";
+    private static final String REDIRECT_RESERVATIONS = "redirect:/reservations";
+    private static final String RESERVATIONS_ATTRIBUTE = "reservations";
+    private static final String RESERVATIONS_VIEW = "reservations";
+
     private final ReservationService reservationService;
 
     public ReservationController(ReservationService reservationService) {
@@ -35,22 +41,22 @@ public class ReservationController {
         try {
             Reservation reservation = reservationService.create(id, principal.getName(), checkIn, checkOut, guests);
             if (reservation.getStatus() == ReservationStatus.CONFIRMED) {
-                redirect.addFlashAttribute("success", "Reserva confirmada. Ya puedes pagarla.");
+                redirect.addFlashAttribute(SUCCESS, "Reserva confirmada. Ya puedes pagarla.");
             } else {
-                redirect.addFlashAttribute("success",
+                redirect.addFlashAttribute(SUCCESS,
                         "Solicitud enviada. El propietario debe confirmarla antes de que puedas pagar.");
             }
-            return "redirect:/reservations";
+            return REDIRECT_RESERVATIONS;
         } catch (IllegalArgumentException exception) {
-            redirect.addFlashAttribute("error", exception.getMessage());
+            redirect.addFlashAttribute(ERROR, exception.getMessage());
             return "redirect:/properties/" + id;
         }
     }
 
     @GetMapping("/reservations")
     public String myReservations(Principal principal, Model model) {
-        model.addAttribute("reservations", reservationService.findByTenant(principal.getName()));
-        return "reservations";
+        model.addAttribute(RESERVATIONS_ATTRIBUTE, reservationService.findByTenant(principal.getName()));
+        return RESERVATIONS_VIEW;
     }
 
     @PostMapping("/reservations/{id}/cancel")
@@ -58,11 +64,11 @@ public class ReservationController {
         try {
             Reservation reservation = reservationService.cancel(id, principal.getName());
             String refund = reservation.getRefundAmount() == null ? "0.00" : reservation.getRefundAmount().toPlainString();
-            redirect.addFlashAttribute("success", "Reserva cancelada. Reembolso: " + refund + " €.");
+            redirect.addFlashAttribute(SUCCESS, "Reserva cancelada. Reembolso: " + refund + " €.");
         } catch (IllegalArgumentException exception) {
-            redirect.addFlashAttribute("error", exception.getMessage());
+            redirect.addFlashAttribute(ERROR, exception.getMessage());
         }
-        return "redirect:/reservations";
+        return REDIRECT_RESERVATIONS;
     }
 
     @GetMapping("/reservations/{id}/payment")
@@ -70,15 +76,15 @@ public class ReservationController {
         try {
             Reservation reservation = reservationService.getForTenant(id, principal.getName());
             if (reservation.getStatus() != ReservationStatus.CONFIRMED || reservation.isPaid()) {
-                redirect.addFlashAttribute("error", "Esta reserva no está pendiente de pago.");
-                return "redirect:/reservations";
+                redirect.addFlashAttribute(ERROR, "Esta reserva no está pendiente de pago.");
+                return REDIRECT_RESERVATIONS;
             }
             model.addAttribute("reservation", reservation);
             model.addAttribute("methods", PaymentMethod.values());
             return "payment";
         } catch (IllegalArgumentException exception) {
-            redirect.addFlashAttribute("error", exception.getMessage());
-            return "redirect:/reservations";
+            redirect.addFlashAttribute(ERROR, exception.getMessage());
+            return REDIRECT_RESERVATIONS;
         }
     }
 
@@ -87,17 +93,17 @@ public class ReservationController {
             Principal principal, RedirectAttributes redirect) {
         try {
             reservationService.pay(id, principal.getName(), method);
-            redirect.addFlashAttribute("success", "Pago realizado correctamente.");
-            return "redirect:/reservations";
+            redirect.addFlashAttribute(SUCCESS, "Pago realizado correctamente.");
+            return REDIRECT_RESERVATIONS;
         } catch (IllegalArgumentException exception) {
-            redirect.addFlashAttribute("error", exception.getMessage());
+            redirect.addFlashAttribute(ERROR, exception.getMessage());
             return "redirect:/reservations/" + id + "/payment";
         }
     }
 
     @GetMapping("/owner/reservations")
     public String ownerReservations(Principal principal, Model model) {
-        model.addAttribute("reservations", reservationService.findByOwner(principal.getName()));
+        model.addAttribute(RESERVATIONS_ATTRIBUTE, reservationService.findByOwner(principal.getName()));
         return "owner-reservations";
     }
 
@@ -114,9 +120,9 @@ public class ReservationController {
     private String decide(Long id, Principal principal, RedirectAttributes redirect, boolean confirm) {
         try {
             reservationService.decide(id, principal.getName(), confirm);
-            redirect.addFlashAttribute("success", confirm ? "Reserva confirmada." : "Reserva rechazada.");
+            redirect.addFlashAttribute(SUCCESS, confirm ? "Reserva confirmada." : "Reserva rechazada.");
         } catch (IllegalArgumentException exception) {
-            redirect.addFlashAttribute("error", exception.getMessage());
+            redirect.addFlashAttribute(ERROR, exception.getMessage());
         }
         return "redirect:/owner/reservations";
     }

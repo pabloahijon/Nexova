@@ -34,6 +34,9 @@ import es.uclm.rentalplatform.service.WishlistService;
 @Controller
 public class PropertyController {
 
+    private static final String PROPERTIES_ATTRIBUTE = "properties";
+    private static final String PROPERTIES_VIEW = "properties";
+
     private final PropertyService propertyService;
     private final UserService userService;
     private final WishlistService wishlistService;
@@ -81,13 +84,13 @@ public class PropertyController {
         populateFormOptions(model, filters, selected);
         model.addAttribute("property", new Property());
         try {
-            model.addAttribute("properties", propertyService.search(
+            model.addAttribute(PROPERTIES_ATTRIBUTE, propertyService.search(
                     new PropertySearch(city, type, checkIn, checkOut, guests, minPrice, maxPrice, instantOnly, selected)));
         } catch (IllegalArgumentException exception) {
             model.addAttribute("searchError", exception.getMessage());
-            model.addAttribute("properties", propertyService.findAll());
+            model.addAttribute(PROPERTIES_ATTRIBUTE, propertyService.findAll());
         }
-        return "properties";
+        return PROPERTIES_VIEW;
     }
 
     @GetMapping("/properties/{id}")
@@ -112,15 +115,15 @@ public class PropertyController {
         } catch (IllegalArgumentException exception) {
             model.addAttribute("publicationError", exception.getMessage());
             populateFormOptions(model, emptyFilters(), EnumSet.noneOf(Amenity.class));
-            model.addAttribute("properties", propertyService.findAll());
-            return "properties";
+            model.addAttribute(PROPERTIES_ATTRIBUTE, propertyService.findAll());
+            return PROPERTIES_VIEW;
         }
         return "redirect:/properties";
     }
 
     @GetMapping("/owner/properties")
     public String ownerProperties(Principal principal, Model model) {
-        model.addAttribute("properties", propertyService.findByOwnerEmail(principal.getName()));
+        model.addAttribute(PROPERTIES_ATTRIBUTE, propertyService.findByOwnerEmail(principal.getName()));
         return "owner-properties";
     }
 
