@@ -186,7 +186,6 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-22 | UserServiceTest / rechazarEmailConPuntosIncorrectosEnElDominio | Unitaria parametrizada | Rechazo de dominios con puntos incorrectos | Implementada |
 | CP-23 | UserServiceTest / rechazarEntradaMaliciosaEnTiempoAcotado | Unitaria | Tiempo de respuesta acotado ante una entrada maliciosa | Implementada |
 | CP-24 | PropertyPublicationTests / invalidFormShowsErrorAndPreservesInputWithoutSaving | Integración / Web | Gestión de errores del formulario de publicación | Implementada (corregida en S9) |
-
 | CP-25 | ReservationServiceTest / crearReservaPendienteCalculandoElPrecioPorNoches | Unitaria | Precio total y estado inicial | Implementada |
 | CP-26 | ReservationServiceTest / rechazarReservaConDemasiadosHuespedes | Unitaria | Capacidad máxima y ausencia de guardado | Implementada |
 | CP-27 a CP-32 | ReservationServiceTest / rechazarDatosInvalidosAlCrear | Unitaria parametrizada | Validación de fechas y huéspedes | Implementadas |
