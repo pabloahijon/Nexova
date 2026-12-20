@@ -68,7 +68,10 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | FP-05 | Buscar alojamientos mediante filtros | HU-07 (#7) / INC-01 | Garantizar que los filtros mantienen su comportamiento | Verificado |
 | FP-06 | Consultar la disponibilidad de alojamientos | HU-06 (#6), HU-08 (#8) / INC-01 | Evitar mostrar inmuebles bloqueados para las fechas solicitadas | Verificado mediante prueba unitaria |
 | FP-07 | Gestionar errores de búsqueda desde el controlador | HU-08 (#8) / INC-01 | Garantizar una respuesta controlada ante fechas incorrectas | Verificado |
-
+| FP-08 | Crear reserva con precio y estado correctos | HU-09 (#9) | Evitar cobros o estados erróneos | Verificado |
+| FP-09 | Rechazar reservas inválidas o no disponibles | HU-09 (#9), HU-06 (#6) | Evitar reservas con datos incorrectos o fechas ocupadas | Verificado |
+| FP-10 | Pagar y cancelar reservas | HU-11 (#11), HU-12 (#12) | Evitar dobles pagos y reembolsos erróneos | Verificado |
+| FP-11 | Bloquear periodos de disponibilidad | HU-06 (#6) | Evitar bloqueos inválidos, solapados o ajenos | Verificado |
 ---
 
 ## 4. Catálogo de casos de prueba
@@ -92,7 +95,23 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-14 | Buscar inmuebles | Aplicación de filtros | Regresión | Filtros combinados de ciudad, tipo, huéspedes, precio, reserva instantánea y equipamientos, sin fechas | Se devuelven únicamente los inmuebles compatibles, incluyendo los límites de precio, sin consultar disponibilidad | Alta |
 | CP-15 | Buscar inmuebles | Disponibilidad | Límite / Regresión | Entrada hoy y salida dentro de dos días, con un inmueble disponible y otro bloqueado | Se acepta la búsqueda y se devuelve únicamente el inmueble disponible | Alta |
 | CP-16 | Buscar inmuebles desde la web | Gestión de errores | Regresión | Petición GET /properties con ciudad y fecha de entrada, pero sin fecha de salida | Se muestra el mensaje de error y se recupera el listado completo | Alta |
-
+| CP-17 | Crear reserva | Precio y estado inicial | Válido | Piso de 50 €, 3 noches, 2 huéspedes | Total 150 € y estado PENDING | Alta |
+| CP-18 | Crear reserva | Capacidad máxima | Inválido | 3 huéspedes en un piso para 2 | Se rechaza con mensaje de máximo de huéspedes y no se guarda | Alta |
+| CP-19 | Crear reserva | Fechas completas | Inválido | Salida ausente y Entrada Ausente | Se rechaza y no se guarda | Alta |
+| CP-20 | Crear reserva | Entrada válida | Inválido | Entrada en el pasado | Se rechaza y no se guarda | Alta |
+| CP-21 | Crear reserva | Orden de fechas | Límite | Entrada y salida iguales | Se rechaza y no se guarda | Alta |
+| CP-22 | Crear reserva | Huéspedes mínimos | Límite | 0 huéspedes | Se rechaza y no se guarda | Alta |
+| CP-23 | Crear reserva | Disponibilidad del propietario | Inválido | Fechas bloqueadas por el propietario | Se rechaza | Alta |
+| CP-24 | Crear reserva | Disponibilidad | Inválido | Fechas solapadas con otra reserva | Se rechaza | Alta |
+| CP-25 | Crear reserva | Reserva instantánea | Válido | Alojamiento con reserva instantánea | La reserva queda CONFIRMED | Media |
+| CP-26 | Pagar reserva | Un solo pago | Válido / Inválido | Reserva confirmada pagada dos veces | El primer pago se acepta y el segundo se rechaza | Alta |
+| CP-27 | Cancelar reserva | Reembolso | Válido | Reserva pendiente sin pagar | Estado CANCELLED y reembolso 0 | Media |
+| CP-28 | Bloquear disponibilidad | Fechas completas | Inválido | Inicio ausente y Fin Ausente  | Se rechaza y no se guarda | Alta |
+| CP-30 | Bloquear disponibilidad | Orden de fechas | Inválido | Fin anterior al inicio | Se rechaza y no se guarda | Alta |
+| CP-31 | Bloquear disponibilidad | Fechas pasadas | Inválido | Inicio en el pasado | Se rechaza y no se guarda | Alta |
+| CP-32 | Bloquear disponibilidad | Permisos | Inválido | Usuario que no es el propietario | Se rechaza | Alta |
+| CP-33 | Bloquear disponibilidad | Solapes | Inválido | Periodo que solapa con otro bloqueado | Se rechaza | Alta |
+| CP-34 | Bloquear disponibilidad | Guardado | Válido | Periodo válido del propietario | Se guarda el periodo | Alta |
 ### Convención
 
 - **Válido:** comprueba comportamiento esperado con datos correctos.
@@ -145,7 +164,17 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-14 | PropertySearchTest / aplicarTodosLosFiltrosSinConsultarDisponibilidadCuandoNoHayFechas | Unitaria | Filtros combinados, límites de precio y capacidad, y ausencia de consultas de disponibilidad cuando no hay fechas | Implementada |
 | CP-15 | PropertySearchTest / aceptarEntradaHoyYExcluirAlojamientoBloqueado | Unitaria | Aceptación de la fecha actual y exclusión de inmuebles bloqueados | Implementada |
 | CP-16 | PropertyPublicationTests / invalidSearchDatesShowErrorAndKeepFullListing | Integración / Web | Gestión de errores de búsqueda y recuperación del listado completo | Implementada |
-
+| CP-17 | ReservationServiceTest / crearReservaPendienteCalculandoElPrecioPorNoches | Unitaria | Precio total y estado inicial | Implementada |
+| CP-18 | ReservationServiceTest / rechazarReservaConDemasiadosHuespedes | Unitaria | Capacidad máxima y ausencia de guardado | Implementada |
+| CP-19 a CP-24 | ReservationServiceTest / rechazarDatosInvalidosAlCrear | Unitaria parametrizada | Validación de fechas y huéspedes | Implementadas |
+| CP-25, CP-26 | ReservationServiceTest / rechazarFechasBloqueadasOReservadas | Unitaria | Bloqueo del propietario y solape con reservas | Implementadas |
+| CP-27 | ReservationServiceTest / reservaInstantaneaQuedaConfirmada | Unitaria | Estado de reserva instantánea | Implementada |
+| CP-28 | ReservationServiceTest / pagarReservaConfirmadaSoloUnaVez | Unitaria | Pago único | Implementada |
+| CP-29 | ReservationServiceTest / cancelarReservaPendienteSinPagoNoReembolsa | Unitaria | Cancelación sin reembolso | Implementada |
+| CP-30 a CP-33 | AvailabilityServiceTest / rechazarFechasInvalidasAlBloquear | Unitaria parametrizada | Validación de fechas al bloquear | Implementadas |
+| CP-34 | AvailabilityServiceTest / rechazarSiNoEsElPropietario | Unitaria | Permisos del propietario | Implementada |
+| CP-35 | AvailabilityServiceTest / rechazarPeriodoSolapado | Unitaria | Solape de bloqueos | Implementada |
+| CP-36 | AvailabilityServiceTest / bloquearPeriodoValidoLoGuarda | Unitaria | Guardado de un periodo válido | Implementada |
 ### Ampliación de las pruebas durante S8
 
 Como preparación para la refactorización de INC-01 se incorporaron nueve ejecuciones de prueba adicionales:
@@ -158,7 +187,18 @@ Como preparación para la refactorización de INC-01 se incorporaron nueve ejecu
 Las pruebas se incorporaron antes de modificar el código de producción y se ejecutaron nuevamente después de la refactorización.
 
 No se eliminaron ni debilitaron las pruebas existentes.
+### Ampliacion de los tests durante S9
 
+Debido a la integracion de de nuevas interacciones y funciones en este programa se incorporaron pruebas unitarias sobre los servicios de reservas y de disponibilidad, que hasta entonces no tenían ninguna.
+- `ReservationServiceTest`: cálculo del precio y estado inicial, reserva instantánea, validación de fechas y huéspedes (prueba parametrizada de seis casos), alojamientos bloqueados o ya reservados, pago único y cancelación sin reembolso.
+- `AvailabilityServiceTest`: validación de fechas al bloquear (prueba parametrizada de cuatro casos), permisos del propietario, solape de periodos y guardado de un periodo válido.
+
+Se priorizaron estas clases porque concentran reglas de negocio con dinero y fechas (HU-06, HU-09, HU-11 y HU-12) y tenían muchas condiciones sin ejercitar.
+
+Las pruebas se añadieron sin modificar el código de producción. No se eliminaron ni debilitaron las pruebas existentes.
+
+Limitación: varias pruebas parametrizadas comprueban el tipo de excepción, pero no el mensaje que contiene.
+![Resultado del verify](../evidences/s9/Verify_pruebas_testn.png)
 ### Criterios de diseño
 
 Las pruebas implementadas deberían, cuando resulte aplicable:
