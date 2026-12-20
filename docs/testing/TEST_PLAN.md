@@ -74,6 +74,8 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | FP-11 | Rechazar reservas inválidas o no disponibles | HU-09 (#9), HU-06 (#6) | Evitar reservas con datos incorrectos o fechas ocupadas | Verificado |
 | FP-12 | Pagar y cancelar reservas | HU-11 (#11), HU-12 (#12) | Evitar dobles pagos y reembolsos erróneos | Verificado |
 | FP-13 | Bloquear periodos de disponibilidad | HU-06 (#6) | Evitar bloqueos inválidos, solapados o ajenos | Verificado |
+| FP-14 | Calcular el reembolso al cancelar | HU-12 (#12) | Evitar reembolsos que no correspondan a la política del alojamiento | Verificado |
+| FP-15 | Gestionar la lista de deseos | HU-15 (#15) | Evitar favoritos duplicados, perdidos o de usuarios y alojamientos inexistentes | Verificado |
 
 ---
 
@@ -123,6 +125,13 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-39 | Bloquear disponibilidad | Permisos | Inválido | Usuario que no es el propietario | Se rechaza | Alta |
 | CP-40 | Bloquear disponibilidad | Solapes | Inválido | Periodo que solapa con otro bloqueado | Se rechaza | Alta |
 | CP-41 | Bloquear disponibilidad | Guardado | Válido | Periodo válido del propietario | Se guarda el periodo | Alta |
+| CP-42 | Calcular reembolso | Política flexible | Límite | 1 y 0 días de antelación | 100 % y 0 % | Alta |
+| CP-43 | Calcular reembolso | Política moderada | Límite | 5, 4, 2 y 1 días de antelación | 100 %, 50 %, 50 % y 0 % | Alta |
+| CP-44 | Calcular reembolso | Política estricta | Límite | 7 y 6 días de antelación | 50 % y 0 % | Alta |
+| CP-45 | Mostrar políticas de cancelación | Nombre y descripción | Válido | Las tres políticas | Todas tienen nombre y descripción | Baja |
+| CP-46 | Marcar favorito | Alternar favorito | Válido | Alojamiento que no era favorito y alojamiento que ya lo era | El primero se guarda y el segundo se elimina | Alta |
+| CP-47 | Marcar favorito | Datos inexistentes | Inválido | Usuario inexistente y alojamiento inexistente | Se rechaza con el mensaje correspondiente y no se guarda | Alta |
+| CP-48 | Quitar y consultar favoritos | Eliminación y consulta | Válido | Favorito existente, favorito inexistente y consulta | Solo se borra si existe y la consulta devuelve el estado guardado | Media |
 
 ### Convención
 
@@ -197,6 +206,11 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-39 | AvailabilityServiceTest / rechazarSiNoEsElPropietario | Unitaria | Permisos del propietario | Implementada |
 | CP-40 | AvailabilityServiceTest / rechazarPeriodoSolapado | Unitaria | Solape de bloqueos | Implementada |
 | CP-41 | AvailabilityServiceTest / bloquearPeriodoValidoLoGuarda | Unitaria | Guardado de un periodo válido | Implementada |
+| CP-42 a CP-44 | CancellationPolicyTest / calcularReembolsoSegunLosDiasDeAntelacion | Unitaria parametrizada | Valores límite de las tres políticas (ocho casos) | Implementadas |
+| CP-45 | CancellationPolicyTest / mostrarNombreYDescripcionDeCadaPolitica | Unitaria parametrizada | Nombre y descripción de las políticas (tres casos) | Implementada |
+| CP-46 | WishlistServiceTest / anadirFavoritoQueNoExistia, quitarFavoritoQueYaExistia | Unitaria | Alternar un favorito | Implementada |
+| CP-47 | WishlistServiceTest / rechazarFavoritoDeUsuarioInexistente, rechazarFavoritoDeAlojamientoInexistente | Unitaria | Rechazo de datos inexistentes | Implementada |
+| CP-48 | WishlistServiceTest / eliminarFavoritoExistente, eliminarFavoritoInexistenteNoBorraNada, consultarSiUnAlojamientoEsFavorito | Unitaria | Eliminación y consulta de favoritos | Implementada |
 
 ### Ampliación de las pruebas durante S8
 
@@ -234,6 +248,27 @@ En total se añadieron 19 ejecuciones de prueba. Se priorizaron estas clases por
 Las pruebas se añadieron sin modificar el código de producción. No se eliminaron ni debilitaron las pruebas existentes.
 
 **Limitación:** varias pruebas parametrizadas comprueban el tipo de excepción, pero no el mensaje que contiene.
+
+### Ampliación de las pruebas de cancelación y favoritos
+
+Antes de la auditoría final se incorporaron pruebas unitarias sobre la política de cancelación y el servicio de la lista de deseos, que no tenían ninguna:
+
+- CancellationPolicyTest: porcentaje de reembolso en los valores límite de las tres políticas (prueba parametrizada de ocho casos) y nombre y descripción de cada política (tres casos).
+- WishlistServiceTest: añadir y quitar favoritos, rechazo de usuarios y alojamientos inexistentes, eliminación y consulta.
+
+En total se añadieron 18 ejecuciones de prueba. El objetivo era proteger el cálculo de los reembolsos, que afecta al dinero devuelto, y la lista de deseos (HU-15), y asegurar con margen la cobertura global mínima del 60 % en SonarQube.
+
+Las pruebas se añadieron sin modificar el código de producción. No se eliminaron ni debilitaron las pruebas existentes.
+
+**Limitación:** SonarQube registra 13 incidencias menores en estas pruebas. Nueve se deben a que los nombres de los métodos no siguen la convención de la regla java:S3578, ya que el equipo usa nombres descriptivos en español, y cuatro a aserciones sin mensaje (java:S2698). Se tratan igual que INC-11.
+
+| Indicador | Antes (d2234ab) | Después (ba6d6ba) | Evolución |
+|---|---:|---:|---|
+| Pruebas automatizadas | 56 | 74 | +18 |
+| Cobertura global | 60,4 % | 64,9 % | +4,5 puntos porcentuales |
+| Cobertura de líneas | 63,5 % | 67,7 % | +4,2 puntos porcentuales |
+| Cobertura de condiciones | 53,2 % | 58,3 % | +5,1 puntos porcentuales |
+| Cobertura del código nuevo | 53,5 % | 63,5 % | +10,0 puntos porcentuales |
 
 ### Criterios de diseño
 
@@ -337,11 +372,11 @@ En Linux:
 ### Última ejecución
 
 - **Fecha:** 20/12/2026.
-- **Sesión:** S10.
-- **Rama:** quality/mejorar-cobertura-de-condiciones.
-- **Commit:** f974db6.
-- **Pruebas ejecutadas:** 56.
-- **Pruebas superadas:** 56.
+- **Sesión:** Posterior a S9.
+- **Rama:** test/cobertura-cancelacion-favoritos.
+- **Commit:** ba6d6ba.
+- **Pruebas ejecutadas:** 74.
+- **Pruebas superadas:** 74.
 - **Fallos:** 0.
 - **Errores:** 0.
 - **Pruebas omitidas:** 0.
@@ -357,6 +392,7 @@ En Linux:
 - [Verificación antes de la refactorización (S9)](../evidences/s9/verify_antes_refactorizacion.png).
 - [Verificación después de la refactorización (S9)](../evidences/s9/verify_despues_refactorizacion.png).
 - [Verificación tras añadir las pruebas de reservas y disponibilidad](../evidences/s9/Verify_pruebas_testn.png).
+- [Verificación tras añadir las pruebas de cancelación y favoritos](../evidences/s9/verify_cobertura_cancelacion_favoritos.png).
 
 ---
 
@@ -570,7 +606,7 @@ Se mantendrán las pruebas incorporadas. Las incidencias de mantenibilidad detec
 | Verificar INC-09 antes y después de refactorizar | Comprobar la ausencia de regresiones detectadas | Alta | Pablo Ahijón Hormigos | Realizado |
 | Corregir la prueba de publicación con error (CP-24) | Recuperar un build sin errores | Alta | Pablo Ahijón Hormigos | Realizado (INC-10) |
 | Tratar las incidencias de UserServiceTest (INC-11) | Mejorar la mantenibilidad de las pruebas | Baja | Por asignar | Pendiente |
-| Ampliar las pruebas de reservas, disponibilidad y lista de deseos | Proteger funcionalidades sin pruebas automatizadas | Media | Ronald Denis Pilataxi Lema | Parcial: reservas y disponibilidad realizadas. Lista de deseos pendiente |
+| Ampliar las pruebas de reservas, disponibilidad y lista de deseos | Proteger funcionalidades sin pruebas automatizadas | Media | Ronald Denis Pilataxi Lema e Irene Caraballo Jerez | Realizado |
 | Verificar main después de integrar los cambios de S9 | Garantizar la estabilidad de la versión final | Alta | Equipo Nexova | Pendiente |
 
 El plan debe actualizarse cuando:
@@ -589,14 +625,16 @@ El plan debe actualizarse cuando:
 
 ## 12. Resumen del estado de pruebas
 
-- **Principales comportamientos protegidos:** Publicación de inmuebles, validación de campos obligatorios, validación de fechas de búsqueda, filtros, disponibilidad, gestión de errores de búsqueda y de publicación, y validación del correo electrónico en el registro.
-- **Pruebas automatizadas ejecutadas:** 56.
+- **Principales comportamientos protegidos:** Publicación de inmuebles, validación de campos obligatorios, validación de fechas de búsqueda, filtros, disponibilidad, gestión de errores de búsqueda y de publicación, validación del correo electrónico en el registro, reservas, pagos, cancelaciones con reembolso y lista de deseos.
+- **Pruebas automatizadas ejecutadas:** 74.
 - **Pruebas incorporadas durante S8:** 9.
 - **Pruebas incorporadas durante S9:** 17.
 - **Pruebas de reservas y disponibilidad incorporadas tras S9:** 19.
+- **Pruebas de cancelación y favoritos incorporadas antes de la auditoría final:** 18.
+- **Cobertura global en SonarQube:** 64,9 % (líneas 67,7 %, condiciones 58,3 %).
 - **Resultado de la última verificación:** BUILD SUCCESS, sin fallos, errores ni pruebas omitidas.
-- **Carencias actuales:** Cobertura global de condiciones insuficiente (35,3 %), sin pruebas de la lista de deseos, y 22 incidencias de mantenibilidad en UserServiceTest.
-- **Próxima prioridad de pruebas:** Comprobar la estabilidad de main después de integrar los cambios de S9 y repetir la verificación en un entorno limpio durante S10.
+- **Carencias actuales:** Cobertura baja en los controladores de reservas y disponibilidad, cobertura del código nuevo inferior al 75 % del Quality Gate e incidencias menores de mantenibilidad en las pruebas (INC-11).
+- **Próxima prioridad de pruebas:** Repetir la verificación en un entorno limpio durante la auditoría final.
 - **Estado general:** En progreso, con resultados satisfactorios en la última ejecución.
 
 La evolución de las métricas de calidad se documenta en el [Plan de Calidad](../quality/QUALITY_PLAN.md).
