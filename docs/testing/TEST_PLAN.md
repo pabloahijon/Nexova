@@ -68,10 +68,10 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | FP-05 | Buscar alojamientos mediante filtros | HU-07 (#7) / INC-01 | Garantizar que los filtros mantienen su comportamiento | Verificado |
 | FP-06 | Consultar la disponibilidad de alojamientos | HU-06 (#6), HU-08 (#8) / INC-01 | Evitar mostrar inmuebles bloqueados para las fechas solicitadas | Verificado mediante prueba unitaria |
 | FP-07 | Gestionar errores de búsqueda desde el controlador | HU-08 (#8) / INC-01 | Garantizar una respuesta controlada ante fechas incorrectas | Verificado |
-| FP-08 | Crear reserva con precio y estado correctos | HU-09 (#9) | Evitar cobros o estados erróneos | Verificado |
-| FP-09 | Rechazar reservas inválidas o no disponibles | HU-09 (#9), HU-06 (#6) | Evitar reservas con datos incorrectos o fechas ocupadas | Verificado |
-| FP-10 | Pagar y cancelar reservas | HU-11 (#11), HU-12 (#12) | Evitar dobles pagos y reembolsos erróneos | Verificado |
-| FP-11 | Bloquear periodos de disponibilidad | HU-06 (#6) | Evitar bloqueos inválidos, solapados o ajenos | Verificado |
+| FP-10 | Crear reserva con precio y estado correctos | HU-09 (#9) | Evitar cobros o estados erróneos | Verificado |
+| FP-11 | Rechazar reservas inválidas o no disponibles | HU-09 (#9), HU-06 (#6) | Evitar reservas con datos incorrectos o fechas ocupadas | Verificado |
+| FP-12 | Pagar y cancelar reservas | HU-11 (#11), HU-12 (#12) | Evitar dobles pagos y reembolsos erróneos | Verificado |
+| FP-13 | Bloquear periodos de disponibilidad | HU-06 (#6) | Evitar bloqueos inválidos, solapados o ajenos | Verificado |
 ---
 
 ## 4. Catálogo de casos de prueba
