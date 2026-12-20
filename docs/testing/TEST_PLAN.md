@@ -67,13 +67,13 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | FP-04 | Validar las fechas de búsqueda | HU-08 (#8) / INC-01 | Evitar búsquedas con fechas incompletas o incorrectas | Verificado |
 | FP-05 | Buscar alojamientos mediante filtros | HU-07 (#7) / INC-01 | Garantizar que los filtros mantienen su comportamiento | Verificado |
 | FP-06 | Consultar la disponibilidad de alojamientos | HU-06 (#6), HU-08 (#8) / INC-01 | Evitar mostrar inmuebles bloqueados para las fechas solicitadas | Verificado mediante prueba unitaria |
-| FP-08 | Gestionar errores de búsqueda desde el controlador | HU-08 (#8) / INC-01 | Garantizar una respuesta controlada ante fechas incorrectas | Verificado |
-| FP-09 | Crear reserva con precio y estado correctos | HU-09 (#9) | Evitar cobros o estados erróneos | Verificado |
-| FP-10 | Rechazar reservas inválidas o no disponibles | HU-09 (#9), HU-06 (#6) | Evitar reservas con datos incorrectos o fechas ocupadas | Verificado |
-| FP-11 | Pagar y cancelar reservas | HU-11 (#11), HU-12 (#12) | Evitar dobles pagos y reembolsos erróneos | Verificado |
-| FP-12 | Bloquear periodos de disponibilidad | HU-06 (#6) | Evitar bloqueos inválidos, solapados o ajenos | Verificado |
-| FP-13 | Validar el correo electrónico en el registro | INC-09 | Rechazar correos incorrectos sin aceptar entradas que provoquen tiempos de respuesta excesivos | Verificado |
-| FP-14 | Mostrar el formulario de publicación tras un error | INC-10 | Evitar un error interno al mostrar el mensaje de validación | Verificado |
+| FP-07 | Gestionar errores de búsqueda desde el controlador | HU-08 (#8) / INC-01 | Garantizar una respuesta controlada ante fechas incorrectas | Verificado |
+| FP-08 | Validar el correo electrónico en el registro | INC-09 | Rechazar correos incorrectos sin aceptar entradas que provoquen tiempos de respuesta excesivos | Verificado |
+| FP-09 | Mostrar el formulario de publicación tras un error | INC-10 | Evitar un error interno al mostrar el mensaje de validación | Verificado |
+| FP-10 | Crear reserva con precio y estado correctos | HU-09 (#9) | Evitar cobros o estados erróneos | Verificado |
+| FP-11 | Rechazar reservas inválidas o no disponibles | HU-09 (#9), HU-06 (#6) | Evitar reservas con datos incorrectos o fechas ocupadas | Verificado |
+| FP-12 | Pagar y cancelar reservas | HU-11 (#11), HU-12 (#12) | Evitar dobles pagos y reembolsos erróneos | Verificado |
+| FP-13 | Bloquear periodos de disponibilidad | HU-06 (#6) | Evitar bloqueos inválidos, solapados o ajenos | Verificado |
 
 ---
 
@@ -108,7 +108,7 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-24 | Publicar inmueble desde la web | Gestión de errores | Regresión | Petición POST /properties con ciudad formada solo por espacios | Se muestra el mensaje de error, se conservan los datos y no se guarda el inmueble | Alta |
 | CP-25 | Crear reserva | Precio y estado inicial | Válido | Piso de 50 €, 3 noches, 2 huéspedes | Total 150 € y estado PENDING | Alta |
 | CP-26 | Crear reserva | Capacidad máxima | Inválido | 3 huéspedes en un piso para 2 | Se rechaza con mensaje de máximo de huéspedes y no se guarda | Alta |
-| CP-27 | Crear reserva | Fechas completas | Inválido | Salida ausente y Entrada Ausente | Se rechaza y no se guarda | Alta |
+| CP-27 | Crear reserva | Fechas completas | Inválido | Salida ausente y entrada ausente | Se rechaza y no se guarda | Alta |
 | CP-28 | Crear reserva | Entrada válida | Inválido | Entrada en el pasado | Se rechaza y no se guarda | Alta |
 | CP-29 | Crear reserva | Orden de fechas | Límite | Entrada y salida iguales | Se rechaza y no se guarda | Alta |
 | CP-30 | Crear reserva | Huéspedes mínimos | Límite | 0 huéspedes | Se rechaza y no se guarda | Alta |
@@ -117,7 +117,7 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-33 | Crear reserva | Reserva instantánea | Válido | Alojamiento con reserva instantánea | La reserva queda CONFIRMED | Media |
 | CP-34 | Pagar reserva | Un solo pago | Válido / Inválido | Reserva confirmada pagada dos veces | El primer pago se acepta y el segundo se rechaza | Alta |
 | CP-35 | Cancelar reserva | Reembolso | Válido | Reserva pendiente sin pagar | Estado CANCELLED y reembolso 0 | Media |
-| CP-36 | Bloquear disponibilidad | Fechas completas | Inválido | Inicio ausente y Fin Ausente  | Se rechaza y no se guarda | Alta |
+| CP-36 | Bloquear disponibilidad | Fechas completas | Inválido | Inicio ausente y fin ausente | Se rechaza y no se guarda | Alta |
 | CP-37 | Bloquear disponibilidad | Orden de fechas | Inválido | Fin anterior al inicio | Se rechaza y no se guarda | Alta |
 | CP-38 | Bloquear disponibilidad | Fechas pasadas | Inválido | Inicio en el pasado | Se rechaza y no se guarda | Alta |
 | CP-39 | Bloquear disponibilidad | Permisos | Inválido | Usuario que no es el propietario | Se rechaza | Alta |
@@ -188,15 +188,15 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-24 | PropertyPublicationTests / invalidFormShowsErrorAndPreservesInputWithoutSaving | Integración / Web | Gestión de errores del formulario de publicación | Implementada (corregida en S9) |
 | CP-25 | ReservationServiceTest / crearReservaPendienteCalculandoElPrecioPorNoches | Unitaria | Precio total y estado inicial | Implementada |
 | CP-26 | ReservationServiceTest / rechazarReservaConDemasiadosHuespedes | Unitaria | Capacidad máxima y ausencia de guardado | Implementada |
-| CP-27 a CP-32 | ReservationServiceTest / rechazarDatosInvalidosAlCrear | Unitaria parametrizada | Validación de fechas y huéspedes | Implementadas |
-| CP-33, CP-34 | ReservationServiceTest / rechazarFechasBloqueadasOReservadas | Unitaria | Bloqueo del propietario y solape con reservas | Implementadas |
-| CP-35 | ReservationServiceTest / reservaInstantaneaQuedaConfirmada | Unitaria | Estado de reserva instantánea | Implementada |
-| CP-36 | ReservationServiceTest / pagarReservaConfirmadaSoloUnaVez | Unitaria | Pago único | Implementada |
-| CP-37 | ReservationServiceTest / cancelarReservaPendienteSinPagoNoReembolsa | Unitaria | Cancelación sin reembolso | Implementada |
-| CP-38 a CP-41 | AvailabilityServiceTest / rechazarFechasInvalidasAlBloquear | Unitaria parametrizada | Validación de fechas al bloquear | Implementadas |
-| CP-42 | AvailabilityServiceTest / rechazarSiNoEsElPropietario | Unitaria | Permisos del propietario | Implementada |
-| CP-43 | AvailabilityServiceTest / rechazarPeriodoSolapado | Unitaria | Solape de bloqueos | Implementada |
-| CP-44 | AvailabilityServiceTest / bloquearPeriodoValidoLoGuarda | Unitaria | Guardado de un periodo válido | Implementada |
+| CP-26 a CP-30 | ReservationServiceTest / rechazarDatosInvalidosAlCrear | Unitaria parametrizada | Validación de fechas y huéspedes (seis casos) | Implementadas |
+| CP-31, CP-32 | ReservationServiceTest / rechazarFechasBloqueadasOReservadas | Unitaria | Bloqueo del propietario y solape con reservas | Implementadas |
+| CP-33 | ReservationServiceTest / reservaInstantaneaQuedaConfirmada | Unitaria | Estado de reserva instantánea | Implementada |
+| CP-34 | ReservationServiceTest / pagarReservaConfirmadaSoloUnaVez | Unitaria | Pago único | Implementada |
+| CP-35 | ReservationServiceTest / cancelarReservaPendienteSinPagoNoReembolsa | Unitaria | Cancelación sin reembolso | Implementada |
+| CP-36 a CP-38 | AvailabilityServiceTest / rechazarFechasInvalidasAlBloquear | Unitaria parametrizada | Validación de fechas al bloquear (cuatro casos) | Implementadas |
+| CP-39 | AvailabilityServiceTest / rechazarSiNoEsElPropietario | Unitaria | Permisos del propietario | Implementada |
+| CP-40 | AvailabilityServiceTest / rechazarPeriodoSolapado | Unitaria | Solape de bloqueos | Implementada |
+| CP-41 | AvailabilityServiceTest / bloquearPeriodoValidoLoGuarda | Unitaria | Guardado de un periodo válido | Implementada |
 
 ### Ampliación de las pruebas durante S8
 
@@ -210,18 +210,7 @@ Como preparación para la refactorización de INC-01 se incorporaron nueve ejecu
 Las pruebas se incorporaron antes de modificar el código de producción y se ejecutaron nuevamente después de la refactorización.
 
 No se eliminaron ni debilitaron las pruebas existentes.
-### Ampliacion de los tests durante S9
-
-Debido a la integracion de de nuevas interacciones y funciones en este programa se incorporaron pruebas unitarias sobre los servicios de reservas y de disponibilidad, que hasta entonces no tenían ninguna.
-- `ReservationServiceTest`: cálculo del precio y estado inicial, reserva instantánea, validación de fechas y huéspedes (prueba parametrizada de seis casos), alojamientos bloqueados o ya reservados, pago único y cancelación sin reembolso.
-- `AvailabilityServiceTest`: validación de fechas al bloquear (prueba parametrizada de cuatro casos), permisos del propietario, solape de periodos y guardado de un periodo válido.
-
-Se priorizaron estas clases porque concentran reglas de negocio con dinero y fechas (HU-06, HU-09, HU-11 y HU-12) y tenían muchas condiciones sin ejercitar.
-
-Las pruebas se añadieron sin modificar el código de producción. No se eliminaron ni debilitaron las pruebas existentes.
-
-Limitación: varias pruebas parametrizadas comprueban el tipo de excepción, pero no el mensaje que contiene.
-![Resultado del verify](../evidences/s9/Verify_pruebas_testn.png)
+### Ampliación de las pruebas durante S9
 
 Como preparación para la intervención sobre INC-09 se creó UserServiceTest.java, con 7 métodos y 17 ejecuciones de prueba:
 
@@ -232,6 +221,19 @@ Como preparación para la intervención sobre INC-09 se creó UserServiceTest.ja
 Las pruebas se incorporaron antes de modificar el código de producción. Cinco de ellas fallaban con la expresión original, como se esperaba, y todas se superan después de la refactorización.
 
 La prueba invalidFormShowsErrorAndPreservesInputWithoutSaving ya fallaba en main antes de S9. No se modificó la prueba, sino el controlador, en la corrección de INC-10 (PR #44).
+
+### Ampliación de las pruebas de reservas y disponibilidad
+
+Tras S9 se incorporaron pruebas unitarias sobre los servicios de reservas y de disponibilidad, que hasta entonces no tenían ninguna:
+
+- ReservationServiceTest: cálculo del precio y estado inicial, reserva instantánea, validación de fechas y huéspedes (prueba parametrizada de seis casos), alojamientos bloqueados o ya reservados, pago único y cancelación sin reembolso.
+- AvailabilityServiceTest: validación de fechas al bloquear (prueba parametrizada de cuatro casos), permisos del propietario, solape de periodos y guardado de un periodo válido.
+
+En total se añadieron 19 ejecuciones de prueba. Se priorizaron estas clases porque concentran reglas de negocio con dinero y fechas (HU-06, HU-09, HU-11 y HU-12) y tenían muchas condiciones sin ejercitar.
+
+Las pruebas se añadieron sin modificar el código de producción. No se eliminaron ni debilitaron las pruebas existentes.
+
+**Limitación:** varias pruebas parametrizadas comprueban el tipo de excepción, pero no el mensaje que contiene.
 
 ### Criterios de diseño
 
@@ -335,17 +337,11 @@ En Linux:
 ### Última ejecución
 
 - **Fecha:** 20/12/2026.
-- **Sesión:** S9.
+- **Sesión:** S10.
 - **Rama:** quality/mejorar-cobertura-de-condiciones.
-- **Commit:** 5d1326.
+- **Commit:** f974db6.
 - **Pruebas ejecutadas:** 56.
 - **Pruebas superadas:** 56.
-- **Fecha:** 19/12/2026.
-- **Sesión:** S9.
-- **Rama:** quality/sesion9-mantenimiento-calidad-parte2.
-- **Commit:** 987d2e0.
-- **Pruebas ejecutadas:** 37.
-- **Pruebas superadas:** 37.
 - **Fallos:** 0.
 - **Errores:** 0.
 - **Pruebas omitidas:** 0.
@@ -360,6 +356,7 @@ En Linux:
 - [Verificación después de la refactorización (S8)](../evidences/s8/verify_despues_refactorizacion.png).
 - [Verificación antes de la refactorización (S9)](../evidences/s9/verify_antes_refactorizacion.png).
 - [Verificación después de la refactorización (S9)](../evidences/s9/verify_despues_refactorizacion.png).
+- [Verificación tras añadir las pruebas de reservas y disponibilidad](../evidences/s9/Verify_pruebas_testn.png).
 
 ---
 
@@ -532,7 +529,7 @@ Después de refactorizar se superan las 37 pruebas sin fallos, errores ni prueba
 - La prueba de tiempo depende de la máquina en la que se ejecuta. Se usa una entrada de 100.000 caracteres para que la expresión original falle de forma estable.
 - Los resultados de SonarQube de S9 no se pueden comparar con los de S8, porque cambiaron el Quality Profile y el Quality Gate del servidor.
 - Las pruebas de UserServiceTest son unitarias y usan dobles de UserRepository y PasswordEncoder. No comprueban el formulario de registro.
-- Siguen sin pruebas automatizadas las reservas, la disponibilidad y la lista de deseos.
+- En el momento de la intervención seguían sin pruebas automatizadas las reservas, la disponibilidad y la lista de deseos. Las pruebas de reservas y disponibilidad se incorporaron después (PR #47).
 
 #### Interpretación y decisión final
 
@@ -573,7 +570,7 @@ Se mantendrán las pruebas incorporadas. Las incidencias de mantenibilidad detec
 | Verificar INC-09 antes y después de refactorizar | Comprobar la ausencia de regresiones detectadas | Alta | Pablo Ahijón Hormigos | Realizado |
 | Corregir la prueba de publicación con error (CP-24) | Recuperar un build sin errores | Alta | Pablo Ahijón Hormigos | Realizado (INC-10) |
 | Tratar las incidencias de UserServiceTest (INC-11) | Mejorar la mantenibilidad de las pruebas | Baja | Por asignar | Pendiente |
-| Ampliar las pruebas de reservas, disponibilidad y lista de deseos | Proteger funcionalidades sin pruebas automatizadas | Media | Por asignar | Pendiente |
+| Ampliar las pruebas de reservas, disponibilidad y lista de deseos | Proteger funcionalidades sin pruebas automatizadas | Media | Ronald Denis Pilataxi Lema | Parcial: reservas y disponibilidad realizadas. Lista de deseos pendiente |
 | Verificar main después de integrar los cambios de S9 | Garantizar la estabilidad de la versión final | Alta | Equipo Nexova | Pendiente |
 
 El plan debe actualizarse cuando:
@@ -593,11 +590,12 @@ El plan debe actualizarse cuando:
 ## 12. Resumen del estado de pruebas
 
 - **Principales comportamientos protegidos:** Publicación de inmuebles, validación de campos obligatorios, validación de fechas de búsqueda, filtros, disponibilidad, gestión de errores de búsqueda y de publicación, y validación del correo electrónico en el registro.
-- **Pruebas automatizadas ejecutadas:** 37.
+- **Pruebas automatizadas ejecutadas:** 56.
 - **Pruebas incorporadas durante S8:** 9.
 - **Pruebas incorporadas durante S9:** 17.
+- **Pruebas de reservas y disponibilidad incorporadas tras S9:** 19.
 - **Resultado de la última verificación:** BUILD SUCCESS, sin fallos, errores ni pruebas omitidas.
-- **Carencias actuales:** Cobertura global de condiciones insuficiente (35,3 %), sin pruebas de reservas, disponibilidad y lista de deseos, y 22 incidencias de mantenibilidad en UserServiceTest.
+- **Carencias actuales:** Cobertura global de condiciones insuficiente (35,3 %), sin pruebas de la lista de deseos, y 22 incidencias de mantenibilidad en UserServiceTest.
 - **Próxima prioridad de pruebas:** Comprobar la estabilidad de main después de integrar los cambios de S9 y repetir la verificación en un entorno limpio durante S10.
 - **Estado general:** En progreso, con resultados satisfactorios en la última ejecución.
 
