@@ -4,7 +4,7 @@
 > identificar los problemas, limitaciones y deuda técnica conocidos
 > y planificar las acciones de mejora.
 
-Esta versión recoge la línea base de calidad obtenida mediante SonarQube durante S8, la intervención de mantenimiento realizada durante S9, la evolución de las métricas y la planificación de las acciones de mejora.
+Esta versión recoge la línea base de calidad obtenida mediante SonarQube durante S8, la intervención de mantenimiento realizada durante S9, la revisión de calidad previa a la entrega, la evolución de las métricas y la planificación de las acciones de mejora.
 
 El análisis detallado de las incidencias se recoge en [QUALITY_ISSUES.md](QUALITY_ISSUES.md), mientras que la intervención de mantenimiento con IA agéntica se documenta en [AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
 
@@ -13,8 +13,8 @@ El Plan de Calidad se actualizará conforme evolucione el proyecto y se evaluar�
 ## 1. Identificación
 
 - **Equipo / empresa:** Nexova (Grupo 05).
-- **Fecha:** 19/12/2026.
-- **Versión del documento:** 0.6
+- **Fecha:** 20/12/2026.
+- **Versión del documento:** 0.7
 - **Responsable de mantener el plan:** Pendiente de confirmar por el equipo.
 - **Sprint actual del equipo:** Sprint 5 - Gestión de Reservas y Pagos.
 
@@ -166,6 +166,8 @@ Los análisis de SonarQube realizados durante S8 y S9 han permitido identificar 
 | Integración de las mejoras de S8 | Configuración | Revisar e integrar la Pull Request | Equipo | Realizado (PR #43) |
 | Cambio del Quality Profile y del Quality Gate | Configuración | Comparar solo análisis realizados con la misma configuración | Equipo | Documentado (apartado 16.2) |
 | Incidencias en las pruebas añadidas en S9 | Mantenibilidad | Mejorar mensajes y nombres de las pruebas (INC-11) | Por asignar | Pendiente |
+| Cobertura global inferior al 60 % | Pruebas | Añadir pruebas de reservas, disponibilidad, cancelación y favoritos | Ronald Denis Pilataxi Lema e Irene Caraballo Jerez | Realizado (64,9 %) |
+| Incidencias Critical del código nuevo | Mantenibilidad | Sustituir literales duplicados por constantes (INC-02 e INC-12) | Irene Caraballo Jerez | Realizado |
 
 El diagnóstico, impacto, prioridad, tratamiento y estado individual de las incidencias se mantienen en el [Registro de incidencias de calidad](QUALITY_ISSUES.md).
 
@@ -253,6 +255,9 @@ A partir de los resultados obtenidos durante las sesiones de pruebas, verificaci
 | Corregir el defecto de publicación de inmuebles (INC-10) | Pablo Ahijón Hormigos | S9 | Realizado (PR #44) |
 | Integrar la intervención de S9 mediante Pull Request | Equipo | S9 | Parte 1 realizada (PR #45). Parte 2 pendiente |
 | Tratar las incidencias de las pruebas de S9 (INC-11) | Por asignar | Por planificar | Pendiente |
+| Alcanzar una cobertura global mínima del 60 % | Ronald Denis Pilataxi Lema e Irene Caraballo Jerez | Antes de la entrega | Realizado |
+| Reducir las incidencias Critical del código nuevo (INC-02 e INC-12) | Irene Caraballo Jerez | Antes de la entrega | Realizado |
+| Tratar las incidencias de las pruebas de cancelación y favoritos (INC-13) | Por asignar | Por planificar | Pendiente |
 
 El desarrollo detallado de las intervenciones sobre INC-01 e INC-09 se recoge en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
 
@@ -750,3 +755,71 @@ Se acepta la corrección de INC-09 tras la revisión humana del código y la ver
 - [Verificación después de la refactorización](../evidences/s9/verify_despues_refactorizacion.png).
 
 Las evidencias específicas del uso de IA, la implementación y las pruebas de regresión se encuentran en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
+
+---
+
+## 17. Revisión de calidad previa a la entrega
+
+### 17.1. Objetivo
+
+Antes de la auditoría final se revisó el estado de SonarQube con dos objetivos: alcanzar una cobertura global mínima del 60 % y reducir las incidencias Critical del código nuevo, que incumplían una condición del Quality Gate.
+
+### 17.2. Acciones realizadas
+
+- Integración de las pruebas de reservas y disponibilidad (PR #47), con 19 ejecuciones de prueba.
+- Pruebas de la política de cancelación y de la lista de deseos, con 18 ejecuciones de prueba.
+- Sustitución de literales duplicados por constantes en ReservationController.java y PropertyController.java (INC-02 e INC-12), en el commit 116abf8.
+
+No se modificó el Quality Profile ni el Quality Gate, y no se excluyó ninguna clase del análisis.
+
+### 17.3. Comparación de métricas
+
+| Métrica | Antes (d2234ab) | Después (116abf8) | Evolución |
+|---|---:|---:|---|
+| Pruebas automatizadas | 56 | 74 | +18 |
+| Cobertura global | 60,4 % | 64,9 % | +4,5 puntos porcentuales |
+| Cobertura de líneas | 63,5 % | 67,7 % | +4,2 puntos porcentuales |
+| Cobertura de condiciones | 53,2 % | 58,3 % | +5,1 puntos porcentuales |
+| Bugs | 0 | 0 | Sin cambios |
+| Vulnerabilidades | 0 | 0 | Sin cambios |
+| Security Hotspots | 0 | 0 | Sin cambios |
+| Code Smells | 164 | 172 | +8 |
+| Deuda técnica | 15 h 23 min | 15 h 28 min | +5 min |
+| Duplicación | 0,0 % | 0,0 % | Sin cambios |
+
+El análisis de d2234ab corresponde a main tras integrar la PR #47. Todos los análisis de este apartado se realizaron el 20/12/2026 con el Quality Profile y el Quality Gate Software&Solutions.
+
+El aumento de Code Smells se debe a las 13 incidencias menores de las nuevas pruebas (INC-13), compensado en parte por las 5 incidencias resueltas en INC-02 e INC-12.
+
+### 17.4. Estado del Quality Gate
+
+| Condición | Umbral | Antes (d2234ab) | Después (116abf8) | Estado actual |
+|---|---|---:|---:|---|
+| Cobertura del código nuevo | >= 75 % | 53,5 % | 63,8 % | Incumplida |
+| Nuevas incidencias de severidad Blocker | 0 | 0 | 0 | Cumplida |
+| Nuevas incidencias de severidad Critical | <= 1 | 6 | 1 | Cumplida |
+| Nuevas incidencias | <= 50 | 99 | 107 | Incumplida |
+| Calificación de mantenibilidad del código nuevo | A | A | A | Cumplida |
+| Duplicación del código nuevo | <= 3 % | 0,0 % | 0,0 % | Cumplida |
+
+El Quality Gate continúa en estado FAILED, pero pasa de tres a dos condiciones incumplidas.
+
+### 17.5. Interpretación y decisión
+
+La cobertura global supera el 60 % establecido y las calificaciones de seguridad, fiabilidad, revisión de seguridad y mantenibilidad son A.
+
+Las dos condiciones pendientes no se fuerzan antes de la entrega:
+
+- **Nuevas incidencias:** 66 de las 107 corresponden a los nombres de las pruebas (java:S3578) y a aserciones sin mensaje (java:S2698). Cambiar los nombres supondría abandonar la convención del equipo sin mejorar el comportamiento.
+- **Cobertura del código nuevo:** la parte sin cubrir se concentra en ReservationController.java y AvailabilityController.java. Requiere pruebas de integración con usuarios autenticados y queda como prioridad futura.
+
+Se acepta el estado actual como deuda técnica documentada. No se realizarán cambios únicamente con el objetivo de superar el Quality Gate.
+
+### 17.6. Evidencias
+
+- [Verificación tras añadir las pruebas de reservas y disponibilidad](../evidences/s9/Verify_pruebas_testn.png).
+- [Verificación tras añadir las pruebas de cancelación y favoritos](../evidences/s9/verify_cobertura_cancelacion_favoritos.png).
+- [Verificación tras sustituir los literales duplicados](../evidences/s9/verify_textos_repetidos.png).
+- [SonarQube tras la revisión previa a la entrega](../evidences/s9/sonar_revision_final.png).
+
+El detalle de las pruebas se recoge en el [Plan de pruebas](../testing/TEST_PLAN.md) y el de las incidencias en el [Registro de incidencias](QUALITY_ISSUES.md).

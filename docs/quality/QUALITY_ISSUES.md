@@ -3,13 +3,14 @@
 ## 1. Identificación
 
 - **Equipo:** Nexova (Grupo 05).
-- **Sesión:** S8 y S9.
-- **Fecha de los análisis:** 09/12/2026 (S8) y 19/12/2026 (S9).
-- **Última actualización:** 19/12/2026.
+- **Sesión:** S8, S9 y revisión previa a la entrega.
+- **Fecha de los análisis:** 09/12/2026 (S8), 19/12/2026 (S9) y 20/12/2026 (revisión previa a la entrega).
+- **Última actualización:** 20/12/2026.
 - **Herramienta:** SonarQube.
 - **Commit de la línea base:** 812203f.
 - **Commit posterior a la intervención:** e3156b1.
 - **Commits analizados en S9:** 3712a6d (antes) y 987d2e0 (después).
+- **Commits analizados en la revisión previa a la entrega:** 6f486e9 (antes) y 116abf8 (después).
 - **Quality Profile y Quality Gate en S9:** Software&Solutions.
 - **Rama de trabajo S8:** quality/sesion8-gestion-calidad.
 - **Rama de trabajo S9:** quality/sesion9-mantenimiento-calidad.
@@ -103,11 +104,13 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Definir una constante y sustituir las apariciones del literal que tengan el mismo significado.
 
-**Decisión:** Pendiente de aprobación.
+**Decisión:** Aprobada en la revisión previa a la entrega, junto con INC-12, para cumplir la condición de incidencias Critical del Quality Gate.
 
 **Evidencia:** [Incidencia de literales duplicados en PropertyController](../evidences/s8/incidencia_literal_properties.png).
 
-**Resultado:** Pendiente de intervención y verificación.
+**Tratamiento realizado:** Se definieron dos constantes, PROPERTIES_ATTRIBUTE para el atributo del modelo y PROPERTIES_VIEW para el nombre de la vista, ya que tienen el mismo valor pero distinto significado.
+
+**Resultado:** Resuelta y verificada en el commit 116abf8. Las 74 pruebas se superan y SonarQube no vuelve a detectar la incidencia.
 
 ---
 
@@ -362,12 +365,54 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 **Decisión:** Se registra como deuda técnica introducida en S9 y se pospone, al no formar parte del objetivo de la intervención.
 
 ---
+
+### INC-12. Literales duplicados en ReservationController
+
+- **Regla:** java:S1192 — Literales de texto duplicados.
+- **Archivo:** ReservationController.java.
+- **Tipo:** Code Smell.
+- **Severidad:** Critical.
+- **Cantidad:** 4 incidencias ("success", "error", "redirect:/reservations" y "reservations").
+- **Tipo de mantenimiento:** Preventivo.
+- **Prioridad propuesta:** Media.
+- **Estado:** Resuelta y verificada.
+
+**Problema:** Los nombres de los mensajes, la redirección a las reservas y el nombre de la vista se repetían entre tres y seis veces en el controlador.
+
+**Impacto:** Dificulta el mantenimiento y aumenta el riesgo de inconsistencias. Junto con INC-02, eran 5 de las 6 incidencias Critical del código nuevo, y el Quality Gate admite como máximo una.
+
+**Decisión:** Se corrigen INC-02 e INC-12 en un único commit, por ser cambios mecánicos y de bajo riesgo. No se modifica la complejidad de ReservationService.create(...), la sexta incidencia Critical, ya que con una sola incidencia se cumple la condición.
+
+**Tratamiento realizado:** Se definieron las constantes SUCCESS, ERROR, REDIRECT_RESERVATIONS, RESERVATIONS_ATTRIBUTE y RESERVATIONS_VIEW, sustituyendo los literales sin cambiar sus valores.
+
+**Verificación:** 74 pruebas superadas, sin fallos ni errores, y BUILD SUCCESS. ReservationController tiene una cobertura baja, por lo que la protección frente a regresiones depende sobre todo del compilador, al tratarse de una sustitución de literales por constantes del mismo valor.
+
+**Resultado:** Resuelta en el commit 116abf8. Las incidencias Critical del código nuevo bajan de 6 a 1.
+
+---
+
+### INC-13. Incidencias de mantenibilidad en las pruebas de cancelación y favoritos
+
+- **Reglas:** java:S3578 (9) y java:S2698 (4).
+- **Archivos:** CancellationPolicyTest.java y WishlistServiceTest.java.
+- **Tipo:** Code Smell.
+- **Severidad:** Minor.
+- **Prioridad propuesta:** Baja.
+- **Estado:** Pendiente.
+
+**Problema:** Los nombres de las pruebas no siguen el patrón del Quality Profile y cuatro aserciones no incluyen mensaje.
+
+**Impacto:** No afecta al comportamiento de la aplicación ni al resultado de las pruebas.
+
+**Decisión:** Se registra como deuda técnica, con el mismo tratamiento que INC-11. El equipo mantiene los nombres descriptivos en español en todas las pruebas.
+
+---
 ## 5. Resumen de priorización
 
 | Incidencia | Cantidad inicial | Prioridad propuesta | Acción | Estado |
 |---|---:|---|---|---|
 | INC-01. Complejidad cognitiva | 1 | Alta | Extraer validaciones de fechas | Resuelta y verificada |
-| INC-02. Literal properties | 1 | Media | Centralizar literal | Pendiente |
+| INC-02. Literal properties | 1 | Media | Centralizar literal | Resuelta y verificada |
 | INC-03. Literal error | 1 | Media | Centralizar literal | Pendiente |
 | INC-04. Excepción genérica | 1 | Media | Revisar declaración | Pendiente |
 | INC-05. Excepción innecesaria | 1 | Media | Analizar junto con INC-04 | Pendiente |
@@ -377,6 +422,8 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 | INC-09. Security Hotspot | 1 | Alta | Limitar la longitud y reescribir la expresión regular | Resuelta y verificada |
 | INC-10. Error en publicación de inmuebles | 1 | Alta | Inicializar los filtros de la vista | Resuelta |
 | INC-11. Incidencias en UserServiceTest | 22 | Baja | Mejorar mensajes y nombres de las pruebas | Pendiente |
+| INC-12. Literales en ReservationController | 4 | Media | Centralizar literales | Resuelta y verificada |
+| INC-13. Incidencias en las pruebas de cancelación y favoritos | 13 | Baja | Mejorar mensajes y nombres de las pruebas | Pendiente |
 
 ### Evolución de las incidencias
 
@@ -404,6 +451,19 @@ Los valores de S9 no son comparables con los de S8, porque el Quality Profile y 
 
 El aumento de Code Smells se debe a las 22 incidencias de UserServiceTest (INC-11) y a una incidencia en PropertyController.java (INC-10).
 
+### Evolución de las incidencias en la revisión previa a la entrega
+
+| Indicador | Antes (6f486e9) | Después (116abf8) | Evolución |
+|---|---:|---:|---|
+| Incidencias Critical del código nuevo | 6 | 1 | -5 |
+| Incidencias del código nuevo | 112 | 107 | -5 |
+| Code Smells | 177 | 172 | -5 |
+| Deuda técnica estimada | 16 h 28 min | 15 h 28 min | -1 h |
+| Ratio de deuda técnica | 2,2 % | 2,1 % | -0,1 puntos porcentuales |
+| Pruebas automatizadas | 74 | 74 | Sin cambios |
+
+Los dos análisis se realizaron el 20/12/2026 con el mismo Quality Profile y Quality Gate (Software&Solutions).
+
 ### Valoración general
 
 La intervención realizada durante S8 ha permitido resolver INC-01, reduciendo el número de incidencias de mantenibilidad y la deuda técnica estimada.
@@ -414,9 +474,11 @@ Durante S9 se ha resuelto INC-09, eliminando el único Security Hotspot del proy
 
 La intervención introduce nuevas incidencias de mantenibilidad en las pruebas, registradas como INC-11.
 
+En la revisión previa a la entrega se han resuelto INC-02 e INC-12, que eran 5 de las 6 incidencias Critical del código nuevo. Las nuevas pruebas de cancelación y favoritos introducen incidencias menores, registradas como INC-13.
+
 Las incidencias restantes deberán tratarse según su impacto real, esfuerzo y riesgo, previa aprobación humana.
 
-La evolución global de las métricas de calidad se recoge en el apartado 15 del [Plan de Calidad](QUALITY_PLAN.md).
+La evolución global de las métricas de calidad se recoge en los apartados 15, 16 y 17 del [Plan de Calidad](QUALITY_PLAN.md).
 
 ---
 
