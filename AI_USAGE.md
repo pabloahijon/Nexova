@@ -215,7 +215,7 @@ La intervención se verificó mediante Maven, JaCoCo y SonarQube.
 
 La intervención se realizó en la rama quality/sesion8-gestion-calidad y queda identificada mediante el commit e3156b1.
 
-La integración en main queda pendiente de la revisión de la Pull Request.
+La intervención se integró en main mediante la PR #43, revisada y aprobada por Pablo Ahijón Hormigos.
 
 ### Documentación y evidencias
 
@@ -289,7 +289,7 @@ La intervención se verificó mediante Maven, JaCoCo y SonarQube.
 
 La intervención se realizó en las ramas quality/sesion9-mantenimiento-calidad y quality/sesion9-mantenimiento-calidad-parte2 y queda identificada mediante los commits 26eac04 y 987d2e0.
 
-La parte 1 se integró en main mediante la PR #45. La parte 2 queda pendiente de la revisión de la Pull Request.
+La intervención se integró en main en dos partes, mediante las PR #45 y #46, revisadas e integradas por Hugo Fernández Blanco.
 
 ### Documentación y evidencias
 

@@ -86,15 +86,16 @@ Las historias de usuario se trasladan entre estados según su progreso real.
 La documentación principal del proyecto se encuentra en:
 •	README.md: descripción general, organización, estado y ejecución del proyecto.
 •	AGENTS.md: instrucciones y criterios para el trabajo con agentes de IA.
-•	AI_USAGE.md: registro general del uso supervisado de inteligencia artificial, con la planificación, propuestas, decisiones y verificación del Hito 1.
+•	AI_USAGE.md: registro general del uso supervisado de inteligencia artificial en cada sesión, con la planificación, propuestas, decisiones y verificación.
 Además, el repositorio contiene documentación organizada en los siguientes directorios:
 •	docs/technical/: base técnica, dependencias y ejecución.
-•	docs/diagrams/: diagramas y modelos.
-•	docs/decisions/: decisiones técnicas relevantes.
-•	docs/ai/: documentación del proceso de trabajo con IA agéntica, incluido AI-01-hito-funcional.md.
+•	docs/ai/: fichas de los hitos de IA agéntica: AI-01 (desarrollo funcional), AI-02 (pruebas y verificación) y AI-03 (mantenimiento de la calidad).
+•	docs/testing/: plan de pruebas y verificación (TEST_PLAN.md).
+•	docs/quality/: plan de calidad (QUALITY_PLAN.md) y registro de incidencias de calidad (QUALITY_ISSUES.md).
+•	docs/evidences/: capturas que respaldan la documentación, organizadas por sesión.
 
 ## Estado del proyecto
-El proyecto se encuentra en desarrollo mediante incrementos funcionales.
+El proyecto se ha desarrollado mediante incrementos funcionales. Las historias de usuario de los cinco sprints están implementadas e integradas en main.
 **Sprint 1 — Base técnica y funcionalidad inicial**
 Estado: completado.
 Se han realizado las siguientes tareas:
@@ -113,7 +114,7 @@ Historias de usuario completadas:
 •	HU-13 (#13): Organizar la documentación del proyecto.
 
 **Sprint 2 — Gestión de inmuebles**
-Estado: funcionalidades implementadas e integradas; verificación final de consulta pendiente de confirmar.
+Estado: completado.
 El objetivo de este sprint es desarrollar un incremento funcional que permita publicar inmuebles y consultar los inmuebles registrados en la plataforma.
 
 *HU-04 (#4) — Publicar un inmueble*
@@ -138,38 +139,40 @@ La funcionalidad de publicación se encuentra integrada en la rama main.
 Estado: implementada e integrada en main.
 La funcionalidad de consulta permite visualizar los inmuebles registrados y acceder a información más detallada sobre ellos.
 El desarrollo se incorporó mediante la PR #19 — Consultar inmuebles, fusionada en la rama principal. Esta funcionalidad complementa la publicación de inmuebles y permite presentar ambas historias de usuario como parte del incremento funcional del Sprint 2.
-La verificación final de los criterios de aceptación de HU-05 debe confirmarse y documentarse antes de dar por cerrado el sprint.
+La consulta queda verificada mediante la prueba PropertyPublicationTests.publishesFromFormWithoutTypeAndDisplaysStoredProperty, que comprueba que un inmueble publicado aparece en el listado.
 
 **Sprint 3 — Gestión de usuarios**
-Estado: pendiente de desarrollo.
-Historias de usuario planificadas:
-•	HU-02 (#2): Registrar usuarios.
-•	HU-03 (#3): Consultar usuarios registrados.
-Este sprint tiene como objetivo incorporar las funcionalidades básicas de gestión de usuarios de la plataforma.
+Estado: completado.
+Historias de usuario completadas:
+•	HU-02 (#2): Registrar usuarios (PR #24 y #25).
+•	HU-03 (#3): Consultar usuarios registrados (PR #26).
+También se incorporaron el inicio y cierre de sesión y los roles de inquilino y propietario (PR #28 y #31).
 
 **Sprint 4 — Disponibilidad y búsquedas**
-Estado: pendiente de desarrollo.
-Historias de usuario planificadas:
-•	HU-06 (#6): Gestionar la disponibilidad de un inmueble.
-•	HU-07 (#7): Buscar alojamientos según criterios básicos.
-•	HU-08 (#8): Buscar alojamientos disponibles para unas fechas.
-Este sprint permitirá gestionar la disponibilidad de los inmuebles y facilitar su búsqueda.
+Estado: completado.
+Historias de usuario completadas:
+•	HU-06 (#6): Gestionar la disponibilidad de un inmueble (PR #34).
+•	HU-07 (#7): Buscar alojamientos según criterios básicos (PR #35).
+•	HU-08 (#8): Buscar alojamientos disponibles para unas fechas (PR #37).
 
 **Sprint 5 — Reservas y pagos**
-Estado: pendiente de desarrollo.
-Historias de usuario planificadas:
-•	HU-09 (#9): Crear reserva.
-•	HU-10 (#10): Gestionar solicitudes de reserva.
-•	HU-11 (#11): Simular el pago de una reserva.
-•	HU-12 (#12): Cancelar reserva.
-Este sprint tiene como objetivo completar el flujo principal de reservas de la plataforma.
+Estado: completado.
+Historias de usuario completadas:
+•	HU-09 (#9): Crear reserva (PR #38).
+•	HU-10 (#10): Gestionar solicitudes de reserva (PR #39).
+•	HU-11 (#11): Simular el pago de una reserva (PR #40).
+•	HU-12 (#12): Cancelar reserva (PR #40).
+•	HU-15 (#15): Guardar alojamientos en favoritos (PR #42).
+
+**Calidad y mantenimiento**
+Tras los sprints se realizaron las sesiones de pruebas (S6 y S7) y de calidad y mantenimiento (S8 y S9), y una revisión de calidad previa a la entrega. El proyecto cuenta con 96 pruebas automatizadas y supera el Quality Gate de SonarQube, con una cobertura global del 72,9 %. El detalle se recoge en docs/testing/TEST_PLAN.md y docs/quality/QUALITY_PLAN.md.
 
 ## Incremento funcional para la defensa intermedia
 Para la defensa intermedia, el equipo presenta el desarrollo realizado sobre la gestión de inmuebles.
 El incremento incluye dos funcionalidades implementadas e integradas en main:
 •	HU-04 — Publicar un inmueble: formulario de publicación, validación de campos obligatorios y almacenamiento mediante Spring Data JPA y H2.
 •	HU-05 — Consultar inmuebles: visualización de inmuebles registrados y acceso a sus detalles.
-Para HU-04 se han realizado comprobaciones de compilación y pruebas mediante Maven, así como pruebas manuales del formulario y del almacenamiento y recuperación de inmuebles en H2. La PR #19 de consulta ya está fusionada; queda por confirmar y registrar la verificación final de sus criterios de aceptación sobre la versión integrada.
+Para HU-04 se han realizado comprobaciones de compilación y pruebas mediante Maven, así como pruebas manuales del formulario y del almacenamiento y recuperación de inmuebles en H2. La PR #19 de consulta está fusionada en main, y su comportamiento queda protegido por las pruebas automatizadas.
 Las funcionalidades que todavía no forman parte del incremento permanecen registradas y planificadas en GitHub Projects y en los sprints posteriores.
 
 ## Tecnologías utilizadas
@@ -180,7 +183,10 @@ Las funcionalidades que todavía no forman parte del incremento permanecen regis
 •	Spring Data JPA: acceso a datos y persistencia de entidades.
 •	H2: base de datos utilizada durante el desarrollo.
 •	Thymeleaf: generación de las vistas HTML.
-•	JUnit: pruebas automatizadas.
+•	Spring Security: inicio de sesión y roles de usuario.
+•	JUnit 5 y Mockito: pruebas automatizadas.
+•	JaCoCo: medición de la cobertura de las pruebas.
+•	SonarQube: análisis de la calidad del código.
 •	Git: control de versiones.
 •	GitHub: alojamiento del repositorio, Issues, Pull Requests, Projects y Milestones.
 
@@ -228,10 +234,7 @@ Esta configuración se mantiene de acuerdo con las decisiones del equipo y el al
 ## Sesión 2 — GitHub y flujo profesional de desarrollo
 
 ### Documentación del proyecto
-La documentación del proyecto se mantiene en:
-•	docs/technical/: base técnica, dependencias y ejecución.
-•	docs/diagrams/: diagramas y modelos.
-•	docs/decisions/: decisiones técnicas relevantes.
+La documentación del proyecto se mantiene en el directorio docs/, organizado según se describe en el apartado Documentación.
 
 ### Plan de Gestión de Configuración
 **Rama principal**
