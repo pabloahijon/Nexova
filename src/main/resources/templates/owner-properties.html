@@ -19,7 +19,7 @@
             <h2>Alojamientos publicados</h2>
             <p>Gestiona y consulta tus anuncios.</p>
         </div>
-        <a class="nx-btn" th:href="@{/properties#publicar}">+ Publicar alojamiento</a>
+        <a class="nx-btn" th:href="@{/properties(publicar=true)} + '#publicar'">+ Publicar alojamiento</a>
     </div>
 
     <div class="nx-empty" th:if="${#lists.isEmpty(properties)}">
