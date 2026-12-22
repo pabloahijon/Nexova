@@ -561,7 +561,7 @@
 </section>
 
 
-<main th:with="publishMode=${isOwner == true and (param.publicar != null or publicationError != null)}">
+<main th:with="publishMode=${publicationError != null or (isOwner == true and param.publicar != null)}">
 
     <!-- PUBLICAR -->
 
