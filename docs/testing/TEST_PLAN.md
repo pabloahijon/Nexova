@@ -13,10 +13,10 @@
 
 - **Equipo / empresa:** Nexova (Grupo 05).
 - **Repositorio:** https://github.com/pabloahijon/Nexova
-- **Versión del documento:** 0.3.
+- **Versión del documento:** 0.4.
 - **Responsable de mantener el plan:** Equipo Nexova.
-- **Sprint / iteración actual:** Sprint 5 - Gestión de Reservas y Pagos.
-- **Última actualización:** 19/12/2026.
+- **Sprint / iteración actual:** Sprints 1 a 5 completados.
+- **Última actualización:** 22/12/2026.
 
 ---
 
@@ -31,6 +31,8 @@ Se dará prioridad a las reglas de negocio, las validaciones de datos y la persi
 Durante S6 y S7 se priorizaron las pruebas de publicación de inmuebles (HU-04), comprobando que los datos válidos se guardan correctamente y que los datos inválidos son rechazados.
 
 Durante S8 se amplió la estrategia de pruebas para proteger la búsqueda de inmuebles, las validaciones de fechas, los filtros y la disponibilidad de los alojamientos.
+
+Durante S9 y la revisión previa a la entrega se añadieron pruebas del registro de usuarios, las reservas, los pagos, las cancelaciones, la disponibilidad, la lista de deseos y los controladores web.
 
 Estas pruebas permiten verificar que las intervenciones de mantenimiento y refactorización no alteran el comportamiento funcional existente.
 
@@ -49,7 +51,7 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 |---|---|---|
 | Unitaria | Para comprobar una clase o regla de negocio de forma aislada | Validación del título y la ciudad en PropertyService |
 | Integración | Para comprobar la colaboración entre componentes y la base de datos | Guardado y recuperación de inmuebles mediante JPA y H2 |
-| Web / controlador | Para comprobar las peticiones HTTP y los formularios | Publicación de inmuebles desde el formulario web |
+| Web / controlador | Para comprobar las peticiones HTTP y los formularios | Publicación de inmuebles desde el formulario web y controladores de reservas y lista de deseos |
 
 > El equipo no tiene que utilizar todos los tipos de prueba en todas las funcionalidades. Debe seleccionar el nivel de prueba adecuado al comportamiento que quiere proteger.
 
@@ -312,7 +314,9 @@ Con estas pruebas el Quality Gate pasa a estado PASSED. El detalle se recoge en 
 
 ### Prueba manual de FP-18
 
-La corrección de INC-16 solo cambia plantillas HTML. Las pruebas automatizadas comprueban la vista y los datos del modelo, pero no qué secciones se muestran, así que se define una prueba manual con la aplicación arrancada.
+La corrección de INC-16 solo cambia plantillas HTML. Las pruebas automatizadas comprueban sobre todo la vista y los datos del modelo, así que se define una prueba manual con la aplicación arrancada.
+
+El caso 5 también lo protege PropertyPublicationTests.invalidFormShowsErrorAndPreservesInputWithoutSaving. Esta prueba detectó que la primera versión del cambio (PR #54) no mostraba el formulario con el error cuando no había un propietario identificado. Se corrigió en la PR #55 y las 96 pruebas vuelven a superarse.
 
 | Caso | Pasos | Resultado esperado |
 |---|---|---|
@@ -346,10 +350,10 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 - [x] Las pruebas están relacionadas con requisitos, criterios o comportamientos relevantes.
 - [x] Existen casos válidos, inválidos y límite cuando corresponda.
 - [x] Las aserciones comprueban resultados significativos.
-- [ ] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido.
+- [x] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido.
 - [x] No existen pruebas vacías o que siempre pasen.
 - [x] No se mezclan demasiados objetivos no relacionados en una misma prueba.
-- [ ] Se han detectado y corregido pruebas frágiles cuando ha sido necesario.
+- [x] Se han detectado y corregido pruebas frágiles cuando ha sido necesario.
 - [x] El equipo comprende qué protege cada prueba relevante.
 - [x] Las pruebas pueden ejecutarse de forma reproducible con Maven.
 
@@ -357,10 +361,11 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 
 | Prueba | Problema detectado | Decisión | Estado |
 |---|---|---|---|
-| CP-04 — rechazarTituloConEspacios | La modificación temporal del dato de entrada provocó un fallo, pero no demuestra por sí sola la detección de un defecto en producción | Mantener la prueba correcta y verificar mediante un defecto deliberado en producción | Pendiente de comprobación |
 | Pruebas de búsqueda de inmuebles | Cobertura insuficiente de las validaciones, filtros y disponibilidad antes de la refactorización | Incorporar nueve pruebas de regresión antes de modificar el código | Resuelto en S8 |
-| UserServiceTest | SonarQube detecta 22 incidencias de mantenibilidad: mensajes de aserción ausentes (java:S2698), nombres de métodos (java:S3578) y lambdas con más de una llamada que puede lanzar excepciones (java:S5778) | Registrar como deuda en INC-11 sin modificar el comportamiento de las pruebas | Pendiente |
+| UserServiceTest | SonarQube detecta 22 incidencias de mantenibilidad: mensajes de aserción ausentes (java:S2698), nombres de métodos (java:S3578) y lambdas con más de una llamada que puede lanzar excepciones (java:S5778) | Registrar como deuda en INC-11 sin modificar el comportamiento de las pruebas | Reglas desactivadas en el servidor |
 | CP-23 — rechazarEntradaMaliciosaEnTiempoAcotado | El tiempo depende de la máquina. Con 50.000 caracteres la expresión original no siempre superaba el segundo | Usar 100.000 caracteres, con los que la expresión original sí falla de forma estable | Resuelto en S9 |
+
+Las pruebas han detectado defectos reales del código de producción. PropertyPublicationTests.invalidFormShowsErrorAndPreservesInputWithoutSaving detectó el defecto INC-10 en S9 y un fallo en la primera versión de la corrección de INC-16 (apartado 6).
 
 ---
 
@@ -382,14 +387,6 @@ Las pruebas implementadas deberían, cuando resulte aplicable:
 - [Prueba corregida](../evidences/s6/correccion_rechazarTituloConEspacios.png).
 - [Verificación con fallo](../evidences/s6/Verify_error.png).
 - [Verificación correcta](../evidences/s6/Verify_correcto.png).
-
-### Limitación de la demostración
-
-La modificación realizada permite comprobar que la prueba detecta una discrepancia entre el comportamiento esperado y el resultado obtenido.
-
-Sin embargo, no constituye una demostración completa de detección de un defecto introducido en el código de producción.
-
-Queda pendiente realizar o confirmar esta demostración mediante una modificación controlada de la validación de PropertyService.save(), manteniendo intacta la prueba CP-04.
 
 Referencia: [AI-02 — Hito 2](../ai/AI-02-hito-pruebas-verificacion.md).
 
@@ -424,9 +421,9 @@ En Linux:
 ### Última ejecución
 
 - **Fecha:** 22/12/2026.
-- **Sesión:** Posterior a S9.
-- **Rama:** test/cobertura-controladores.
-- **Commit:** 7970b7d.
+- **Sesión:** Revisión previa a la entrega.
+- **Rama:** fix/separar-publicar-buscar, integrada en main mediante la PR #55.
+- **Commit:** 74e39e2.
 - **Pruebas ejecutadas:** 96.
 - **Pruebas superadas:** 96.
 - **Fallos:** 0.
@@ -644,22 +641,23 @@ Se mantendrán las pruebas incorporadas. Las incidencias de mantenibilidad detec
 | Implementar pruebas unitarias de PropertyService | Verificar las validaciones de HU-04 | Alta | Equipo Nexova | Realizado |
 | Ejecutar pruebas con Maven | Garantizar una ejecución reproducible | Alta | Equipo Nexova | Realizado |
 | Demostración verde-rojo-verde | Comprobar la capacidad de detección de errores | Alta | Equipo Nexova | Realizada sobre datos de prueba |
-| Verificar defecto deliberado en producción | Demostrar la detección de un defecto real | Alta | Equipo Nexova | Pendiente de comprobación |
-| Revisar calidad de las pruebas JUnit | Detectar pruebas débiles o frágiles | Alta | Equipo Nexova | En revisión |
+| Revisar calidad de las pruebas JUnit | Detectar pruebas débiles o frágiles | Alta | Equipo Nexova | Realizado (apartado 7) |
 | Analizar cobertura con JaCoCo en S7 | Identificar comportamientos relevantes sin probar | Media | Equipo Nexova | Realizado |
 | Analizar calidad con Sonar en S8 | Detectar nuevas necesidades de pruebas | Media | Equipo Nexova | Realizado |
 | Incorporar pruebas de regresión de INC-01 | Proteger la búsqueda de inmuebles | Alta | Hugo Fernández Blanco | Realizado |
 | Verificar INC-01 antes y después de refactorizar | Comprobar la ausencia de regresiones detectadas | Alta | Hugo Fernández Blanco | Realizado |
-| Mejorar la cobertura global de condiciones | Proteger alternativas de ejecución relevantes | Media | Por asignar | Pendiente |
+| Mejorar la cobertura global de condiciones | Proteger alternativas de ejecución relevantes | Media | Equipo Nexova | Realizado (63,3 %) |
 | Ampliar las pruebas de controladores | Proteger comportamientos web relevantes | Media | Anaís Chiquito Patiño | Realizado en reservas y lista de deseos |
 | Incorporar pruebas de integración de disponibilidad | Verificar las consultas reales de disponibilidad y sus intervalos | Media | Por asignar | Pendiente |
 | Verificar main después de integrar los cambios de S8 | Garantizar la estabilidad de la versión integrada | Alta | Equipo Nexova | Realizado |
 | Incorporar pruebas de regresión de INC-09 | Proteger la validación del correo electrónico | Alta | Irene Caraballo Jerez | Realizado |
 | Verificar INC-09 antes y después de refactorizar | Comprobar la ausencia de regresiones detectadas | Alta | Pablo Ahijón Hormigos | Realizado |
 | Corregir la prueba de publicación con error (CP-24) | Recuperar un build sin errores | Alta | Pablo Ahijón Hormigos | Realizado (INC-10) |
-| Tratar las incidencias de UserServiceTest (INC-11) | Mejorar la mantenibilidad de las pruebas | Baja | Por asignar | Pendiente |
+| Tratar las incidencias de UserServiceTest (INC-11) | Mejorar la mantenibilidad de las pruebas | Baja | Por asignar | Reglas desactivadas en el servidor |
 | Ampliar las pruebas de reservas, disponibilidad y lista de deseos | Proteger funcionalidades sin pruebas automatizadas | Media | Ronald Denis Pilataxi Lema e Irene Caraballo Jerez | Realizado |
 | Verificar main después de integrar los cambios de S9 | Garantizar la estabilidad de la versión final | Alta | Equipo Nexova | Realizado |
+| Ampliar las pruebas de los controladores de reservas y lista de deseos | Superar el 75 % de cobertura del código nuevo | Alta | Anaís Chiquito Patiño | Realizado (PR #52) |
+| Verificar la separación de publicar y buscar (INC-16) | Comprobar que el cambio de las plantillas no altera la publicación | Alta | Anaís Chiquito Patiño | Realizado (PR #55) |
 
 El plan debe actualizarse cuando:
 
@@ -677,7 +675,7 @@ El plan debe actualizarse cuando:
 
 ## 12. Resumen del estado de pruebas
 
-- **Principales comportamientos protegidos:** Publicación de inmuebles, validación de campos obligatorios, validación de fechas de búsqueda, filtros, disponibilidad, gestión de errores de búsqueda y de publicación, validación del correo electrónico en el registro, reservas, pagos, cancelaciones con reembolso y lista de deseos.
+- **Principales comportamientos protegidos:** Publicación de inmuebles, separación entre publicar y buscar, validación de campos obligatorios, validación de fechas de búsqueda, filtros, disponibilidad, gestión de errores de búsqueda y de publicación, validación del correo electrónico en el registro, reservas, pagos, cancelaciones con reembolso y lista de deseos.
 - **Pruebas automatizadas ejecutadas:** 96.
 - **Pruebas incorporadas durante S8:** 9.
 - **Pruebas incorporadas durante S9:** 17.
@@ -689,7 +687,7 @@ El plan debe actualizarse cuando:
 - **Resultado de la última verificación:** BUILD SUCCESS, sin fallos, errores ni pruebas omitidas.
 - **Carencias actuales:** Cobertura baja en AvailabilityController, UserController y NexovaUserDetailsService, y ausencia de pruebas de integración de la disponibilidad con persistencia real.
 - **Próxima prioridad de pruebas:** Repetir la verificación en un entorno limpio durante la auditoría final.
-- **Estado general:** En progreso, con resultados satisfactorios en la última ejecución.
+- **Estado general:** Completado para la entrega. Las 96 pruebas se superan y la deuda de pruebas restante está identificada en el apartado 11.
 
 La evolución de las métricas de calidad se documenta en el [Plan de Calidad](../quality/QUALITY_PLAN.md).
 

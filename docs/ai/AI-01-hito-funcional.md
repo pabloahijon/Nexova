@@ -34,7 +34,7 @@ Antes de solicitar una propuesta al agente, el equipo plantea el siguiente plan:
 
 ### Decisiones del equipo para este hito
 
-- `Owner` y su relación con `Property` quedan pendientes: la issue #4 no exige almacenar la identidad del propietario. No se implementan autenticación, login, permisos ni gestión de usuarios.
+- `Owner` y su relación con `Property` quedan pendientes: la issue #4 no exige almacenar la identidad del propietario. No se implementan autenticación, login, permisos ni gestión de usuarios. Estos elementos se incorporaron después, en el Sprint 3 (HU-02, HU-03 y HU-14), y el inmueble pasó a guardar su propietario.
 - Se mantiene H2 en memoria. La persistencia se comprueba mediante JPA y la consola H2 durante la ejecución, sin exigir conservación entre reinicios.
 - Título y ciudad son obligatorios. Se conserva `type` sin imponer su obligatoriedad.
 - Se mantiene el flujo Controller -> Service -> Repository -> Entity y la interfaz Thymeleaf.

@@ -1,134 +1,89 @@
-# Nexova
+# Base técnica de Nexova
 
-Proyecto de laboratorio para la asignatura Ingeniería del Software II (curso 2026-2027).
+Este documento recoge la base técnica del proyecto: versiones, dependencias, configuración y comandos. La visión general del proyecto está en el [README principal](../../README.md).
 
-## Descripción
+## Versiones
 
-Desarrollo de una plataforma de alquiler de viviendas inspirada en sistemas como Airbnb, siguiendo un proceso iterativo e incremental de ingeniería del software.
-
-El proyecto se desarrolla como parte del laboratorio de Ingeniería del Software II, aplicando técnicas de gestión de proyectos, control de versiones, trazabilidad, pruebas, calidad de software y uso supervisado de inteligencia artificial.
-
-## Equipo
-Empresa: Nexova
-
-Integrantes:
- - Pablo Ahijon Hormigos
- - Irene Caraballo Jerez
- - Anais Chiquito Patiño
- - Hugo Fernandez Blanco
-
-Portavoz: 
-  - Pablo Ahijon Hormigos
-
-### Responsabilidades iniciales
-
-- Pablo Ahijón Hormigos
-  - Portavoz del equipo
-  - Repositorio y control de versiones
-
-- Irene Caraballo Jerez
-  - Pruebas y verificación
-  - Seguimiento de criterios de aceptación
- 
-- Anaís Chiquito Patiño
-  - Gestión de configuración
-  - Coordinación y seguimiento del proyecto
-
-- Hugo Fernández Blanco
-  - Gestión del producto
-  - Requisitos y backlog
-
-> Estas responsabilidades son iniciales y podrán modificarse durante el desarrollo del proyecto.
-
-## Objetivo
-
-Desarrollar una plataforma que permita:
-
-- Registro de usuarios.
-- Publicación de inmuebles.
-- Gestión de disponibilidad.
-- Búsqueda de alojamientos.
-- Creación y gestión de reservas.
-- Simulación de pagos.
-
-## Metodología de trabajo
-
-El proyecto seguirá un proceso iterativo e incremental basado en:
-
-- Product Backlog.
-- Historias de usuario.
-- Issues de GitHub.
-- Iteraciones planificadas.
-- Revisión de cambios mediante Pull Requests.
-- Uso supervisado de herramientas de IA.
-
-## Documentación
-
-- README.md
-- AGENTS.md
-- AI_USAGE.md
-
-## Estado del proyecto
-### Sprint 0 - Preparación y planificación
-
-Completado:
-
-- Creación del repositorio GitHub.
-- Creación del Project Board.
-- Definición del Product Backlog.
-- Creación de historias de usuario.
-- Configuración inicial del proyecto.
-- Creación de la documentación base.
-- Generación del proyecto Maven/Spring Boot.
-- Configuración de la estructura base del proyecto.
-- Creación de la primera página de prueba.
-
-## Tecnologías utilizadas
-
-- Java 17
-- Maven
-- Spring Boot
-- Spring Data JPA
-- JUnit
-- GitHub
+| Elemento | Versión |
+|---|---|
+| Java | 17 (también probado con Java 21) |
+| Spring Boot | 4.1.1 |
+| Maven | 3.9.16, mediante Maven Wrapper |
+| JaCoCo | 0.8.12 |
+| Artefacto | `es.uclm:rentalplatform:0.0.1-SNAPSHOT` |
 
 ## Dependencias principales
-### Spring Web
 
-Permite desarrollar aplicaciones web utilizando Spring MVC, controladores y gestión de peticiones HTTP.
+| Dependencia | Ámbito | Para qué se usa |
+|---|---|---|
+| `spring-boot-starter-webmvc` | Compilación | Controladores y gestión de peticiones HTTP con Spring MVC |
+| `spring-boot-starter-thymeleaf` | Compilación | Generación de las vistas HTML |
+| `spring-boot-starter-data-jpa` | Compilación | Entidades, repositorios y acceso a datos con JPA e Hibernate |
+| `spring-boot-starter-security` | Compilación | Inicio de sesión, cifrado de contraseñas y roles |
+| `h2` | Ejecución | Base de datos en memoria |
+| `spring-boot-h2console` | Ejecución | Consola web de H2 |
+| `spring-boot-starter-webmvc-test` | Pruebas | JUnit 5, Mockito y MockMvc |
+| `spring-boot-starter-thymeleaf-test` | Pruebas | Pruebas de las vistas |
 
-### Thymeleaf
+## Plugins de Maven
 
-Motor de plantillas utilizado para generar vistas HTML.
+| Plugin | Para qué se usa |
+|---|---|
+| `spring-boot-maven-plugin` | Arrancar la aplicación y generar el paquete ejecutable |
+| `jacoco-maven-plugin` | Medir la cobertura y generar `target/site/jacoco/jacoco.xml` durante `verify` |
+| `sonar-maven-plugin` | Enviar el análisis al servidor de SonarQube |
+
+La configuración de SonarQube está en las propiedades del `pom.xml`: clave del proyecto `Nexova`, servidor `http://172.20.48.132:9000` y ruta del informe de JaCoCo. El token no se guarda en el repositorio.
+
+## Configuración de la aplicación
+
+Archivo `src/main/resources/application.properties`:
+
+| Propiedad | Valor | Motivo |
+|---|---|---|
+| `spring.datasource.url` | `jdbc:h2:mem:rentaldb;DB_CLOSE_ON_EXIT=FALSE` | Base de datos de laboratorio en memoria |
+| `spring.datasource.username` | `sa` | Usuario por defecto de H2 |
+| `spring.h2.console.enabled` | `true` | Comprobar los datos desde el navegador |
+| `spring.jpa.hibernate.ddl-auto` | `update` | Crear las tablas a partir de las entidades |
+| `spring.jpa.show-sql` | `true` | Ver en consola las consultas SQL generadas |
+
+H2 en memoria es una configuración de desarrollo. No es adecuada para producción, donde habría que usar un gestor de base de datos externo.
+
+## Seguridad
+
+La configuración está en `config/SecurityConfig.java`:
+
+- Sin iniciar sesión se puede acceder a la página de inicio, al registro, al inicio de sesión, al listado y al detalle de los inmuebles y a la consola de H2.
+- Publicar inmuebles (`POST /properties`) y todas las rutas `/owner/**` requieren el rol `OWNER`.
+- El resto de rutas requieren haber iniciado sesión.
+- Las contraseñas se guardan cifradas con el `PasswordEncoder` de Spring Security.
 
 ## Construcción y ejecución
-### Requisitos
 
-- Java 17
+| Acción | Windows | Linux / macOS |
+|---|---|---|
+| Limpiar | `.\mvnw.cmd clean` | `./mvnw clean` |
+| Ejecutar las pruebas | `.\mvnw.cmd test` | `./mvnw test` |
+| Verificación completa | `.\mvnw.cmd clean verify` | `./mvnw clean verify` |
+| Generar el paquete | `.\mvnw.cmd package` | `./mvnw package` |
+| Arrancar la aplicación | `.\mvnw.cmd spring-boot:run` | `./mvnw spring-boot:run` |
+| Análisis de SonarQube | `.\mvnw.cmd clean verify sonar:sonar "-Dsonar.token=TU_TOKEN"` | `./mvnw clean verify sonar:sonar -Dsonar.token=TU_TOKEN` |
 
-### Limpiar el proyecto
+En Linux o macOS, si el wrapper no tiene permiso de ejecución: `chmod +x mvnw`.
 
-- .\mvnw.cmd clean
+Con la aplicación arrancada:
 
-### Ejecutar pruebas
+- Aplicación: http://localhost:8080
+- Consola de H2: http://localhost:8080/h2-console
 
-- .\mvnw.cmd test
+## Estructura del código
 
-### Generar el paquete
+| Paquete | Contenido |
+|---|---|
+| `config` | `SecurityConfig` |
+| `domain` | Entidades `User`, `Property`, `AvailabilityPeriod`, `Reservation` y `Favorite`, y enumerados `Role`, `Amenity`, `CancellationPolicy`, `PaymentMethod` y `ReservationStatus` |
+| `repository` | Un repositorio de Spring Data JPA por entidad |
+| `service` | `UserService`, `PropertyService`, `PropertySearch`, `AvailabilityService`, `ReservationService`, `WishlistService` y `NexovaUserDetailsService` |
+| `web` | Controladores de inicio, autenticación, usuarios, inmuebles, disponibilidad, reservas y favoritos, y `GlobalModelAdvice` |
 
-- .\mvnw.cmd package
-
-### Verificar el proyecto
-
-- .\mvnw.cmd verify
-
-### Ejecutar la aplicación
-
-- .\mvnw.cmd spring-boot:run
-
-### URL local
-
-- http://localhost:8080
-
-## Documentación del proyecto
-La documentación viva del proyecto se mantiene en:- `docs/technical/`: base técnica y dependencias.- `docs/diagrams/`: diagramas y modelos.- `docs/decisions/`: decisiones relevantes.
+Cada paquete tiene un `package-info.java` que describe su responsabilidad.

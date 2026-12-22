@@ -10,7 +10,7 @@
 - **Commit de la línea base:** 812203f.
 - **Commit posterior a la intervención:** e3156b1.
 - **Commits analizados en S9:** 3712a6d (antes) y 987d2e0 (después).
-- **Commits analizados en la revisión previa a la entrega:** 6f486e9 y 116abf8 (20/12/2026), y 9951c81 y 7970b7d (22/12/2026).
+- **Commits analizados en la revisión previa a la entrega:** 6f486e9 y 116abf8 (20/12/2026), 9951c81 y 7970b7d (22/12/2026), y 74e39e2 (22/12/2026, tras la corrección de INC-16).
 - **Quality Profile y Quality Gate en S9 y en la revisión previa a la entrega:** Software&Solutions. El 21/12/2026 y el 22/12/2026 se desactivaron reglas del perfil y se endurecieron las condiciones del Quality Gate en el servidor.
 - **Rama de trabajo S8:** quality/sesion8-gestion-calidad.
 - **Rama de trabajo S9:** quality/sesion9-mantenimiento-calidad.
@@ -129,11 +129,11 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Definir una constante para centralizar el literal "error", manteniendo el comportamiento original.
 
-**Decisión:** Pendiente de aprobación.
+**Decisión:** Se pospone y se acepta como deuda técnica. Está en código anterior al periodo de código nuevo y no afecta al Quality Gate.
 
 **Evidencia:** [Incidencia de literales duplicados en AvailabilityController](../evidences/s8/incidencia_literal_error.png).
 
-**Resultado:** Pendiente de intervención y verificación.
+**Resultado:** Registrada en la deuda técnica pendiente (apartado 19 del [Plan de Calidad](QUALITY_PLAN.md)).
 
 ---
 
@@ -225,11 +225,11 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Utilizar @ParameterizedTest de JUnit, conservando todos los casos de prueba y sus comprobaciones.
 
-**Decisión:** Pendiente de aprobación.
+**Decisión:** Se pospone y se acepta como deuda técnica. Solo afecta a la organización de las pruebas y no cambia lo que protegen.
 
 **Evidencia:** [Incidencia de parametrización de pruebas](../evidences/s8/incidencia_pruebas_parametrizadas.png).
 
-**Resultado:** Pendiente de intervención y verificación.
+**Resultado:** Registrada en la deuda técnica pendiente (apartado 19 del [Plan de Calidad](QUALITY_PLAN.md)).
 
 ---
 ### INC-08. Nombre incorrecto del paquete Web
@@ -453,7 +453,7 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 - **Tipo:** Defecto de usabilidad.
 - **Tipo de mantenimiento:** Correctivo.
 - **Prioridad propuesta:** Media.
-- **Estado:** Resuelta.
+- **Estado:** Resuelta e integrada en main mediante las PR #54 y #55.
 
 **Problema:** Un propietario que entraba en "Alojamientos" para buscar veía en la misma página el formulario de publicar un inmueble, el buscador y el listado.
 
@@ -463,7 +463,7 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 
 **Decisión:** Se corrige antes de la entrega porque solo afecta a dos plantillas HTML. No cambia el código Java ni las pruebas automatizadas, y no afecta a la cobertura.
 
-**Verificación:** Prueba manual FP-18 del [Plan de Pruebas](../testing/TEST_PLAN.md).
+**Verificación:** La prueba PropertyPublicationTests.invalidFormShowsErrorAndPreservesInputWithoutSaving detectó que la primera versión (PR #54) no mostraba el formulario con el error cuando no había un propietario identificado. La condición se corrigió en la PR #55: el formulario se muestra siempre que el envío tenga errores, ya que solo un propietario puede enviarlo. Tras la corrección se superan las 96 pruebas y el Quality Gate sigue en estado PASSED. El resto de casos se recoge en la prueba manual FP-18 del [Plan de Pruebas](../testing/TEST_PLAN.md).
 
 ---
 ## 5. Resumen de priorización
@@ -556,7 +556,9 @@ En la revisión previa a la entrega se han resuelto INC-02 e INC-12, que eran 5 
 
 En la revisión final se ha resuelto INC-08 y se han corregido las incidencias detectadas con la nueva configuración del servidor en el código nuevo: archivos package-info.java, salto de línea final, compilación de la expresión regular del correo, complejidad de ReservationService.create(...), separación de confirmar y rechazar solicitudes, y números mágicos. Con las pruebas de los controladores, el Quality Gate pasa a estado PASSED.
 
-Las incidencias restantes deberán tratarse según su impacto real, esfuerzo y riesgo, previa aprobación humana.
+Antes de la entrega se ha corregido también INC-16, un defecto de usabilidad detectado al probar la aplicación, sin cambios en el código Java ni en las métricas de SonarQube.
+
+Las incidencias restantes (INC-03, INC-07, INC-14 e INC-15) se aceptan como deuda técnica. Si se tratan en el futuro, será según su impacto real, esfuerzo y riesgo, y con aprobación humana previa.
 
 La evolución global de las métricas de calidad se recoge en los apartados 15 a 18 del [Plan de Calidad](QUALITY_PLAN.md).
 

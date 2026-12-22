@@ -157,7 +157,7 @@ Finalmente, se ejecutó `./mvnw clean verify`, obteniendo `BUILD SUCCESS`.
 
 Se incorporaron siete pruebas unitarias automatizadas y se actualizó el plan de pruebas de Nexova.
 
-La demostración verde-rojo-verde permitió comprobar que la prueba CP-04 detecta discrepancias entre el comportamiento esperado y el resultado obtenido durante la ejecución, poniendo de manifiesto la importancia de los datos de entrada y de las aserciones utilizadas. Queda pendiente verificar la detección de un defecto introducido directamente en el código de producción.
+La demostración verde-rojo-verde permitió comprobar que la prueba CP-04 detecta discrepancias entre el comportamiento esperado y el resultado obtenido durante la ejecución, poniendo de manifiesto la importancia de los datos de entrada y de las aserciones utilizadas.
 
 La IA se utilizó como herramienta de apoyo. La ejecución de los comandos, la comprobación de resultados y las decisiones sobre los cambios se realizaron mediante intervención humana.
 
@@ -319,6 +319,8 @@ La IA colaboró en:
 - El análisis de los resultados de SonarQube y la identificación de las clases con menor cobertura.
 - La propuesta y redacción de las pruebas de CancellationPolicy, WishlistService, ReservationController y WishlistController.
 - La sustitución de literales duplicados por constantes en los controladores (INC-02 e INC-12).
+- La propuesta de corrección de las incidencias del código nuevo detectadas con la nueva configuración del servidor.
+- La propuesta del cambio de las plantillas para separar la publicación y la búsqueda de inmuebles (INC-16).
 - La redacción de la documentación de la revisión.
 
 ### Revisión y decisiones humanas
@@ -332,9 +334,13 @@ Se establecieron los siguientes límites:
 - No añadir pruebas sin aserciones significativas.
 - No refactorizar código complejo sin tiempo suficiente para revisarlo (INC-14).
 
+El problema de INC-16 lo detectó el equipo al probar la aplicación: un propietario que entraba a buscar veía también el formulario de publicar. El equipo decidió el comportamiento esperado y la IA propuso el cambio de las plantillas.
+
+La primera versión del cambio (PR #54) hacía fallar la prueba PropertyPublicationTests.invalidFormShowsErrorAndPreservesInputWithoutSaving. El equipo lo detectó al ejecutar `clean verify` sobre main, se corrigió la condición en la PR #55 y se repitió la verificación antes de integrarla. Es un ejemplo de que la propuesta de la IA no se da por buena hasta comprobarla con las pruebas.
+
 ### Verificación y resultado
 
-Las pruebas y los análisis se ejecutaron en los equipos de los integrantes. Las Pull Requests #48 y #52 las revisó e integró un integrante distinto del autor de los commits.
+Las pruebas y los análisis se ejecutaron en los equipos de los integrantes. Las Pull Requests #48, #52, #53, #54 y #55 las revisó e integró un integrante distinto del autor de los commits.
 
 - 96 pruebas automatizadas superadas.
 - Cobertura global del 72,9 % y del código nuevo del 81,1 %.
@@ -343,5 +349,5 @@ Las pruebas y los análisis se ejecutaron en los equipos de los integrantes. Las
 ### Documentación y evidencias
 
 - [Plan de Calidad](docs/quality/QUALITY_PLAN.md), apartados 17 y 18.
-- [Registro de incidencias de calidad](docs/quality/QUALITY_ISSUES.md), INC-12 a INC-15.
+- [Registro de incidencias de calidad](docs/quality/QUALITY_ISSUES.md), INC-12 a INC-16.
 - [Plan de pruebas y verificación](docs/testing/TEST_PLAN.md), ampliaciones de las pruebas.

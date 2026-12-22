@@ -1,22 +1,40 @@
 # Project instructions
 
-This repository contains a univerity software engineering project for a housing rental platform
+This repository contains a university software engineering project (Ingeniería del Software II, UCLM) for a housing rental platform called Nexova.
 
 ## Technology
 
-- Java
-- Maven
-- Spring Boot
-- Spring Data JPA
-- JUnit
+- Java 17
+- Maven (use the Maven Wrapper: `mvnw` / `mvnw.cmd`)
+- Spring Boot 4, Spring MVC and Thymeleaf
+- Spring Data JPA with an in-memory H2 database
+- Spring Security (roles TENANT and OWNER)
+- JUnit 5 and Mockito
+- JaCoCo and SonarQube
 
-## Arquitecture
+## Architecture
 
-Prefer a layer  architecture
+Prefer a layered architecture:
 
-Controler -> Service -> Repository -> Persistence
+Controller -> Service -> Repository -> Persistence
 
 Business logic should not be placed directly in controllers.
+
+Packages under `src/main/java/es/uclm/rentalplatform/`: `config`, `domain`, `repository`, `service` and `web`.
+
+## Commands
+
+- Build and run all tests: `./mvnw clean verify` (Windows: `.\mvnw.cmd clean verify`)
+- Run the application: `./mvnw spring-boot:run`
+- SonarQube analysis: `./mvnw clean verify sonar:sonar -Dsonar.token=<token>`. Never write the token in any file.
+
+## Documentation
+
+- `README.md`: overview, execution and traceability.
+- `AI_USAGE.md`: declaration of AI usage.
+- `docs/ai/`: AI milestone records (AI-01, AI-02, AI-03).
+- `docs/testing/TEST_PLAN.md`: test plan.
+- `docs/quality/QUALITY_PLAN.md` and `docs/quality/QUALITY_ISSUES.md`: quality plan and issue register.
 
 ## Development process
 
