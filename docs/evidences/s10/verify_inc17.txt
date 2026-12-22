@@ -1,0 +1,41 @@
+# Verificación de INC-17 en la rama release/auditoria-cierre (22/12/2026)
+# Extracto de la salida de: ./mvnw clean verify sonar:sonar (token omitido)
+
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< es.uclm:rentalplatform >-----------------------
+[INFO] Building Nexova 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ rentalplatform ---
+[INFO] Deleting /home/pablo/auditoria-nexova/target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ rentalplatform ---
+[...]
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 96, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[...]
+[INFO] -----------------------< es.uclm:rentalplatform >-----------------------
+[INFO] Building Nexova 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:5.9.0.7382:sonar (default-cli) @ rentalplatform ---
+[INFO] Java 21.0.13.1 Ubuntu (64-bit)
+[INFO] Linux 7.0.0-44-generic (amd64)
+[INFO] Communicating with SonarQube Server 10.4.1.88267
+[...]
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://172.20.48.132:9000/dashboard?id=Nexova
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://172.20.48.132:9000/api/ce/task?id=6502f2d3-b216-4d00-be5b-cb681798a687
+[INFO] Analysis total time: 9.924 s
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.174 s
+[INFO] Finished at: 2026-12-22T17:26:52+01:00
+[INFO] ------------------------------------------------------------------------
