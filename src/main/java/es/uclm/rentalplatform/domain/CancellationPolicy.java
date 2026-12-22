@@ -8,6 +8,11 @@ public enum CancellationPolicy {
     FLEXIBLE("Flexible", "Reembolso total si se cancela con al menos 1 día de antelación a la entrada."),
     MODERATE("Moderada", "Reembolso total con al menos 5 días de antelación y 50 % con al menos 2 días."),
     STRICT("Estricta", "Reembolso del 50 % con al menos 7 días de antelación; después, sin reembolso.");
+    private static final int FULL_REFUND = 100;
+    private static final int HALF_REFUND = 50;
+    private static final int MODERATE_FULL_REFUND_DAYS = 5;
+    private static final int MODERATE_HALF_REFUND_DAYS = 2;
+    private static final int STRICT_HALF_REFUND_DAYS = 7;
 
     private final String label;
     private final String description;
@@ -29,14 +34,14 @@ public enum CancellationPolicy {
     public int refundPercentage(long daysBeforeCheckIn) {
         switch (this) {
             case FLEXIBLE:
-                return daysBeforeCheckIn >= 1 ? 100 : 0;
+                return daysBeforeCheckIn >= 1 ? FULL_REFUND : 0;
             case MODERATE:
-                if (daysBeforeCheckIn >= 5) {
-                    return 100;
+                if (daysBeforeCheckIn >= MODERATE_FULL_REFUND_DAYS) {
+                    return FULL_REFUND;
                 }
-                return daysBeforeCheckIn >= 2 ? 50 : 0;
+                return daysBeforeCheckIn >= MODERATE_HALF_REFUND_DAYS ? HALF_REFUND : 0;
             case STRICT:
-                return daysBeforeCheckIn >= 7 ? 50 : 0;
+                return daysBeforeCheckIn >= STRICT_HALF_REFUND_DAYS ? HALF_REFUND : 0;
             default:
                 return 0;
         }

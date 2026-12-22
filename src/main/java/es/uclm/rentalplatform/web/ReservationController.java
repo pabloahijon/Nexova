@@ -1,4 +1,4 @@
-package es.uclm.rentalplatform.Web;
+package es.uclm.rentalplatform.web;
 
 import java.security.Principal;
 import java.time.LocalDate;

@@ -1,4 +1,4 @@
-package es.uclm.rentalplatform.Web;
+package es.uclm.rentalplatform.web;
 
 import java.math.BigDecimal;
 import java.security.Principal;
