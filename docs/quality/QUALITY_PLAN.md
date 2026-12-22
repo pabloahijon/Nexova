@@ -14,7 +14,7 @@ El Plan de Calidad se actualizará conforme evolucione el proyecto y se evaluar�
 
 - **Equipo / empresa:** Nexova (Grupo 05).
 - **Fecha:** 22/12/2026.
-- **Versión del documento:** 0.9
+- **Versión del documento:** 1.0
 - **Responsable de mantener el plan:** Equipo Nexova.
 - **Sprint actual del equipo:** Sprints 1 a 5 completados.
 
@@ -315,7 +315,7 @@ Los resultados de los nuevos análisis de SonarQube se compararán con la línea
 
 ### Próxima revisión prevista
 
-- **Fecha / sesión:** S10.
+- **Fecha / sesión:** S10. Realizada el 22/12/2026 (apartado 20).
 - **Responsable:** Equipo Nexova.
 - **Objetivo:** realizar la auditoría final del proyecto y cerrar el Hito 3.
 
@@ -923,5 +923,53 @@ La deuda técnica total estimada por SonarQube es de 1 h 22 min, con un ratio de
 
 Se acepta esta deuda de forma consciente. Se prioriza entregar una versión estable y verificada frente a introducir cambios de última hora sin tiempo para revisarlos. La primera incidencia a tratar en el futuro es INC-14, siguiendo el proceso del Hito 3.
 
-El detalle de cada incidencia se recoge en el [Registro de incidencias](QUALITY_ISSUES.md).
+El detalle de cada incidencia se recoge en el [Registro de incidencias](QUALITY_ISSUES.md). La deuda queda abierta en GitHub en la issue #57.
+
+---
+
+## 20. Auditoría final (S10)
+
+### 20.1. Objetivo
+
+Comprobar que el proyecto se puede recuperar, construir, probar y analizar desde fuera, sin depender del ordenador de ningún integrante.
+
+### 20.2. Entorno y procedimiento
+
+- **Fecha:** 22/12/2026.
+- **Commit auditado:** 86315d8 (main tras la PR #56).
+- **Entorno:** clon nuevo del repositorio en una carpeta vacía, en Linux.
+- **Comandos:** `git clone`, `git log --oneline -1`, `./mvnw clean verify sonar:sonar` con el token del servidor como parámetro.
+
+### 20.3. Resultados
+
+| Comprobación | Resultado |
+|---|---|
+| README útil para clonar, ejecutar y entender el proyecto | Sí |
+| Build reproducible desde un clon limpio | BUILD SUCCESS |
+| Pruebas | 96 ejecutadas, 0 fallos, 0 errores, 0 omitidas |
+| Informe de JaCoCo | Generado (27 clases analizadas) |
+| Análisis de SonarQube | Correcto. Quality Gate PASSED |
+| Cobertura global / código nuevo | 72,9 % / 81,1 % |
+| Bugs / vulnerabilidades / Security Hotspots | 0 / 0 / 0 |
+| Code Smells y deuda | 12 Code Smells, 1 h 22 min (0,2 %) |
+| Secretos versionados | No. El token se pasa como parámetro y no está en el repositorio |
+| Archivos temporales versionados | No. `target/` está excluido en `.gitignore` |
+
+### 20.4. Hallazgo de la auditoría
+
+Maven avisó de que el `pom.xml` no fijaba la versión del plugin de SonarQube (`sonar-maven-plugin`). Sin versión, cada build puede usar una distinta y versiones futuras de Maven podrían rechazar el proyecto. Se registra como INC-17 y se corrige fijando la versión 5.9.0.7382, la misma que ya se estaba usando, en la rama `release/auditoria-cierre`. La nueva ejecución ya no muestra el aviso, supera las 96 pruebas y el análisis de SonarQube termina correctamente.
+
+### 20.5. Cierre del Hito 3 y versión final
+
+El Hito 3 queda cerrado con dos intervenciones completas (INC-01 en S8 e INC-09 en S9), cada una con diagnóstico humano, análisis del agente, plan aprobado, pruebas de regresión y comparación en SonarQube antes y después. La auditoría confirma que sus resultados se mantienen en la versión final.
+
+La versión final se identifica con la etiqueta `v1.0` sobre main.
+
+### 20.6. Evidencias
+
+- [Clon de main en 86315d8](../evidences/s10/auditoria_clone_main.png).
+- [Ejecución de las 96 pruebas](../evidences/s10/auditoria_verify.png).
+- [Análisis de SonarQube correcto](../evidences/s10/auditoria_sonar_analisis.png).
+- [Dashboard de SonarQube con el Quality Gate superado](../evidences/s10/auditoria_sonar_dashboard.png).
+- [Verificación de INC-17: sin aviso de Maven, 96 pruebas y análisis correcto](../evidences/s10/verify_inc17.txt).
 

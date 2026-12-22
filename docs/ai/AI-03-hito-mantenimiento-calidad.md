@@ -1028,6 +1028,23 @@ Todas están en código anterior al periodo de código nuevo, por lo que no afec
 
 ---
 
+### 15.3. Cierre del Hito 3 en la auditoría final
+
+En la auditoría final (S10) se clonó main en una carpeta vacía y se repitieron `clean verify` y el análisis de SonarQube. Las 96 pruebas, entre ellas las pruebas de regresión de INC-01 e INC-09, se superan, y SonarQube mantiene los resultados de este apartado. El detalle se recoge en el apartado 20 del [Plan de Calidad](../quality/QUALITY_PLAN.md).
+
+| Elemento del cierre | INC-01 (S8) | INC-09 (S9) |
+|---|---|---|
+| Problema elegido | Complejidad cognitiva de PropertyService.search() | Security Hotspot en la expresión regular del correo |
+| Diagnóstico humano | QUALITY_ISSUES, apartado 6 | QUALITY_ISSUES, apartado 8 |
+| Análisis del agente y plan aprobado | Apartados 5 a 9 de esta ficha | Apartado 14 de esta ficha |
+| Cambio acotado | Extracción de validateSearchDates() | Límite de longitud y nueva expresión regular |
+| Regresión | 9 pruebas previas | 17 pruebas previas |
+| clean verify | BUILD SUCCESS | BUILD SUCCESS |
+| SonarQube después | INC-01 resuelta | Hotspots de 1 a 0 |
+| Integración | PR #43 | PR #45 y #46 |
+
+---
+
 ### Regla final
 
 > **La IA puede analizar y proponer una intervención de mantenimiento, e incluso implementarla tras aprobación, pero no puede decidir por sí sola qué problema merece ser corregido ni validar su propio resultado.**
