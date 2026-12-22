@@ -35,6 +35,8 @@ Packages under `src/main/java/es/uclm/rentalplatform/`: `config`, `domain`, `rep
 - `docs/ai/`: AI milestone records (AI-01, AI-02, AI-03).
 - `docs/testing/TEST_PLAN.md`: test plan.
 - `docs/quality/QUALITY_PLAN.md` and `docs/quality/QUALITY_ISSUES.md`: quality plan and issue register.
+- `docs/diagrams/`: domain model, architecture and reservation states.
+- `docs/decisions/`: technical decisions and their reasons.
 
 ## Development process
 
@@ -71,6 +73,23 @@ When reviewing a persistence implementation:
 5. Check that persistence is implemented through the expected architecture:
    Controller -> Service -> Repository -> Persistence.
 
+### Skill: Review change before integration
+
+Use before a pull request is integrated into `main`.
+
+1. Read the related issue and its acceptance criteria.
+2. Check that the diff is limited to the scope of the issue.
+3. Check that `./mvnw clean verify` has been executed and the build passes.
+4. Review the documentation affected by the change (README, TEST_PLAN, QUALITY_PLAN, AI records).
+5. Identify new technical debt, known limitations or pending risks.
+6. Summarize the findings and wait for human review.
+
+Do not:
+
+- approve pull requests;
+- merge or integrate changes;
+- hide failing tests, warnings or known limitations.
+
 ### Skill: Review JUnit tests
 
 Use this skill when implementing or reviewing automated tests.
@@ -98,6 +117,19 @@ Do not:
 - approve or integrate changes automatically.
 
 Human review is required before integration.
+
+### Skill: Software verification
+
+Use when reviewing tests, Maven, Surefire or JaCoCo.
+
+1. Read the issue and `TEST_PLAN.md`.
+2. Inspect existing tests.
+3. Interpret test/verify results and reports.
+4. Relate coverage to requirements.
+5. Propose changes before editing.
+6. Wait for human approval.
+
+Never delete tests, weaken asserts or chase coverage only.
 
 ### Skill: Software quality analysis
 

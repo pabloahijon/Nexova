@@ -117,6 +117,8 @@ chmod +x mvnw
 | Arrancar la aplicación | `.\mvnw.cmd spring-boot:run` | `./mvnw spring-boot:run` |
 | Generar el paquete | `.\mvnw.cmd package` | `./mvnw package` |
 
+Para parar la aplicación, pulsar `Ctrl+C` en la terminal donde se arrancó. Como la base de datos está en memoria, los datos se pierden al pararla.
+
 El resultado esperado de `clean verify` es `Tests run: 96, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS`.
 
 ### 3. Acceder a la aplicación
@@ -189,6 +191,8 @@ Nexova/
 ├── AI_USAGE.md                  Declaración del uso de IA durante el proyecto
 ├── docs/
 │   ├── technical/               Base técnica, dependencias y ejecución
+│   ├── diagrams/                Modelo de dominio, arquitectura y estados de una reserva
+│   ├── decisions/               Decisiones técnicas del proyecto
 │   ├── ai/                      Fichas de los hitos AI-01, AI-02 y AI-03
 │   ├── testing/                 Plan de pruebas (TEST_PLAN.md)
 │   ├── quality/                 Plan de calidad y registro de incidencias
@@ -241,6 +245,8 @@ Vista (Thymeleaf) → Controller → Service → Repository → Entity → Base 
 - **Servicios (`service`):** validan los datos y aplican las reglas de negocio.
 - **Repositorios (`repository`):** acceden a los datos mediante Spring Data JPA.
 - **Entidades (`domain`):** representan el estado persistente del dominio.
+
+El modelo de dominio, con las entidades, sus relaciones y los estados de una reserva, está en [docs/diagrams](docs/diagrams/README.md). Las decisiones técnicas y sus motivos están en [docs/decisions](docs/decisions/README.md).
 
 ### Persistencia de datos
 
@@ -453,6 +459,8 @@ En la defensa intermedia se presentó la gestión de inmuebles: HU-04 (publicar,
 | [AGENTS.md](AGENTS.md) | Contexto del proyecto, reglas y skills para los agentes de IA |
 | [AI_USAGE.md](AI_USAGE.md) | Declaración del uso de IA en cada hito y sesión |
 | [docs/technical/README.md](docs/technical/README.md) | Base técnica, dependencias, configuración y ejecución |
+| [docs/diagrams/README.md](docs/diagrams/README.md) | Modelo de dominio, arquitectura por capas y estados de una reserva |
+| [docs/decisions/README.md](docs/decisions/README.md) | Decisiones técnicas, con su motivo y la alternativa descartada |
 | [docs/ai/AI-01-hito-funcional.md](docs/ai/AI-01-hito-funcional.md) | Hito 1: desarrollo funcional con IA agéntica |
 | [docs/ai/AI-02-hito-pruebas-verificacion.md](docs/ai/AI-02-hito-pruebas-verificacion.md) | Hito 2: pruebas y verificación con IA agéntica |
 | [docs/ai/AI-03-hito-mantenimiento-calidad.md](docs/ai/AI-03-hito-mantenimiento-calidad.md) | Hito 3: mantenimiento de la calidad con IA agéntica |
