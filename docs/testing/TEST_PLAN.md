@@ -78,6 +78,7 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | FP-15 | Gestionar la lista de deseos | HU-15 (#15) | Evitar favoritos duplicados, perdidos o de usuarios y alojamientos inexistentes | Verificado |
 | FP-16 | Gestionar reservas desde la web | HU-09 (#9) a HU-12 (#12) | Mostrar al usuario el resultado correcto o el error de cada operación sobre una reserva | Verificado |
 | FP-17 | Gestionar favoritos desde la web | HU-15 (#15) | Mostrar al usuario el resultado de añadir, quitar o consultar favoritos | Verificado |
+| FP-18 | Separar la publicación y la búsqueda de inmuebles | HU-04 (#4), HU-07 (#7) / INC-16 | Evitar que el propietario vea el formulario de publicar cuando quiere buscar | Prueba manual |
 
 ---
 
@@ -308,6 +309,18 @@ Cada prueba crea el controlador con el servicio simulado mediante Mockito y comp
 Con estas pruebas el Quality Gate pasa a estado PASSED. El detalle se recoge en el apartado 18 del [Plan de Calidad](../quality/QUALITY_PLAN.md).
 
 **Limitación:** las pruebas no arrancan el contexto de Spring, por lo que no comprueban la seguridad ni las plantillas Thymeleaf. Estos aspectos se cubren en parte con PropertyPublicationTests.
+
+### Prueba manual de FP-18
+
+La corrección de INC-16 solo cambia plantillas HTML. Las pruebas automatizadas comprueban la vista y los datos del modelo, pero no qué secciones se muestran, así que se define una prueba manual con la aplicación arrancada.
+
+| Caso | Pasos | Resultado esperado |
+|---|---|---|
+| 1 | Entrar en "Alojamientos" sin iniciar sesión | Se muestran el buscador y el listado, sin formulario de publicación |
+| 2 | Entrar en "Alojamientos" como inquilino | Se muestran el buscador y el listado, sin formulario de publicación |
+| 3 | Entrar en "Alojamientos" como propietario | Se muestran el buscador y el listado, sin formulario de publicación |
+| 4 | Pulsar "+ Publicar alojamiento" en "Mis propiedades" y publicar un inmueble válido | Solo se muestra el formulario y el inmueble queda publicado |
+| 5 | Enviar el formulario de publicación con un título vacío | Se vuelve a mostrar el formulario con el mensaje de error |
 
 ### Criterios de diseño
 

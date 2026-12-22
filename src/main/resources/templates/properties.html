@@ -561,11 +561,11 @@
 </section>
 
 
-<main>
+<main th:with="publishMode=${isOwner == true and (param.publicar != null or publicationError != null)}">
 
     <!-- PUBLICAR -->
 
-    <section class="publish-card" id="publicar" th:unless="${isTenant}">
+    <section class="publish-card" id="publicar" th:if="${publishMode}">
 
         <div class="card-heading">
 
@@ -781,7 +781,7 @@
 
     <!-- BUSCADOR -->
 
-    <section class="nx-filters" id="buscar">
+    <section class="nx-filters" id="buscar" th:unless="${publishMode}">
         <h2>Buscar alojamiento</h2>
         <p class="nx-msg error" th:if="${searchError != null}" th:text="${searchError}" role="alert"></p>
 
@@ -841,7 +841,7 @@
 
     <!-- INMUEBLES -->
 
-    <section>
+    <section th:unless="${publishMode}">
 
         <div class="list-header">
 
