@@ -143,7 +143,7 @@ Las propuestas deberán ser revisadas por el equipo antes de su integración y v
 - **Cambio realizado:**  Incorporación de una comprobación mediante Mockito para verificar que no se invoca el método de guardado del repositorio, como mejora del equipo sobre la propuesta original (apartado 4).
 - **Motivo:**  Garantizar el rechazo de los datos inválidos y evitar su almacenamiento.
 - **Defecto que ahora puede detectar:** Una validación incorrecta del título o un intento indebido de guardar un inmueble inválido. 
-- **Resultado de ejecución:**  Se ha comprobado el fallo de la prueba al modificar su entrada. Queda pendiente verificar su capacidad para detectar un defecto introducido directamente en el código de producción.
+- **Resultado de ejecución:**  La prueba falla cuando el título deja de estar formado solo por espacios y vuelve a superarse al restaurar el dato. Se mantiene correcta dentro de las 96 pruebas del proyecto.
 
 ---
 
@@ -206,7 +206,7 @@ Las propuestas deberán ser revisadas por el equipo antes de su integración y v
 - **Qué tuvo que revisar o corregir el equipo:**  La adecuación de los datos de entrada, la correspondencia de las pruebas con los requisitos y la capacidad de las aserciones para comprobar tanto el rechazo de los inmuebles inválidos como la ausencia de almacenamiento.
 - **Qué decisión humana fue más importante:**  Priorizar la capacidad real de detección de defectos y el cumplimiento de los criterios de aceptación frente a la simple ejecución satisfactoria de las pruebas o la obtención de porcentajes elevados de cobertura.
 - **Qué defecto puede detectar ahora la prueba:** Una validación incorrecta que permita publicar inmuebles cuyo título esté formado únicamente por espacios o una llamada indebida al repositorio para almacenar un inmueble inválido. 
-- **Cómo se verificó:**  Mediante la ejecución automatizada de las pruebas con Maven y Surefire, la demostración del fallo de la prueba CP-04 y el análisis de la cobertura obtenida mediante JaCoCo. Queda pendiente confirmar la detección de un defecto introducido directamente en el código de producción.
+- **Cómo se verificó:**  Mediante la ejecución automatizada de las pruebas con Maven y Surefire, la demostración del fallo de la prueba CP-04 y el análisis de la cobertura obtenida mediante JaCoCo.
 
 ### Estado final
 

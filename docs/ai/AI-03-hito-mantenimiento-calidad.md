@@ -996,7 +996,7 @@ La intervención se dividió en dos Pull Requests porque, tras integrar la PR #4
 | S8 | INC-01, complejidad cognitiva de PropertyService.search() | Resuelta. Se extrajo validateSearchDates() con 9 pruebas de regresión previas |
 | S9 | INC-09, expresión regular del correo (Security Hotspot) | Resuelta. Hotspots de 1 a 0 y revisión de seguridad de E a A, con 17 pruebas de regresión previas |
 
-Tras las dos intervenciones, en la revisión previa a la entrega se corrigieron las incidencias del código nuevo y se añadieron pruebas de los controladores. El estado final de SonarQube es el siguiente:
+Tras las dos intervenciones, en la revisión previa a la entrega se corrigieron las incidencias del código nuevo, se añadieron pruebas de los controladores y se corrigió el defecto de usabilidad INC-16. El estado final de SonarQube es el siguiente:
 
 | Indicador | Valor |
 |---|---:|
