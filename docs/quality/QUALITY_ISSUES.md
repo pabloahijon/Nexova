@@ -3,7 +3,7 @@
 ## 1. Identificación
 
 - **Equipo:** Nexova (Grupo 05).
-- **Sesión:** S8, S9 y revisión previa a la entrega.
+- **Sesión:** S8, S9, revisión previa a la entrega y auditoría final (S10).
 - **Fecha de los análisis:** 09/12/2026 (S8), 19/12/2026 (S9), 20/12/2026 y 22/12/2026 (revisión previa a la entrega).
 - **Última actualización:** 22/12/2026.
 - **Herramienta:** SonarQube.
@@ -465,6 +465,23 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 
 **Verificación:** La prueba PropertyPublicationTests.invalidFormShowsErrorAndPreservesInputWithoutSaving detectó que la primera versión (PR #54) no mostraba el formulario con el error cuando no había un propietario identificado. La condición se corrigió en la PR #55: el formulario se muestra siempre que el envío tenga errores, ya que solo un propietario puede enviarlo. Tras la corrección se superan las 96 pruebas y el Quality Gate sigue en estado PASSED. El resto de casos se recoge en la prueba manual FP-18 del [Plan de Pruebas](../testing/TEST_PLAN.md).
 
+### INC-17. Versión del plugin de SonarQube sin fijar
+
+- **Origen:** Auditoría final en un clon limpio (S10).
+- **Archivo:** pom.xml.
+- **Tipo:** Configuración del build.
+- **Tipo de mantenimiento:** Preventivo.
+- **Prioridad propuesta:** Media.
+- **Estado:** Resuelta en la rama release/auditoria-cierre.
+
+**Problema:** Maven muestra el aviso "'build.plugins.plugin.version' for org.sonarsource.scanner.maven:sonar-maven-plugin is missing". El plugin de SonarQube se declaraba sin versión.
+
+**Impacto:** El build funciona, pero cada ejecución puede descargar una versión distinta del plugin y Maven advierte de que versiones futuras podrían dejar de aceptar el proyecto.
+
+**Tratamiento realizado:** Se fija la versión 5.9.0.7382, la que Maven ya estaba usando, por lo que no cambia el comportamiento del análisis.
+
+**Verificación:** Nueva ejecución de `clean verify sonar:sonar` sobre la rama el 22/12/2026: Maven ya no muestra el aviso, usa sonar-maven-plugin 5.9.0.7382, las 96 pruebas se superan y el resultado es BUILD SUCCESS ([evidencia](../evidences/s10/verify_inc17.txt)).
+
 ---
 ## 5. Resumen de priorización
 
@@ -486,6 +503,7 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 | INC-14. Complejidad de PropertyService.save | 2 | Media | Extraer validaciones | Pendiente |
 | INC-15. Incidencias menores restantes | 8 | Baja | Correcciones puntuales | Pendiente |
 | INC-16. Formulario de publicación visible al buscar | 1 | Media | Separar publicar y buscar en la vista | Resuelta |
+| INC-17. Versión del plugin de SonarQube sin fijar | 1 | Media | Fijar la versión en el pom.xml | Resuelta |
 
 ### Evolución de las incidencias
 
@@ -558,7 +576,9 @@ En la revisión final se ha resuelto INC-08 y se han corregido las incidencias d
 
 Antes de la entrega se ha corregido también INC-16, un defecto de usabilidad detectado al probar la aplicación, sin cambios en el código Java ni en las métricas de SonarQube.
 
-Las incidencias restantes (INC-03, INC-07, INC-14 e INC-15) se aceptan como deuda técnica. Si se tratan en el futuro, será según su impacto real, esfuerzo y riesgo, y con aprobación humana previa.
+En la auditoría final se detectó y corrigió INC-17, la versión sin fijar del plugin de SonarQube.
+
+Las incidencias restantes (INC-03, INC-07, INC-14 e INC-15) se aceptan como deuda técnica y quedan abiertas en la issue #57. Si se tratan en el futuro, será según su impacto real, esfuerzo y riesgo, y con aprobación humana previa.
 
 La evolución global de las métricas de calidad se recoge en los apartados 15 a 18 del [Plan de Calidad](QUALITY_PLAN.md).
 
