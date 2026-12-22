@@ -14,9 +14,9 @@ El Plan de Calidad se actualizará conforme evolucione el proyecto y se evaluar�
 
 - **Equipo / empresa:** Nexova (Grupo 05).
 - **Fecha:** 22/12/2026.
-- **Versión del documento:** 0.8
+- **Versión del documento:** 0.9
 - **Responsable de mantener el plan:** Equipo Nexova.
-- **Sprint actual del equipo:** Sprint 5 - Gestión de Reservas y Pagos.
+- **Sprint actual del equipo:** Sprints 1 a 5 completados.
 
 ---
 
@@ -158,10 +158,10 @@ Los análisis de SonarQube realizados durante S8 y S9 han permitido identificar 
 
 | Aspecto | Tipo | Acción prevista | Responsable | Estado |
 |---|---|---|---|---|
-| Quality Gate no superado | Calidad | Tratar las condiciones incumplidas | Equipo | Mejora parcial |
+| Quality Gate no superado | Calidad | Tratar las condiciones incumplidas | Equipo | Superado (apartado 18) |
 | Cobertura del código nuevo | Verificación | Mantener una cobertura mínima del 60 % | Equipo | Objetivo alcanzado |
-| Cobertura global de condiciones | Verificación | Ampliar las pruebas hasta alcanzar el 60 % | Por asignar | Mejora parcial |
-| Incidencias de mantenibilidad | Mantenibilidad | Priorizar y tratar las incidencias pendientes | Por asignar | Mejora parcial |
+| Cobertura global de condiciones | Verificación | Ampliar las pruebas hasta alcanzar el 60 % | Equipo | Realizado (63,3 %) |
+| Incidencias de mantenibilidad | Mantenibilidad | Priorizar y tratar las incidencias pendientes | Equipo | De 39 a 12. El resto se acepta como deuda (apartado 19) |
 | Security Hotspot | Seguridad | Evaluar el riesgo real asociado | Irene Caraballo Jerez | Resuelto en S9 (INC-09) |
 | Integración de las mejoras de S8 | Configuración | Revisar e integrar la Pull Request | Equipo | Realizado (PR #43) |
 | Cambio del Quality Profile y del Quality Gate | Configuración | Comparar solo análisis realizados con la misma configuración | Equipo | Documentado (apartado 16.2) |
@@ -171,11 +171,12 @@ Los análisis de SonarQube realizados durante S8 y S9 han permitido identificar 
 | Nuevo cambio del Quality Profile y del Quality Gate (21 y 22/12/2026) | Configuración | Repetir el análisis con la nueva configuración y documentar el cambio | Equipo | Documentado (apartado 18.1) |
 | Incidencias del código nuevo con la nueva configuración | Mantenibilidad | Corregir las 21 incidencias del código nuevo (apartado 18.2) | Anaís Chiquito Patiño y Ronald Denis Pilataxi Lema | Realizado |
 | Cobertura del código nuevo inferior al 75 % | Pruebas | Añadir pruebas de los controladores de reservas y lista de deseos | Anaís Chiquito Patiño | Realizado (81,1 %) |
-| Complejidad de PropertyService.save (INC-14) | Mantenibilidad | Extraer las validaciones a métodos privados | Por asignar | Pendiente |
+| Complejidad de PropertyService.save (INC-14) | Mantenibilidad | Extraer las validaciones a métodos privados | Por asignar | Deuda aceptada (apartado 19) |
+| Formulario de publicación visible al buscar (INC-16) | Usabilidad | Separar la publicación y la búsqueda en la vista de inmuebles | Anaís Chiquito Patiño | Realizado (PR #54 y #55) |
 
 El diagnóstico, impacto, prioridad, tratamiento y estado individual de las incidencias se mantienen en el [Registro de incidencias de calidad](QUALITY_ISSUES.md).
 
-La evolución cuantitativa de estos aspectos se recoge en los apartados 15 y 16.
+La evolución cuantitativa de estos aspectos se recoge en los apartados 15 a 18.
 
 ---
 
@@ -249,10 +250,9 @@ A partir de los resultados obtenidos durante las sesiones de pruebas, verificaci
 | Comparar los resultados de calidad antes y después | Hugo Fernández Blanco | S8 | Realizado |
 | Mejorar la cobertura del código nuevo hasta superar el 60 % | Equipo | S8 | Realizado |
 | Revisar el Security Hotspot (INC-09) | Irene Caraballo Jerez | S9 | Realizado |
-| Mejorar la cobertura global de condiciones | Por asignar | Por planificar | Pendiente |
-| Tratar las incidencias de mantenibilidad restantes | Por asignar | Por planificar | Pendiente |
+| Mejorar la cobertura global de condiciones | Equipo | Antes de la entrega | Realizado (63,3 %) |
 | Seleccionar un candidato para continuar el Hito 3 | Equipo | S9 | Realizado (INC-09) |
-| Actualizar la planificación del proyecto | Equipo | S8 | En progreso |
+| Actualizar la planificación del proyecto | Equipo | S8 | Realizado |
 | Integrar los cambios mediante Pull Request | Equipo | S8 | Realizado (PR #43) |
 | Comprobar main después de la integración | Equipo | S8 | Realizado |
 | Comparar los resultados de calidad antes y después de INC-09 | Irene Caraballo Jerez | S9 | Realizado |
@@ -264,8 +264,8 @@ A partir de los resultados obtenidos durante las sesiones de pruebas, verificaci
 | Tratar las incidencias de las pruebas de cancelación y favoritos (INC-13) | Por asignar | Por planificar | Reglas desactivadas en el servidor |
 | Corregir las incidencias del código nuevo detectadas el 22/12/2026 | Anaís Chiquito Patiño y Ronald Denis Pilataxi Lema | Antes de la entrega | Realizado |
 | Superar el Quality Gate | Equipo | Antes de la entrega | Realizado |
-| Separar la publicación y la búsqueda de inmuebles (INC-16) | Anaís Chiquito Patiño | Antes de la entrega | Realizado |
-| Tratar INC-03, INC-07, INC-14 e INC-15 | Por asignar | Por planificar | Pendiente |
+| Separar la publicación y la búsqueda de inmuebles (INC-16) | Anaís Chiquito Patiño | Antes de la entrega | Realizado (PR #54 y #55) |
+| Tratar INC-03, INC-07, INC-14 e INC-15 | Por asignar | Después de la entrega | Deuda aceptada (apartado 19) |
 
 El desarrollo detallado de las intervenciones sobre INC-01 e INC-09 se recoge en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
 
@@ -327,11 +327,13 @@ Los principales objetivos de calidad de Nexova son garantizar la fiabilidad de l
 
 Durante S8 se ha establecido una línea base de calidad mediante SonarQube y se ha realizado una primera intervención de mantenimiento sobre INC-01.
 
-Los resultados muestran una mejora de la mantenibilidad y de la cobertura, sin detectar regresiones en las pruebas ejecutadas. Sin embargo, el Quality Gate continúa sin superarse.
+Los resultados muestran una mejora de la mantenibilidad y de la cobertura, sin detectar regresiones en las pruebas ejecutadas.
 
 Durante S9 se ha resuelto INC-09, eliminando el único Security Hotspot del proyecto, sin regresiones en las pruebas. La intervención introduce nuevas incidencias de mantenibilidad en las pruebas, que se registran como deuda (INC-11).
 
-La deuda técnica restante se mantiene registrada y priorizada para futuras intervenciones.
+En la revisión previa a la entrega se ha alcanzado una cobertura global del 72,9 % y del 81,1 % en el código nuevo, se han corregido todas las incidencias del código nuevo y el Quality Gate ha pasado a estado PASSED. También se ha corregido INC-16, un defecto de usabilidad de la página de inmuebles.
+
+La versión final tiene 96 pruebas superadas, 0 bugs, 0 vulnerabilidades, 0 Security Hotspots y 12 Code Smells. Esos 12 Code Smells se aceptan como deuda técnica y se recogen en el apartado 19.
 
 ### Documentación relacionada
 
@@ -897,6 +899,8 @@ El Quality Gate pasa de FAILED a **PASSED**, con todas sus condiciones cumplidas
 La mejora corresponde a cambios reales en el código y a nuevas pruebas, y no a modificaciones de la configuración realizadas por el equipo. Las refactorizaciones se protegieron con las pruebas existentes y con las 22 pruebas nuevas de los controladores, y todas se superan.
 
 Las 12 incidencias restantes son Code Smells en código anterior al periodo de código nuevo (INC-03, INC-07, INC-14 e INC-15). No afectan al Quality Gate y se mantienen registradas como deuda técnica.
+
+Después se corrigió INC-16, que solo cambia plantillas HTML (PR #54 y #55). El análisis del 22/12/2026 sobre 74e39e2, con el mismo código que main tras la PR #55, mantiene el Quality Gate en PASSED, con 0 incidencias nuevas, 96 pruebas, un 72,9 % de cobertura global y un 81,1 % en el código nuevo.
 
 ### 18.6. Evidencias
 
