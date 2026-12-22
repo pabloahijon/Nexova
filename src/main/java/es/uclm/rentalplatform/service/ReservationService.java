@@ -110,9 +110,19 @@ public class ReservationService {
         }
     }
 
-    /** El propietario confirma o rechaza una solicitud pendiente de uno de sus alojamientos. */
+    /** El propietario confirma una solicitud pendiente de uno de sus alojamientos. */
     @Transactional
-    public Reservation decide(Long reservationId, String ownerEmail, boolean confirm) {
+    public Reservation confirm(Long reservationId, String ownerEmail) {
+        return decide(reservationId, ownerEmail, ReservationStatus.CONFIRMED);
+    }
+
+    /** El propietario rechaza una solicitud pendiente de uno de sus alojamientos. */
+    @Transactional
+    public Reservation reject(Long reservationId, String ownerEmail) {
+        return decide(reservationId, ownerEmail, ReservationStatus.REJECTED);
+    }
+
+    private Reservation decide(Long reservationId, String ownerEmail, ReservationStatus newStatus) {
         Reservation reservation = load(reservationId);
         User owner = reservation.getProperty().getOwner();
         if (owner == null || !owner.getEmail().equals(ownerEmail)) {
@@ -121,7 +131,7 @@ public class ReservationService {
         if (reservation.getStatus() != ReservationStatus.PENDING) {
             throw new IllegalArgumentException("Solo se pueden gestionar solicitudes pendientes.");
         }
-        reservation.setStatus(confirm ? ReservationStatus.CONFIRMED : ReservationStatus.REJECTED);
+        reservation.setStatus(newStatus);
         return reservationRepository.save(reservation);
     }
 
