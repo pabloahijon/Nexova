@@ -9,10 +9,12 @@ import org.springframework.stereotype.Service;
 import es.uclm.rentalplatform.domain.User;
 import es.uclm.rentalplatform.repository.UserRepository;
 
+import java.util.regex.Pattern;
+
 @Service
 public class UserService {
 
-    private static final String EMAIL_PATTERN = "^[^@\\s]+@[^@\\s.]+(?:\\.[^@\\s.]+)++$";
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^@\\s]+@[^@\\s.]+(?:\\.[^@\\s.]+)++$");
     private static final int MAX_EMAIL_LENGTH = 254;
     private static final int MIN_PASSWORD_LENGTH = 8;
 
@@ -41,7 +43,7 @@ public class UserService {
         }
 
         String email = user.getEmail().trim().toLowerCase();
-        if (email.length() > MAX_EMAIL_LENGTH || !email.matches(EMAIL_PATTERN)) {
+        if (email.length() > MAX_EMAIL_LENGTH || !EMAIL_PATTERN.matcher(email).matches()) {
             throw new IllegalArgumentException("El correo electrónico no tiene un formato válido.");
         }
         if (isBlank(user.getPassword()) || user.getPassword().length() < MIN_PASSWORD_LENGTH) {
