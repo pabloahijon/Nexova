@@ -15,7 +15,7 @@ El Plan de Calidad se actualizará conforme evolucione el proyecto y se evaluar�
 - **Equipo / empresa:** Nexova (Grupo 05).
 - **Fecha:** 22/12/2026.
 - **Versión del documento:** 0.8
-- **Responsable de mantener el plan:** Pendiente de confirmar por el equipo.
+- **Responsable de mantener el plan:** Equipo Nexova.
 - **Sprint actual del equipo:** Sprint 5 - Gestión de Reservas y Pagos.
 
 ---
@@ -257,7 +257,7 @@ A partir de los resultados obtenidos durante las sesiones de pruebas, verificaci
 | Comprobar main después de la integración | Equipo | S8 | Realizado |
 | Comparar los resultados de calidad antes y después de INC-09 | Irene Caraballo Jerez | S9 | Realizado |
 | Corregir el defecto de publicación de inmuebles (INC-10) | Pablo Ahijón Hormigos | S9 | Realizado (PR #44) |
-| Integrar la intervención de S9 mediante Pull Request | Equipo | S9 | Parte 1 realizada (PR #45). Parte 2 pendiente |
+| Integrar la intervención de S9 mediante Pull Request | Equipo | S9 | Realizado (PR #45 y #46) |
 | Tratar las incidencias de las pruebas de S9 (INC-11) | Por asignar | Por planificar | Reglas desactivadas en el servidor |
 | Alcanzar una cobertura global mínima del 60 % | Ronald Denis Pilataxi Lema e Irene Caraballo Jerez | Antes de la entrega | Realizado |
 | Reducir las incidencias Critical del código nuevo (INC-02 e INC-12) | Irene Caraballo Jerez | Antes de la entrega | Realizado |
@@ -315,7 +315,7 @@ Los resultados de los nuevos análisis de SonarQube se compararán con la línea
 ### Próxima revisión prevista
 
 - **Fecha / sesión:** S10.
-- **Responsable:** Pendiente de asignación por el equipo.
+- **Responsable:** Equipo Nexova.
 - **Objetivo:** realizar la auditoría final del proyecto y cerrar el Hito 3.
 
 ---
@@ -538,7 +538,7 @@ Durante S8 se ha realizado una intervención acotada sobre INC-01 mediante diagn
 - **Rama:** quality/sesion8-gestion-calidad.
 - **Commit de refactorización:** e3156b1.
 - **Resultado:** incidencia resuelta y verificada.
-- **Integración en main:** pendiente.
+- **Integración en main:** PR #43.
 
 El proceso completo, incluyendo el diagnóstico, la comparación humano–agente, el plan aprobado, la implementación y las pruebas de regresión, se documenta en:
 
@@ -600,11 +600,11 @@ El desarrollo detallado de la intervención se recoge en la [ficha AI-03](../ai/
 | Versión | 0.0.1-SNAPSHOT | 0.0.1-SNAPSHOT |
 | Quality Gate | PlayTime-Code-Gate | PlayTime-Code-Gate |
 
-El Quality Profile identificado es Sonar way (Java). No se han realizado cambios intencionados en el perfil durante la intervención, aunque queda pendiente comprobar su coincidencia histórica.
+El Quality Profile identificado es Sonar way (Java). No se han realizado cambios intencionados en el perfil durante la intervención. En S9 se comprobó en el historial del servidor que era el perfil aplicado en S8.
 
 El análisis posterior se realizó desde la rama quality/sesion8-gestion-calidad, utilizando el mismo proyecto y criterio de código nuevo en SonarQube.
 
-Aunque SonarQube muestra los resultados bajo main, el segundo análisis corresponde a la rama de trabajo, todavía pendiente de integración.
+Aunque SonarQube muestra los resultados bajo main, el segundo análisis corresponde a la rama de trabajo, que se integró después en main mediante la PR #43.
 
 ### 15.3. Comparación de métricas
 

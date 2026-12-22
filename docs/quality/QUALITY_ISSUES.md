@@ -57,7 +57,7 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 - **Esfuerzo estimado inicial:** 6 minutos.
 - **Prioridad propuesta:** Alta.
 - **Responsable de la intervención:** Hugo Fernández Blanco.
-- **Estado:** Resuelta y verificada. Pendiente de integración en main.
+- **Estado:** Resuelta, verificada e integrada en main.
 
 **Problema:** El método search concentra numerosas validaciones y filtros, alcanzando inicialmente una complejidad cognitiva de 16 frente al máximo permitido de 15.
 
@@ -277,7 +277,7 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 - **Prioridad de revisión de SonarQube:** Medium.
 - **Prioridad propuesta:** Alta.
 - **Responsable de la intervención:** Irene Caraballo Jerez.
-- **Estado:** Resuelta y verificada. Pendiente de integración en main.
+- **Estado:** Resuelta, verificada e integrada en main.
 
 **Problema:** La expresión regular utilizada para validar el correo electrónico durante el registro de usuarios podría presentar un tiempo de ejecución excesivo ante determinadas entradas.
 
@@ -526,7 +526,7 @@ Las 12 incidencias restantes corresponden a INC-03, INC-07, INC-14 e INC-15, tod
 
 La intervención realizada durante S8 ha permitido resolver INC-01, reduciendo el número de incidencias de mantenibilidad y la deuda técnica estimada.
 
-La integración de esta corrección en main queda pendiente de la revisión de la Pull Request.
+La corrección se integró en main mediante la PR #43, revisada y aprobada por Pablo Ahijón Hormigos.
 
 Durante S9 se ha resuelto INC-09, eliminando el único Security Hotspot del proyecto. También se ha corregido el defecto INC-10, detectado durante la verificación.
 
@@ -610,7 +610,7 @@ La intervención se realizó después de incorporar y verificar las pruebas de r
 - Nueve pruebas de regresión incorporadas.
 - 20 pruebas automatizadas superadas antes y después de la refactorización.
 - Commit de refactorización: e3156b1.
-- Integración en main pendiente.
+- Integrada en main mediante la PR #43.
 
 ### Trazabilidad de la intervención
 
@@ -724,7 +724,7 @@ El análisis posterior a la refactorización detectó la incidencia java:S5998 e
 - Security Hotspots: de 1 a 0.
 - Calificación de revisión de seguridad: de E a A.
 - Commits de refactorización: 26eac04 y 987d2e0.
-- Integración en main pendiente de la revisión de la Pull Request.
+- Integrada en main mediante las PR #45 y #46, revisadas e integradas por Hugo Fernández Blanco.
 
 ### Trazabilidad de la intervención
 
