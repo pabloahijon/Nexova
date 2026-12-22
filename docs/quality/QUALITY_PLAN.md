@@ -902,3 +902,21 @@ Las 12 incidencias restantes son Code Smells en código anterior al periodo de c
 - [SonarQube con el Quality Gate superado](../evidences/s9/sonar_quality_gate_passed.png).
 
 El detalle de las pruebas se recoge en el [Plan de pruebas](../testing/TEST_PLAN.md) y el de las incidencias en el [Registro de incidencias](QUALITY_ISSUES.md).
+
+---
+
+## 19. Deuda técnica pendiente
+
+| Incidencia | Qué es | Severidad | Esfuerzo estimado | Prioridad | Motivo para no tratarla |
+|---|---|---|---:|---|---|
+| INC-14 | Complejidad de PropertyService.save() | Critical | 27 min | Media | Requiere una refactorización con pruebas previas, como INC-01 |
+| INC-03 | Literal "error" repetido en AvailabilityController.java | Critical | 8 min | Media | Mantenibilidad, sin impacto funcional |
+| INC-07 | Pruebas de PropertyServiceTest para parametrizar | Major | 10 min | Baja | Afecta solo a la organización de las pruebas |
+| INC-15 | Incidencias menores restantes | Minor | 35 min aprox. | Baja | Detalles de estilo sin impacto funcional |
+
+La deuda técnica total estimada por SonarQube es de 1 h 22 min, con un ratio del 0,2 %. Todas las incidencias están en código anterior al periodo de código nuevo y no afectan al Quality Gate.
+
+Se acepta esta deuda de forma consciente. Se prioriza entregar una versión estable y verificada frente a introducir cambios de última hora sin tiempo para revisarlos. La primera incidencia a tratar en el futuro es INC-14, siguiendo el proceso del Hito 3.
+
+El detalle de cada incidencia se recoge en el [Registro de incidencias](QUALITY_ISSUES.md).
+
