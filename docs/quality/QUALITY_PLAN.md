@@ -264,6 +264,7 @@ A partir de los resultados obtenidos durante las sesiones de pruebas, verificaci
 | Tratar las incidencias de las pruebas de cancelación y favoritos (INC-13) | Por asignar | Por planificar | Reglas desactivadas en el servidor |
 | Corregir las incidencias del código nuevo detectadas el 22/12/2026 | Anaís Chiquito Patiño y Ronald Denis Pilataxi Lema | Antes de la entrega | Realizado |
 | Superar el Quality Gate | Equipo | Antes de la entrega | Realizado |
+| Separar la publicación y la búsqueda de inmuebles (INC-16) | Anaís Chiquito Patiño | Antes de la entrega | Realizado |
 | Tratar INC-03, INC-07, INC-14 e INC-15 | Por asignar | Por planificar | Pendiente |
 
 El desarrollo detallado de las intervenciones sobre INC-01 e INC-09 se recoge en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).

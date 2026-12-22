@@ -446,6 +446,25 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 
 **Decisión:** Se registran como deuda técnica de prioridad baja.
 
+### INC-16. Formulario de publicación visible al buscar alojamientos
+
+- **Origen:** Revisión manual de la aplicación antes de la entrega.
+- **Archivos:** properties.html y owner-properties.html.
+- **Tipo:** Defecto de usabilidad.
+- **Tipo de mantenimiento:** Correctivo.
+- **Prioridad propuesta:** Media.
+- **Estado:** Resuelta.
+
+**Problema:** Un propietario que entraba en "Alojamientos" para buscar veía en la misma página el formulario de publicar un inmueble, el buscador y el listado.
+
+**Impacto:** No producía errores, pero mezclaba dos tareas distintas y confundía al propietario.
+
+**Tratamiento realizado:** La página de inmuebles solo muestra el formulario cuando el propietario llega desde el botón "+ Publicar alojamiento" de "Mis propiedades", o cuando el envío del formulario tiene errores. En el resto de casos se muestran el buscador y el listado. El botón abre ahora /properties?publicar=true.
+
+**Decisión:** Se corrige antes de la entrega porque solo afecta a dos plantillas HTML. No cambia el código Java ni las pruebas automatizadas, y no afecta a la cobertura.
+
+**Verificación:** Prueba manual FP-18 del [Plan de Pruebas](../testing/TEST_PLAN.md).
+
 ---
 ## 5. Resumen de priorización
 
@@ -466,6 +485,7 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 | INC-13. Incidencias en las pruebas de cancelación y favoritos | 13 | Baja | Mejorar mensajes y nombres de las pruebas | Reglas desactivadas en el servidor |
 | INC-14. Complejidad de PropertyService.save | 2 | Media | Extraer validaciones | Pendiente |
 | INC-15. Incidencias menores restantes | 8 | Baja | Correcciones puntuales | Pendiente |
+| INC-16. Formulario de publicación visible al buscar | 1 | Media | Separar publicar y buscar en la vista | Resuelta |
 
 ### Evolución de las incidencias
 
