@@ -646,7 +646,7 @@ Se mantendrán las pruebas incorporadas. Las incidencias de mantenibilidad detec
 | Corregir la prueba de publicación con error (CP-24) | Recuperar un build sin errores | Alta | Pablo Ahijón Hormigos | Realizado (INC-10) |
 | Tratar las incidencias de UserServiceTest (INC-11) | Mejorar la mantenibilidad de las pruebas | Baja | Por asignar | Pendiente |
 | Ampliar las pruebas de reservas, disponibilidad y lista de deseos | Proteger funcionalidades sin pruebas automatizadas | Media | Ronald Denis Pilataxi Lema e Irene Caraballo Jerez | Realizado |
-| Verificar main después de integrar los cambios de S9 | Garantizar la estabilidad de la versión final | Alta | Equipo Nexova | Pendiente |
+| Verificar main después de integrar los cambios de S9 | Garantizar la estabilidad de la versión final | Alta | Equipo Nexova | Realizado |
 
 El plan debe actualizarse cuando:
 
