@@ -76,6 +76,8 @@ Con la aplicación arrancada:
 - Aplicación: http://localhost:8080
 - Consola de H2: http://localhost:8080/h2-console
 
+Para parar la aplicación, pulsar `Ctrl+C` en la terminal. Los datos de H2 se pierden al pararla.
+
 ## Estructura del código
 
 | Paquete | Contenido |
@@ -87,3 +89,5 @@ Con la aplicación arrancada:
 | `web` | Controladores de inicio, autenticación, usuarios, inmuebles, disponibilidad, reservas y favoritos, y `GlobalModelAdvice` |
 
 Cada paquete tiene un `package-info.java` que describe su responsabilidad.
+
+El modelo de dominio y la arquitectura están en [docs/diagrams](../diagrams/README.md), y las decisiones técnicas en [docs/decisions](../decisions/README.md).
