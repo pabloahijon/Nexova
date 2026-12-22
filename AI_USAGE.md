@@ -351,3 +351,42 @@ Las pruebas y los análisis se ejecutaron en los equipos de los integrantes. Las
 - [Plan de Calidad](docs/quality/QUALITY_PLAN.md), apartados 17 y 18.
 - [Registro de incidencias de calidad](docs/quality/QUALITY_ISSUES.md), INC-12 a INC-16.
 - [Plan de pruebas y verificación](docs/testing/TEST_PLAN.md), ampliaciones de las pruebas.
+
+## S10 — Auditoría, retrospectiva y cierre
+
+### Objetivo
+
+Auditar el proyecto desde un entorno limpio, cerrar la documentación y preparar la defensa final.
+
+### Herramienta utilizada
+
+Claude (Anthropic).
+
+### Uso de la IA
+
+La IA colaboró en:
+
+- La preparación de los comandos de la auditoría en un clon limpio y la revisión de su salida.
+- La detección del aviso de Maven sobre la versión del plugin de SonarQube (INC-17) y la propuesta de corrección.
+- La redacción de la issue de deuda técnica (#57), de la documentación de la auditoría y del borrador de la retrospectiva a partir de las respuestas del equipo.
+- La preparación del guion de la defensa.
+
+### Revisión y decisiones humanas
+
+- La auditoría la ejecutó el equipo en su propio ordenador. La IA no ejecutó el build ni el análisis.
+- Para INC-17 se fijó la versión que ya usaba el build, sin actualizar el plugin, para no cambiar el comportamiento del análisis justo antes de la entrega.
+- La retrospectiva parte de las respuestas del equipo sobre producto y proceso. El equipo revisó el borrador antes de integrarlo.
+- Las capturas se revisaron antes de subirlas y se recortó la línea en la que aparecía el token de SonarQube.
+
+### Verificación y resultado
+
+- Clon limpio de main en 86315d8: 96 pruebas superadas y BUILD SUCCESS.
+- SonarQube: Quality Gate PASSED, con los mismos valores que antes de la auditoría.
+- INC-17 corregida y verificada de nuevo antes de integrarla.
+
+### Documentación y evidencias
+
+- [Plan de Calidad](docs/quality/QUALITY_PLAN.md), apartado 20.
+- [Registro de incidencias de calidad](docs/quality/QUALITY_ISSUES.md), INC-17.
+- [Retrospectiva](docs/retrospective/RETROSPECTIVA.md).
+- Evidencias en docs/evidences/s10.

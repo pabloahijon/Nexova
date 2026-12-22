@@ -23,6 +23,7 @@ El proyecto se ha desarrollado con un proceso iterativo e incremental. Cada camb
 13. [Planificación y seguimiento](#planificación-y-seguimiento)
 14. [Documentación](#documentación)
 15. [Limitaciones y deuda técnica](#limitaciones-y-deuda-técnica)
+16. [Auditoría final y versión entregada](#auditoría-final-y-versión-entregada)
 
 ---
 
@@ -191,7 +192,8 @@ Nexova/
 │   ├── ai/                      Fichas de los hitos AI-01, AI-02 y AI-03
 │   ├── testing/                 Plan de pruebas (TEST_PLAN.md)
 │   ├── quality/                 Plan de calidad y registro de incidencias
-│   └── evidences/               Capturas de evidencias por sesión (s6, s7, s8 y s9)
+│   ├── retrospective/           Retrospectiva del equipo
+│   └── evidences/               Capturas de evidencias por sesión (s6 a s10)
 └── src/
     ├── main/java/es/uclm/rentalplatform/
     │   ├── config/              Seguridad (Spring Security)
@@ -300,7 +302,7 @@ Evolución principal:
 - **S9:** intervención sobre INC-09, el único Security Hotspot (expresión regular del correo).
 - **Revisión previa a la entrega:** se pasó de 39 incidencias, 64,9 % de cobertura y Quality Gate FAILED a 12 incidencias, 72,9 % de cobertura y Quality Gate PASSED.
 
-El detalle está en el [Plan de calidad](docs/quality/QUALITY_PLAN.md) y en el [Registro de incidencias](docs/quality/QUALITY_ISSUES.md) (INC-01 a INC-16).
+El detalle está en el [Plan de calidad](docs/quality/QUALITY_PLAN.md) y en el [Registro de incidencias](docs/quality/QUALITY_ISSUES.md) (INC-01 a INC-17).
 
 ---
 
@@ -332,6 +334,7 @@ El uso de la IA en todo el proyecto, incluida la revisión previa a la entrega, 
 | S8. Sonar y gestión de la calidad | Línea base de calidad e inicio del Hito 3 | Configuración de SonarQube, registro de incidencias e intervención sobre INC-01 (PR #36 y #43) | QUALITY_PLAN apartados 11 a 15, [QUALITY_ISSUES](docs/quality/QUALITY_ISSUES.md), AI-03, `docs/evidences/s8` |
 | S9. Calidad, evolución y refactorización | Mantenimiento con pruebas de regresión | Intervención sobre INC-09 y corrección de INC-10 (PR #44, #45 y #46) | QUALITY_PLAN apartado 16, AI-03 apartado 14, TEST_PLAN apartado 10.5, `docs/evidences/s9` |
 | Revisión previa a la entrega | Dejar el proyecto estable y verificado | Pruebas de reservas, disponibilidad, cancelación, favoritos y controladores. Corrección de incidencias del código nuevo. Quality Gate superado. Separación de publicar y buscar (PR #47 a #55) | QUALITY_PLAN apartados 17 a 19, TEST_PLAN, AI_USAGE.md |
+| S10. Auditoría, retrospectiva y cierre | Comprobar que el proyecto se recupera, se entiende y se puede defender | Auditoría en un clon limpio (96 pruebas y Quality Gate PASSED), corrección de INC-17, issue #57 de deuda técnica, retrospectiva y versión `v1.0` | Apartado [Auditoría final](#auditoría-final-y-versión-entregada), QUALITY_PLAN apartado 20, [RETROSPECTIVA](docs/retrospective/RETROSPECTIVA.md), `docs/evidences/s10` |
 
 Los sprints 3 a 5 (usuarios, disponibilidad y búsquedas, reservas y pagos) se desarrollaron en paralelo a las sesiones de pruebas y calidad.
 
@@ -455,7 +458,8 @@ En la defensa intermedia se presentó la gestión de inmuebles: HU-04 (publicar,
 | [docs/ai/AI-03-hito-mantenimiento-calidad.md](docs/ai/AI-03-hito-mantenimiento-calidad.md) | Hito 3: mantenimiento de la calidad con IA agéntica |
 | [docs/testing/TEST_PLAN.md](docs/testing/TEST_PLAN.md) | Estrategia, casos de prueba, ejecuciones y cobertura |
 | [docs/quality/QUALITY_PLAN.md](docs/quality/QUALITY_PLAN.md) | Objetivos de calidad, línea base, evolución, decisiones y deuda técnica |
-| [docs/quality/QUALITY_ISSUES.md](docs/quality/QUALITY_ISSUES.md) | Registro de incidencias de calidad INC-01 a INC-16 |
+| [docs/quality/QUALITY_ISSUES.md](docs/quality/QUALITY_ISSUES.md) | Registro de incidencias de calidad INC-01 a INC-17 |
+| [docs/retrospective/RETROSPECTIVA.md](docs/retrospective/RETROSPECTIVA.md) | Retrospectiva del equipo: qué mantener, mejorar y evitar |
 | `docs/evidences/` | Capturas de Maven, JaCoCo, SonarQube y del uso de la IA, organizadas por sesión |
 
 ---
@@ -472,7 +476,7 @@ En la defensa intermedia se presentó la gestión de inmuebles: HU-04 (publicar,
 
 ### Deuda técnica aceptada
 
-Quedan 12 Code Smells en código anterior al periodo de código nuevo. No afectan al Quality Gate y se aceptan de forma consciente para no introducir cambios de última hora sin tiempo para revisarlos.
+Quedan 12 Code Smells en código anterior al periodo de código nuevo. No afectan al Quality Gate y se aceptan de forma consciente para no introducir cambios de última hora sin tiempo para revisarlos. Están registrados en la issue abierta [#57](https://github.com/pabloahijon/Nexova/issues/57).
 
 | Incidencia | Qué es | Severidad | Esfuerzo estimado |
 |---|---|---|---:|
@@ -482,3 +486,23 @@ Quedan 12 Code Smells en código anterior al periodo de código nuevo. No afecta
 | INC-15 | Ocho incidencias menores de estilo | Minor | 35 min aprox. |
 
 La primera a tratar sería INC-14, con el mismo proceso del Hito 3: diagnóstico humano, análisis del agente, plan aprobado, pruebas de regresión previas y comparación en SonarQube. El detalle está en el apartado 19 del [Plan de calidad](docs/quality/QUALITY_PLAN.md).
+
+---
+
+## Auditoría final y versión entregada
+
+La auditoría final se hizo el 22/12/2026, como lo haría una persona ajena al equipo: clonar el repositorio en una carpeta vacía, leer el README y ejecutar el build, las pruebas y el análisis.
+
+| Comprobación | Resultado |
+|---|---|
+| Commit auditado | `86315d8` (main) |
+| `clean verify` desde el clon limpio | 96 pruebas, 0 fallos, BUILD SUCCESS |
+| SonarQube | Quality Gate PASSED, 72,9 % de cobertura global y 81,1 % en el código nuevo |
+| Secretos y archivos temporales | Ninguno versionado |
+| Hallazgo | Faltaba la versión del plugin de SonarQube en el `pom.xml` (INC-17). Corregido |
+
+Evidencias en `docs/evidences/s10` y detalle en el apartado 20 del [Plan de calidad](docs/quality/QUALITY_PLAN.md).
+
+**Versión entregada:** etiqueta [`v1.0`](https://github.com/pabloahijon/Nexova/releases/tag/v1.0) sobre `main`. Incluye las 15 historias de usuario, las 96 pruebas, los tres hitos de IA agéntica y la documentación final.
+
+La retrospectiva del equipo está en [docs/retrospective/RETROSPECTIVA.md](docs/retrospective/RETROSPECTIVA.md).
