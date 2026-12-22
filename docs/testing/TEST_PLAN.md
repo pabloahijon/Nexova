@@ -76,6 +76,8 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | FP-13 | Bloquear periodos de disponibilidad | HU-06 (#6) | Evitar bloqueos inválidos, solapados o ajenos | Verificado |
 | FP-14 | Calcular el reembolso al cancelar | HU-12 (#12) | Evitar reembolsos que no correspondan a la política del alojamiento | Verificado |
 | FP-15 | Gestionar la lista de deseos | HU-15 (#15) | Evitar favoritos duplicados, perdidos o de usuarios y alojamientos inexistentes | Verificado |
+| FP-16 | Gestionar reservas desde la web | HU-09 (#9) a HU-12 (#12) | Mostrar al usuario el resultado correcto o el error de cada operación sobre una reserva | Verificado |
+| FP-17 | Gestionar favoritos desde la web | HU-15 (#15) | Mostrar al usuario el resultado de añadir, quitar o consultar favoritos | Verificado |
 
 ---
 
@@ -132,6 +134,13 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-46 | Marcar favorito | Alternar favorito | Válido | Alojamiento que no era favorito y alojamiento que ya lo era | El primero se guarda y el segundo se elimina | Alta |
 | CP-47 | Marcar favorito | Datos inexistentes | Inválido | Usuario inexistente y alojamiento inexistente | Se rechaza con el mensaje correspondiente y no se guarda | Alta |
 | CP-48 | Quitar y consultar favoritos | Eliminación y consulta | Válido | Favorito existente, favorito inexistente y consulta | Solo se borra si existe y la consulta devuelve el estado guardado | Media |
+| CP-49 | Reservar desde la web | Resultado de la reserva | Válido | Reserva instantánea y reserva pendiente de confirmación | Se redirige a las reservas con el mensaje correspondiente | Alta |
+| CP-50 | Reservar desde la web | Datos inválidos | Inválido | Reserva rechazada por el servicio | Se vuelve a la ficha del inmueble con el mensaje de error | Alta |
+| CP-51 | Cancelar reserva desde la web | Reembolso | Válido / Inválido | Reserva con reembolso, sin reembolso y reserva ajena | Se muestra el importe reembolsado, 0,00 o el error | Alta |
+| CP-52 | Pagar reserva desde la web | Estado de la reserva | Válido / Inválido | Reserva confirmada, pendiente, ya pagada, ajena y pago sin método | Solo se muestra el pago de reservas confirmadas y sin pagar, y los errores vuelven al formulario o a las reservas | Alta |
+| CP-53 | Consultar reservas desde la web | Inquilino y propietario | Válido | Reservas del inquilino y reservas recibidas por el propietario | Se muestra la vista con las reservas del usuario | Media |
+| CP-54 | Gestionar solicitudes desde la web | Confirmar y rechazar | Válido / Inválido | Confirmación, rechazo y solicitud ajena | Se muestra el mensaje de confirmación, de rechazo o el error | Alta |
+| CP-55 | Gestionar favoritos desde la web | Añadir, quitar y consultar | Válido / Inválido | Favorito nuevo, favorito existente, alojamiento inexistente, eliminación y consulta | Se muestra el mensaje correspondiente y se vuelve a la página adecuada | Media |
 
 ### Convención
 
@@ -211,6 +220,13 @@ Estas pruebas permiten verificar que las intervenciones de mantenimiento y refac
 | CP-46 | WishlistServiceTest / anadirFavoritoQueNoExistia, quitarFavoritoQueYaExistia | Unitaria | Alternar un favorito | Implementada |
 | CP-47 | WishlistServiceTest / rechazarFavoritoDeUsuarioInexistente, rechazarFavoritoDeAlojamientoInexistente | Unitaria | Rechazo de datos inexistentes | Implementada |
 | CP-48 | WishlistServiceTest / eliminarFavoritoExistente, eliminarFavoritoInexistenteNoBorraNada, consultarSiUnAlojamientoEsFavorito | Unitaria | Eliminación y consulta de favoritos | Implementada |
+| CP-49 | ReservationControllerTest / reservarConReservaInstantaneaQuedaConfirmada, reservarSinReservaInstantaneaQuedaPendiente | Unitaria | Mensaje según el estado de la reserva | Implementada |
+| CP-50 | ReservationControllerTest / reservarConDatosInvalidosVuelveAlInmueble | Unitaria | Gestión de errores al reservar | Implementada |
+| CP-51 | ReservationControllerTest / cancelarReservaMuestraElReembolso, cancelarReservaSinReembolsoMuestraCero, cancelarReservaAjenaMuestraError | Unitaria | Cancelación y reembolso | Implementada |
+| CP-52 | ReservationControllerTest / mostrarFormularioDePagoDeReservaConfirmada, rechazarFormularioDePagoDeReservaPendiente, rechazarFormularioDePagoDeReservaYaPagada, rechazarFormularioDePagoDeReservaAjena, pagarReservaCorrectamente, pagarSinMetodoVuelveAlFormulario | Unitaria | Formulario de pago y pago | Implementada |
+| CP-53 | ReservationControllerTest / mostrarReservasDelInquilino, mostrarReservasDelPropietario | Unitaria | Consulta de reservas | Implementada |
+| CP-54 | ReservationControllerTest / confirmarSolicitudDeReserva, rechazarSolicitudDeReserva, confirmarSolicitudAjenaMuestraError | Unitaria | Gestión de solicitudes del propietario | Implementada |
+| CP-55 | WishlistControllerTest / mostrarFavoritosDelUsuario, anadirFavoritoMuestraConfirmacion, quitarFavoritoMuestraConfirmacion, marcarFavoritoInexistenteMuestraError, eliminarFavoritoDesdeLaLista | Unitaria | Gestión de favoritos desde la web | Implementada |
 
 ### Ampliación de las pruebas durante S8
 
@@ -260,7 +276,7 @@ En total se añadieron 18 ejecuciones de prueba. El objetivo era proteger el cá
 
 Las pruebas se añadieron sin modificar el código de producción. No se eliminaron ni debilitaron las pruebas existentes.
 
-**Limitación:** SonarQube registra 13 incidencias menores en estas pruebas. Nueve se deben a que los nombres de los métodos no siguen la convención de la regla java:S3578, ya que el equipo usa nombres descriptivos en español, y cuatro a aserciones sin mensaje (java:S2698). Se tratan igual que INC-11.
+**Limitación:** SonarQube registraba 13 incidencias menores en estas pruebas. Nueve se debían a que los nombres de los métodos no siguen la convención de la regla java:S3578, ya que el equipo usa nombres descriptivos en español, y cuatro a aserciones sin mensaje (java:S2698). Se trataron igual que INC-11. El 21/12/2026 ambas reglas se desactivaron en el Quality Profile del servidor.
 
 | Indicador | Antes (d2234ab) | Después (ba6d6ba) | Evolución |
 |---|---:|---:|---|
@@ -269,6 +285,29 @@ Las pruebas se añadieron sin modificar el código de producción. No se elimina
 | Cobertura de líneas | 63,5 % | 67,7 % | +4,2 puntos porcentuales |
 | Cobertura de condiciones | 53,2 % | 58,3 % | +5,1 puntos porcentuales |
 | Cobertura del código nuevo | 53,5 % | 63,5 % | +10,0 puntos porcentuales |
+
+### Ampliación de las pruebas de los controladores
+
+Antes de la auditoría final, el Quality Gate exigía una cobertura del código nuevo del 75 %, y se encontraba en el 64,7 %. La parte sin cubrir se concentraba en ReservationController.java (5,4 %) y WishlistController.java (20,0 %).
+
+Se incorporaron pruebas unitarias de ambos controladores:
+
+- ReservationControllerTest: reservar, consultar reservas, cancelar, formulario de pago, pagar y confirmar o rechazar solicitudes del propietario, con los casos correctos y de error (17 pruebas).
+- WishlistControllerTest: consultar, añadir, quitar y eliminar favoritos, y error con un alojamiento inexistente (5 pruebas).
+
+Cada prueba crea el controlador con el servicio simulado mediante Mockito y comprueba la página a la que se redirige y el mensaje que recibe el usuario. No se modificó el código de producción.
+
+| Indicador | Antes (67ecd07) | Después (7970b7d) | Evolución |
+|---|---:|---:|---|
+| Pruebas automatizadas | 74 | 96 | +22 |
+| Cobertura global | 65,3 % | 72,9 % | +7,6 puntos porcentuales |
+| Cobertura de líneas | 67,8 % | 76,8 % | +9,0 puntos porcentuales |
+| Cobertura de condiciones | 59,3 % | 63,3 % | +4,0 puntos porcentuales |
+| Cobertura del código nuevo | 64,7 % | 81,1 % | +16,4 puntos porcentuales |
+
+Con estas pruebas el Quality Gate pasa a estado PASSED. El detalle se recoge en el apartado 18 del [Plan de Calidad](../quality/QUALITY_PLAN.md).
+
+**Limitación:** las pruebas no arrancan el contexto de Spring, por lo que no comprueban la seguridad ni las plantillas Thymeleaf. Estos aspectos se cubren en parte con PropertyPublicationTests.
 
 ### Criterios de diseño
 
@@ -371,17 +410,16 @@ En Linux:
 
 ### Última ejecución
 
-- **Fecha:** 20/12/2026.
+- **Fecha:** 22/12/2026.
 - **Sesión:** Posterior a S9.
-- **Rama:** test/cobertura-cancelacion-favoritos.
-- **Commit:** ba6d6ba.
-- **Pruebas ejecutadas:** 74.
-- **Pruebas superadas:** 74.
+- **Rama:** test/cobertura-controladores.
+- **Commit:** 7970b7d.
+- **Pruebas ejecutadas:** 96.
+- **Pruebas superadas:** 96.
 - **Fallos:** 0.
 - **Errores:** 0.
 - **Pruebas omitidas:** 0.
 - **Resultado:** BUILD SUCCESS.
-- **Clases analizadas por JaCoCo:** 27.
 - **Informe XML:** target/site/jacoco/jacoco.xml.
 - **Incidencias:** Ninguna durante la ejecución de las pruebas.
 
@@ -393,6 +431,7 @@ En Linux:
 - [Verificación después de la refactorización (S9)](../evidences/s9/verify_despues_refactorizacion.png).
 - [Verificación tras añadir las pruebas de reservas y disponibilidad](../evidences/s9/Verify_pruebas_testn.png).
 - [Verificación tras añadir las pruebas de cancelación y favoritos](../evidences/s9/verify_cobertura_cancelacion_favoritos.png).
+- [SonarQube tras añadir las pruebas de los controladores](../evidences/s9/sonar_quality_gate_passed.png).
 
 ---
 
@@ -599,7 +638,7 @@ Se mantendrán las pruebas incorporadas. Las incidencias de mantenibilidad detec
 | Incorporar pruebas de regresión de INC-01 | Proteger la búsqueda de inmuebles | Alta | Hugo Fernández Blanco | Realizado |
 | Verificar INC-01 antes y después de refactorizar | Comprobar la ausencia de regresiones detectadas | Alta | Hugo Fernández Blanco | Realizado |
 | Mejorar la cobertura global de condiciones | Proteger alternativas de ejecución relevantes | Media | Por asignar | Pendiente |
-| Ampliar las pruebas de controladores | Proteger comportamientos web relevantes | Media | Por asignar | Parcial |
+| Ampliar las pruebas de controladores | Proteger comportamientos web relevantes | Media | Anaís Chiquito Patiño | Realizado en reservas y lista de deseos |
 | Incorporar pruebas de integración de disponibilidad | Verificar las consultas reales de disponibilidad y sus intervalos | Media | Por asignar | Pendiente |
 | Verificar main después de integrar los cambios de S8 | Garantizar la estabilidad de la versión integrada | Alta | Equipo Nexova | Realizado |
 | Incorporar pruebas de regresión de INC-09 | Proteger la validación del correo electrónico | Alta | Irene Caraballo Jerez | Realizado |
@@ -607,7 +646,7 @@ Se mantendrán las pruebas incorporadas. Las incidencias de mantenibilidad detec
 | Corregir la prueba de publicación con error (CP-24) | Recuperar un build sin errores | Alta | Pablo Ahijón Hormigos | Realizado (INC-10) |
 | Tratar las incidencias de UserServiceTest (INC-11) | Mejorar la mantenibilidad de las pruebas | Baja | Por asignar | Pendiente |
 | Ampliar las pruebas de reservas, disponibilidad y lista de deseos | Proteger funcionalidades sin pruebas automatizadas | Media | Ronald Denis Pilataxi Lema e Irene Caraballo Jerez | Realizado |
-| Verificar main después de integrar los cambios de S9 | Garantizar la estabilidad de la versión final | Alta | Equipo Nexova | Pendiente |
+| Verificar main después de integrar los cambios de S9 | Garantizar la estabilidad de la versión final | Alta | Equipo Nexova | Realizado |
 
 El plan debe actualizarse cuando:
 
@@ -626,14 +665,16 @@ El plan debe actualizarse cuando:
 ## 12. Resumen del estado de pruebas
 
 - **Principales comportamientos protegidos:** Publicación de inmuebles, validación de campos obligatorios, validación de fechas de búsqueda, filtros, disponibilidad, gestión de errores de búsqueda y de publicación, validación del correo electrónico en el registro, reservas, pagos, cancelaciones con reembolso y lista de deseos.
-- **Pruebas automatizadas ejecutadas:** 74.
+- **Pruebas automatizadas ejecutadas:** 96.
 - **Pruebas incorporadas durante S8:** 9.
 - **Pruebas incorporadas durante S9:** 17.
 - **Pruebas de reservas y disponibilidad incorporadas tras S9:** 19.
 - **Pruebas de cancelación y favoritos incorporadas antes de la auditoría final:** 18.
-- **Cobertura global en SonarQube:** 64,9 % (líneas 67,7 %, condiciones 58,3 %).
+- **Pruebas de los controladores incorporadas antes de la auditoría final:** 22.
+- **Cobertura global en SonarQube:** 72,9 % (líneas 76,8 %, condiciones 63,3 %).
+- **Cobertura del código nuevo:** 81,1 %, por encima del 75 % exigido por el Quality Gate.
 - **Resultado de la última verificación:** BUILD SUCCESS, sin fallos, errores ni pruebas omitidas.
-- **Carencias actuales:** Cobertura baja en los controladores de reservas y disponibilidad, cobertura del código nuevo inferior al 75 % del Quality Gate e incidencias menores de mantenibilidad en las pruebas (INC-11).
+- **Carencias actuales:** Cobertura baja en AvailabilityController, UserController y NexovaUserDetailsService, y ausencia de pruebas de integración de la disponibilidad con persistencia real.
 - **Próxima prioridad de pruebas:** Repetir la verificación en un entorno limpio durante la auditoría final.
 - **Estado general:** En progreso, con resultados satisfactorios en la última ejecución.
 

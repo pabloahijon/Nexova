@@ -215,7 +215,7 @@ La intervención se verificó mediante Maven, JaCoCo y SonarQube.
 
 La intervención se realizó en la rama quality/sesion8-gestion-calidad y queda identificada mediante el commit e3156b1.
 
-La integración en main queda pendiente de la revisión de la Pull Request.
+La intervención se integró en main mediante la PR #43, revisada y aprobada por Pablo Ahijón Hormigos.
 
 ### Documentación y evidencias
 
@@ -289,7 +289,7 @@ La intervención se verificó mediante Maven, JaCoCo y SonarQube.
 
 La intervención se realizó en las ramas quality/sesion9-mantenimiento-calidad y quality/sesion9-mantenimiento-calidad-parte2 y queda identificada mediante los commits 26eac04 y 987d2e0.
 
-La parte 1 se integró en main mediante la PR #45. La parte 2 queda pendiente de la revisión de la Pull Request.
+La intervención se integró en main en dos partes, mediante las PR #45 y #46, revisadas e integradas por Hugo Fernández Blanco.
 
 ### Documentación y evidencias
 
@@ -301,3 +301,47 @@ El proceso completo se documenta en:
 - [Plan de pruebas y verificación](docs/testing/TEST_PLAN.md), apartado 10.5.
 
 Las evidencias específicas de la intervención se encuentran en docs/evidences/s9 y están referenciadas en la ficha AI-03.
+
+## Revisión previa a la entrega
+
+### Objetivo
+
+Utilizar la IA como apoyo para revisar el estado de calidad del proyecto antes de la entrega final, alcanzar la cobertura mínima exigida y documentar los resultados.
+
+### Herramienta utilizada
+
+Claude (Anthropic).
+
+### Uso de la IA
+
+La IA colaboró en:
+
+- El análisis de los resultados de SonarQube y la identificación de las clases con menor cobertura.
+- La propuesta y redacción de las pruebas de CancellationPolicy, WishlistService, ReservationController y WishlistController.
+- La sustitución de literales duplicados por constantes en los controladores (INC-02 e INC-12).
+- La redacción de la documentación de la revisión.
+
+### Revisión y decisiones humanas
+
+El equipo decidió qué incidencias tratar y cuáles mantener como deuda técnica, y aprobó cada cambio antes de incorporarlo.
+
+Se establecieron los siguientes límites:
+
+- No modificar el Quality Profile ni el Quality Gate.
+- No excluir clases del análisis para mejorar la cobertura.
+- No añadir pruebas sin aserciones significativas.
+- No refactorizar código complejo sin tiempo suficiente para revisarlo (INC-14).
+
+### Verificación y resultado
+
+Las pruebas y los análisis se ejecutaron en los equipos de los integrantes. Las Pull Requests #48 y #52 las revisó e integró un integrante distinto del autor de los commits.
+
+- 96 pruebas automatizadas superadas.
+- Cobertura global del 72,9 % y del código nuevo del 81,1 %.
+- Quality Gate en estado PASSED.
+
+### Documentación y evidencias
+
+- [Plan de Calidad](docs/quality/QUALITY_PLAN.md), apartados 17 y 18.
+- [Registro de incidencias de calidad](docs/quality/QUALITY_ISSUES.md), INC-12 a INC-15.
+- [Plan de pruebas y verificación](docs/testing/TEST_PLAN.md), ampliaciones de las pruebas.

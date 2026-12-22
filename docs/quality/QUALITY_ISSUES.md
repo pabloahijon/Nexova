@@ -4,14 +4,14 @@
 
 - **Equipo:** Nexova (Grupo 05).
 - **Sesión:** S8, S9 y revisión previa a la entrega.
-- **Fecha de los análisis:** 09/12/2026 (S8), 19/12/2026 (S9) y 20/12/2026 (revisión previa a la entrega).
-- **Última actualización:** 20/12/2026.
+- **Fecha de los análisis:** 09/12/2026 (S8), 19/12/2026 (S9), 20/12/2026 y 22/12/2026 (revisión previa a la entrega).
+- **Última actualización:** 22/12/2026.
 - **Herramienta:** SonarQube.
 - **Commit de la línea base:** 812203f.
 - **Commit posterior a la intervención:** e3156b1.
 - **Commits analizados en S9:** 3712a6d (antes) y 987d2e0 (después).
-- **Commits analizados en la revisión previa a la entrega:** 6f486e9 (antes) y 116abf8 (después).
-- **Quality Profile y Quality Gate en S9:** Software&Solutions.
+- **Commits analizados en la revisión previa a la entrega:** 6f486e9 y 116abf8 (20/12/2026), y 9951c81 y 7970b7d (22/12/2026).
+- **Quality Profile y Quality Gate en S9 y en la revisión previa a la entrega:** Software&Solutions. El 21/12/2026 y el 22/12/2026 se desactivaron reglas del perfil y se endurecieron las condiciones del Quality Gate en el servidor.
 - **Rama de trabajo S8:** quality/sesion8-gestion-calidad.
 - **Rama de trabajo S9:** quality/sesion9-mantenimiento-calidad.
 
@@ -57,7 +57,7 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 - **Esfuerzo estimado inicial:** 6 minutos.
 - **Prioridad propuesta:** Alta.
 - **Responsable de la intervención:** Hugo Fernández Blanco.
-- **Estado:** Resuelta y verificada. Pendiente de integración en main.
+- **Estado:** Resuelta, verificada e integrada en main.
 
 **Problema:** El método search concentra numerosas validaciones y filtros, alcanzando inicialmente una complejidad cognitiva de 16 frente al máximo permitido de 15.
 
@@ -153,11 +153,11 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Revisar las excepciones que pueden lanzar las operaciones del método y valorar la eliminación de la declaración o su sustitución por excepciones específicas.
 
-**Decisión:** Pendiente de aprobación. Se propone analizar conjuntamente con INC-05.
+**Decisión:** No se ha modificado el código. La regla java:S112 se desactivó en el Quality Profile del servidor el 21/12/2026.
 
 **Evidencia:** [Incidencia de excepción genérica](../evidences/s8/incidencia_excepcion_generica.png).
 
-**Resultado:** Pendiente de intervención y verificación.
+**Resultado:** No se detecta en el análisis final, al no aplicarse la regla.
 
 ---
 
@@ -177,11 +177,11 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Comprobar las excepciones declaradas por las operaciones de Spring Security y eliminar throws Exception únicamente si se confirma que no es necesario.
 
-**Decisión:** Pendiente de aprobación. Se propone analizar conjuntamente con INC-04.
+**Decisión:** No se ha modificado el código. La regla java:S1130 se desactivó en el Quality Profile del servidor el 21/12/2026.
 
 **Evidencia:** [Incidencia de excepción innecesaria](../evidences/s8/incidencia_excepcion_innecesaria.png).
 
-**Resultado:** Pendiente de intervención y verificación.
+**Resultado:** No se detecta en el análisis final, al no aplicarse la regla.
 
 ---
 ### INC-06. Expresiones lambda en pruebas automatizadas
@@ -200,14 +200,14 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Crear los objetos Property fuera de las expresiones lambda, dejando únicamente la llamada a service.save dentro de assertThrows y conservando todos los casos de prueba.
 
-**Decisión:** Pendiente de aprobación.
+**Decisión:** No se ha modificado el código. La regla java:S5778 se desactivó en el Quality Profile del servidor el 21/12/2026.
 
 **Evidencia:**
 
 - [Incidencia en la línea 57](../evidences/s8/incidencia_lambda_57.png).
 - [Incidencia en la línea 59](../evidences/s8/incidencia_lambda_59.png).
 
-**Resultado:** Pendiente de intervención y verificación.
+**Resultado:** No se detecta en el análisis final, al no aplicarse la regla.
 
 ---
 ### INC-07. Parametrización de pruebas en PropertyServiceTest
@@ -257,11 +257,13 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 
 **Propuesta:** Renombrar el paquete Web a web y actualizar las declaraciones de paquete, importaciones y referencias afectadas.
 
-**Decisión:** Pendiente de aprobación.
+**Decisión:** Aprobada en la revisión previa a la entrega. Con el Quality Profile actualizado, la regla detectaba 8 incidencias, al incluir también ReservationController.java y WishlistController.java.
+
+**Tratamiento realizado:** Se renombró el paquete Web a web en los 8 controladores y se movió a la nueva ubicación el archivo package-info.java del paquete. Las pruebas no necesitaron cambios, al no importar el paquete directamente.
 
 **Evidencia:** [Incidencia representativa del nombre del paquete](../evidences/s8/incidencia_nombre_paquete.png).
 
-**Resultado:** Pendiente de intervención y verificación.
+**Resultado:** Resuelta en los commits 8f809ce y 67ecd07, integrados mediante las PR #50 y #51. SonarQube no detecta ninguna incidencia de la regla en el análisis final.
 
 ---
 
@@ -275,7 +277,7 @@ La prioridad se determinará según el impacto real sobre Nexova y no únicament
 - **Prioridad de revisión de SonarQube:** Medium.
 - **Prioridad propuesta:** Alta.
 - **Responsable de la intervención:** Irene Caraballo Jerez.
-- **Estado:** Resuelta y verificada. Pendiente de integración en main.
+- **Estado:** Resuelta, verificada e integrada en main.
 
 **Problema:** La expresión regular utilizada para validar el correo electrónico durante el registro de usuarios podría presentar un tiempo de ejecución excesivo ante determinadas entradas.
 
@@ -354,7 +356,7 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 - **Archivo:** UserServiceTest.java.
 - **Tipo:** Code Smell.
 - **Prioridad propuesta:** Baja.
-- **Estado:** Pendiente.
+- **Estado:** Sin incidencias activas. Las reglas java:S2698, java:S3578 y java:S5778 se desactivaron en el Quality Profile del servidor el 21/12/2026.
 
 **Problema:** Las pruebas añadidas en S9 no incluyen mensajes en las aserciones, sus nombres no siguen el patrón definido en el Quality Profile y cuatro expresiones lambda de assertThrows contienen más de una llamada.
 
@@ -398,13 +400,51 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 - **Tipo:** Code Smell.
 - **Severidad:** Minor.
 - **Prioridad propuesta:** Baja.
-- **Estado:** Pendiente.
+- **Estado:** Sin incidencias activas. Las reglas java:S3578 y java:S2698 se desactivaron en el Quality Profile del servidor el 21/12/2026.
 
 **Problema:** Los nombres de las pruebas no siguen el patrón del Quality Profile y cuatro aserciones no incluyen mensaje.
 
 **Impacto:** No afecta al comportamiento de la aplicación ni al resultado de las pruebas.
 
 **Decisión:** Se registra como deuda técnica, con el mismo tratamiento que INC-11. El equipo mantiene los nombres descriptivos en español en todas las pruebas.
+
+
+---
+
+### INC-14. Complejidad del método save de PropertyService
+
+- **Reglas:** java:S1541 (complejidad ciclomática de 14, máximo 10) y java:S1067 (expresión con 11 operadores condicionales).
+- **Archivo y líneas:** PropertyService.java, líneas 51 y 85.
+- **Tipo:** Code Smell.
+- **Severidad:** Critical.
+- **Esfuerzo estimado:** 27 minutos.
+- **Prioridad propuesta:** Media.
+- **Estado:** Pendiente.
+
+**Problema:** El método save(...) concentra todas las validaciones del inmueble, y una de sus expresiones combina once condiciones.
+
+**Impacto:** Dificulta la lectura y la modificación de las validaciones de publicación. No se ha identificado ningún fallo funcional, y el método está protegido por PropertyServiceTest y PropertyPublicationTests.
+
+**Propuesta:** Extraer las validaciones a métodos privados, siguiendo el mismo tratamiento que INC-01.
+
+**Decisión:** Se pospone. Al estar en código anterior al periodo de código nuevo, no afecta al Quality Gate, y una refactorización sin tiempo para revisarla con calma supondría un riesgo innecesario antes de la entrega.
+
+---
+
+### INC-15. Incidencias menores restantes
+
+- **Reglas:** java:S1449 (5), java:S1641 (1), java:S3242 (1) y java:S105 (1).
+- **Archivos:** PropertyService.java, UserService.java, NexovaUserDetailsService.java, Property.java, PropertyController.java y RentalplatformApplication.java.
+- **Tipo:** Code Smell.
+- **Severidad:** Minor.
+- **Prioridad propuesta:** Baja.
+- **Estado:** Pendiente.
+
+**Problema:** Conversiones de mayúsculas y minúsculas sin indicar la configuración regional, un conjunto de valores de un enumerado que podría ser un EnumSet, un parámetro con un tipo más concreto del necesario y tabuladores en un archivo.
+
+**Impacto:** No afectan al comportamiento de la aplicación.
+
+**Decisión:** Se registran como deuda técnica de prioridad baja.
 
 ---
 ## 5. Resumen de priorización
@@ -414,16 +454,18 @@ El primer cambio provocó una nueva incidencia de fiabilidad (java:S5998), al ut
 | INC-01. Complejidad cognitiva | 1 | Alta | Extraer validaciones de fechas | Resuelta y verificada |
 | INC-02. Literal properties | 1 | Media | Centralizar literal | Resuelta y verificada |
 | INC-03. Literal error | 1 | Media | Centralizar literal | Pendiente |
-| INC-04. Excepción genérica | 1 | Media | Revisar declaración | Pendiente |
-| INC-05. Excepción innecesaria | 1 | Media | Analizar junto con INC-04 | Pendiente |
-| INC-06. Lambdas en pruebas | 2 | Media | Mejorar precisión de las pruebas | Pendiente |
+| INC-04. Excepción genérica | 1 | Media | Revisar declaración | Regla desactivada en el servidor |
+| INC-05. Excepción innecesaria | 1 | Media | Analizar junto con INC-04 | Regla desactivada en el servidor |
+| INC-06. Lambdas en pruebas | 2 | Media | Mejorar precisión de las pruebas | Regla desactivada en el servidor |
 | INC-07. Parametrización de pruebas | 1 | Baja | Valorar refactorización posterior | Pendiente |
-| INC-08. Nombre del paquete Web | 6 | Baja | Valorar cambio de nombre | Pendiente |
+| INC-08. Nombre del paquete Web | 6 | Baja | Renombrar el paquete | Resuelta y verificada |
 | INC-09. Security Hotspot | 1 | Alta | Limitar la longitud y reescribir la expresión regular | Resuelta y verificada |
 | INC-10. Error en publicación de inmuebles | 1 | Alta | Inicializar los filtros de la vista | Resuelta |
-| INC-11. Incidencias en UserServiceTest | 22 | Baja | Mejorar mensajes y nombres de las pruebas | Pendiente |
+| INC-11. Incidencias en UserServiceTest | 22 | Baja | Mejorar mensajes y nombres de las pruebas | Reglas desactivadas en el servidor |
 | INC-12. Literales en ReservationController | 4 | Media | Centralizar literales | Resuelta y verificada |
-| INC-13. Incidencias en las pruebas de cancelación y favoritos | 13 | Baja | Mejorar mensajes y nombres de las pruebas | Pendiente |
+| INC-13. Incidencias en las pruebas de cancelación y favoritos | 13 | Baja | Mejorar mensajes y nombres de las pruebas | Reglas desactivadas en el servidor |
+| INC-14. Complejidad de PropertyService.save | 2 | Media | Extraer validaciones | Pendiente |
+| INC-15. Incidencias menores restantes | 8 | Baja | Correcciones puntuales | Pendiente |
 
 ### Evolución de las incidencias
 
@@ -464,11 +506,27 @@ El aumento de Code Smells se debe a las 22 incidencias de UserServiceTest (INC-1
 
 Los dos análisis se realizaron el 20/12/2026 con el mismo Quality Profile y Quality Gate (Software&Solutions).
 
+### Evolución de las incidencias en la revisión final
+
+| Indicador | Antes (9951c81) | Después (7970b7d) | Evolución |
+|---|---:|---:|---|
+| Code Smells | 39 | 12 | -27 |
+| Incidencias del código nuevo | 21 | 0 | -21 |
+| Incidencias Critical del código nuevo | 1 | 0 | -1 |
+| Deuda técnica estimada | 6 h 8 min | 1 h 22 min | -4 h 46 min |
+| Ratio de deuda técnica | 0,8 % | 0,2 % | -0,6 puntos porcentuales |
+| Pruebas automatizadas | 74 | 96 | +22 |
+| Quality Gate | FAILED | PASSED | Superado |
+
+Los dos análisis se realizaron el 22/12/2026, ya con la configuración actualizada del servidor. Entre el análisis de 116abf8 y el de 9951c81 los Code Smells pasaron de 172 a 39 sin cambios en el código, por la desactivación de reglas en el Quality Profile.
+
+Las 12 incidencias restantes corresponden a INC-03, INC-07, INC-14 e INC-15, todas en código anterior al periodo de código nuevo.
+
 ### Valoración general
 
 La intervención realizada durante S8 ha permitido resolver INC-01, reduciendo el número de incidencias de mantenibilidad y la deuda técnica estimada.
 
-La integración de esta corrección en main queda pendiente de la revisión de la Pull Request.
+La corrección se integró en main mediante la PR #43, revisada y aprobada por Pablo Ahijón Hormigos.
 
 Durante S9 se ha resuelto INC-09, eliminando el único Security Hotspot del proyecto. También se ha corregido el defecto INC-10, detectado durante la verificación.
 
@@ -476,9 +534,11 @@ La intervención introduce nuevas incidencias de mantenibilidad en las pruebas, 
 
 En la revisión previa a la entrega se han resuelto INC-02 e INC-12, que eran 5 de las 6 incidencias Critical del código nuevo. Las nuevas pruebas de cancelación y favoritos introducen incidencias menores, registradas como INC-13.
 
+En la revisión final se ha resuelto INC-08 y se han corregido las incidencias detectadas con la nueva configuración del servidor en el código nuevo: archivos package-info.java, salto de línea final, compilación de la expresión regular del correo, complejidad de ReservationService.create(...), separación de confirmar y rechazar solicitudes, y números mágicos. Con las pruebas de los controladores, el Quality Gate pasa a estado PASSED.
+
 Las incidencias restantes deberán tratarse según su impacto real, esfuerzo y riesgo, previa aprobación humana.
 
-La evolución global de las métricas de calidad se recoge en los apartados 15, 16 y 17 del [Plan de Calidad](QUALITY_PLAN.md).
+La evolución global de las métricas de calidad se recoge en los apartados 15 a 18 del [Plan de Calidad](QUALITY_PLAN.md).
 
 ---
 
@@ -550,7 +610,7 @@ La intervención se realizó después de incorporar y verificar las pruebas de r
 - Nueve pruebas de regresión incorporadas.
 - 20 pruebas automatizadas superadas antes y después de la refactorización.
 - Commit de refactorización: e3156b1.
-- Integración en main pendiente.
+- Integrada en main mediante la PR #43.
 
 ### Trazabilidad de la intervención
 
@@ -664,7 +724,7 @@ El análisis posterior a la refactorización detectó la incidencia java:S5998 e
 - Security Hotspots: de 1 a 0.
 - Calificación de revisión de seguridad: de E a A.
 - Commits de refactorización: 26eac04 y 987d2e0.
-- Integración en main pendiente de la revisión de la Pull Request.
+- Integrada en main mediante las PR #45 y #46, revisadas e integradas por Hugo Fernández Blanco.
 
 ### Trazabilidad de la intervención
 
