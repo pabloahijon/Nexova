@@ -987,6 +987,47 @@ La intervención se dividió en dos Pull Requests porque, tras integrar la PR #4
 
 ---
 
+## 15. Estado de la calidad y deuda técnica pendiente
+
+### 15.1. Resultado de las intervenciones del Hito 3
+
+| Intervención | Incidencia | Resultado |
+|---|---|---|
+| S8 | INC-01, complejidad cognitiva de PropertyService.search() | Resuelta. Se extrajo validateSearchDates() con 9 pruebas de regresión previas |
+| S9 | INC-09, expresión regular del correo (Security Hotspot) | Resuelta. Hotspots de 1 a 0 y revisión de seguridad de E a A, con 17 pruebas de regresión previas |
+
+Tras las dos intervenciones, en la revisión previa a la entrega se corrigieron las incidencias del código nuevo y se añadieron pruebas de los controladores. El estado final de SonarQube es el siguiente:
+
+| Indicador | Valor |
+|---|---:|
+| Quality Gate | PASSED |
+| Pruebas automatizadas | 96 |
+| Cobertura global | 72,9 % |
+| Cobertura del código nuevo | 81,1 % |
+| Bugs / Vulnerabilidades / Security Hotspots | 0 / 0 / 0 |
+| Calificaciones de seguridad, fiabilidad y mantenibilidad | A |
+| Code Smells | 12 |
+| Deuda técnica estimada | 1 h 22 min |
+
+El detalle se recoge en el apartado 18 del [Plan de Calidad](../quality/QUALITY_PLAN.md).
+
+### 15.2. Deuda técnica pendiente
+
+| Incidencia | Qué es | Severidad | Motivo para no tratarla |
+|---|---|---|---|
+| INC-14 | Complejidad de PropertyService.save() (java:S1541 y java:S1067) | Critical | Requiere una refactorización con pruebas previas, como INC-01. No se aborda sin tiempo suficiente para revisarla |
+| INC-03 | Literal "error" repetido en AvailabilityController.java | Critical | Mantenibilidad, sin impacto funcional |
+| INC-07 | Seis pruebas de PropertyServiceTest que podrían ser una parametrizada | Major | Afecta solo a la organización de las pruebas |
+| INC-15 | Ocho incidencias menores (configuración regional, EnumSet, tipo de parámetro y tabuladores) | Minor | Detalles de estilo sin impacto funcional |
+
+Todas están en código anterior al periodo de código nuevo, por lo que no afectan al Quality Gate.
+
+**Decisión:** se acepta esta deuda de forma consciente. Se prioriza entregar una versión estable y verificada frente a introducir cambios de última hora sin tiempo para revisarlos.
+
+**Prioridad futura:** tratar primero INC-14, siguiendo el mismo proceso del Hito 3: diagnóstico humano, análisis del agente, plan aprobado, pruebas previas y comparación en SonarQube.
+
+---
+
 ### Regla final
 
 > **La IA puede analizar y proponer una intervención de mantenimiento, e incluso implementarla tras aprobación, pero no puede decidir por sí sola qué problema merece ser corregido ni validar su propio resultado.**
