@@ -370,6 +370,7 @@ La IA colaboró en:
 - La detección del aviso de Maven sobre la versión del plugin de SonarQube (INC-17) y la propuesta de corrección.
 - La redacción de la issue de deuda técnica (#57), de la documentación de la auditoría y del borrador de la retrospectiva a partir de las respuestas del equipo.
 - La preparación del guion de la defensa.
+- La revisión final de las sesiones S5 a S9 contra el repositorio. Faltaban las skills Review change before integration (S5) y Software verification (S7) en AGENTS.md, y el modelo y las decisiones técnicas en docs. La IA redactó un borrador a partir del código y de la documentación existente, y el equipo lo revisó antes de integrarlo.
 
 ### Revisión y decisiones humanas
 
