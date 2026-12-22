@@ -47,7 +47,7 @@ public class ReservationService {
         return reservationRepository.findByPropertyOwnerEmailOrderByCreatedAtDesc(email);
     }
 
-    @Transactional
+        @Transactional
     public Reservation create(Long propertyId, String tenantEmail, LocalDate checkIn, LocalDate checkOut,
             Integer guests) {
         User tenant = userRepository.findByEmail(tenantEmail)
@@ -55,6 +55,20 @@ public class ReservationService {
         Property property = propertyRepository.findById(propertyId)
                 .orElseThrow(() -> new IllegalArgumentException("Alojamiento no encontrado."));
 
+        validateStayDates(checkIn, checkOut);
+        validateGuests(property, guests);
+        validateBookable(property, tenant);
+        validateAvailability(propertyId, checkIn, checkOut);
+
+        long nights = ChronoUnit.DAYS.between(checkIn, checkOut);
+        BigDecimal total = property.getPricePerNight().multiply(BigDecimal.valueOf(nights));
+        ReservationStatus status = property.isInstantBooking()
+                ? ReservationStatus.CONFIRMED : ReservationStatus.PENDING;
+
+        return reservationRepository.save(new Reservation(property, tenant, checkIn, checkOut, guests, total, status));
+    }
+
+    private void validateStayDates(LocalDate checkIn, LocalDate checkOut) {
         if (checkIn == null || checkOut == null) {
             throw new IllegalArgumentException("Indica la fecha de entrada y la de salida.");
         }
@@ -64,6 +78,9 @@ public class ReservationService {
         if (!checkOut.isAfter(checkIn)) {
             throw new IllegalArgumentException("La fecha de salida debe ser posterior a la de entrada.");
         }
+    }
+
+    private void validateGuests(Property property, Integer guests) {
         if (guests == null || guests < 1) {
             throw new IllegalArgumentException("Indica el número de huéspedes.");
         }
@@ -71,12 +88,18 @@ public class ReservationService {
             throw new IllegalArgumentException(
                     "El alojamiento admite como máximo " + property.getMaxGuests() + " huéspedes.");
         }
+    }
+
+    private void validateBookable(Property property, User tenant) {
         if (property.getPricePerNight() == null) {
             throw new IllegalArgumentException("Este alojamiento todavía no se puede reservar.");
         }
         if (property.getOwner() != null && property.getOwner().getId().equals(tenant.getId())) {
             throw new IllegalArgumentException("No puedes reservar tu propio alojamiento.");
         }
+    }
+
+    private void validateAvailability(Long propertyId, LocalDate checkIn, LocalDate checkOut) {
         if (availabilityRepository.existsByPropertyIdAndStartDateLessThanAndEndDateGreaterThanEqual(
                 propertyId, checkOut, checkIn)) {
             throw new IllegalArgumentException("El propietario no ofrece el alojamiento en esas fechas.");
@@ -85,13 +108,6 @@ public class ReservationService {
                 propertyId, BLOCKING_STATUSES, checkOut, checkIn)) {
             throw new IllegalArgumentException("El alojamiento no está disponible en esas fechas.");
         }
-
-        long nights = ChronoUnit.DAYS.between(checkIn, checkOut);
-        BigDecimal total = property.getPricePerNight().multiply(BigDecimal.valueOf(nights));
-        ReservationStatus status = property.isInstantBooking()
-                ? ReservationStatus.CONFIRMED : ReservationStatus.PENDING;
-
-        return reservationRepository.save(new Reservation(property, tenant, checkIn, checkOut, guests, total, status));
     }
 
     /** El propietario confirma o rechaza una solicitud pendiente de uno de sus alojamientos. */
