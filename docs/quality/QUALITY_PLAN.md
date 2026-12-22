@@ -13,8 +13,8 @@ El Plan de Calidad se actualizará conforme evolucione el proyecto y se evaluar�
 ## 1. Identificación
 
 - **Equipo / empresa:** Nexova (Grupo 05).
-- **Fecha:** 20/12/2026.
-- **Versión del documento:** 0.7
+- **Fecha:** 22/12/2026.
+- **Versión del documento:** 0.8
 - **Responsable de mantener el plan:** Pendiente de confirmar por el equipo.
 - **Sprint actual del equipo:** Sprint 5 - Gestión de Reservas y Pagos.
 
@@ -165,9 +165,13 @@ Los análisis de SonarQube realizados durante S8 y S9 han permitido identificar 
 | Security Hotspot | Seguridad | Evaluar el riesgo real asociado | Irene Caraballo Jerez | Resuelto en S9 (INC-09) |
 | Integración de las mejoras de S8 | Configuración | Revisar e integrar la Pull Request | Equipo | Realizado (PR #43) |
 | Cambio del Quality Profile y del Quality Gate | Configuración | Comparar solo análisis realizados con la misma configuración | Equipo | Documentado (apartado 16.2) |
-| Incidencias en las pruebas añadidas en S9 | Mantenibilidad | Mejorar mensajes y nombres de las pruebas (INC-11) | Por asignar | Pendiente |
+| Incidencias en las pruebas añadidas en S9 | Mantenibilidad | Mejorar mensajes y nombres de las pruebas (INC-11) | Por asignar | Reglas desactivadas en el servidor |
 | Cobertura global inferior al 60 % | Pruebas | Añadir pruebas de reservas, disponibilidad, cancelación y favoritos | Ronald Denis Pilataxi Lema e Irene Caraballo Jerez | Realizado (64,9 %) |
 | Incidencias Critical del código nuevo | Mantenibilidad | Sustituir literales duplicados por constantes (INC-02 e INC-12) | Irene Caraballo Jerez | Realizado |
+| Nuevo cambio del Quality Profile y del Quality Gate (21 y 22/12/2026) | Configuración | Repetir el análisis con la nueva configuración y documentar el cambio | Equipo | Documentado (apartado 18.1) |
+| Incidencias del código nuevo con la nueva configuración | Mantenibilidad | Corregir las 21 incidencias del código nuevo (apartado 18.2) | Anaís Chiquito Patiño y Ronald Denis Pilataxi Lema | Realizado |
+| Cobertura del código nuevo inferior al 75 % | Pruebas | Añadir pruebas de los controladores de reservas y lista de deseos | Anaís Chiquito Patiño | Realizado (81,1 %) |
+| Complejidad de PropertyService.save (INC-14) | Mantenibilidad | Extraer las validaciones a métodos privados | Por asignar | Pendiente |
 
 El diagnóstico, impacto, prioridad, tratamiento y estado individual de las incidencias se mantienen en el [Registro de incidencias de calidad](QUALITY_ISSUES.md).
 
@@ -254,10 +258,13 @@ A partir de los resultados obtenidos durante las sesiones de pruebas, verificaci
 | Comparar los resultados de calidad antes y después de INC-09 | Irene Caraballo Jerez | S9 | Realizado |
 | Corregir el defecto de publicación de inmuebles (INC-10) | Pablo Ahijón Hormigos | S9 | Realizado (PR #44) |
 | Integrar la intervención de S9 mediante Pull Request | Equipo | S9 | Parte 1 realizada (PR #45). Parte 2 pendiente |
-| Tratar las incidencias de las pruebas de S9 (INC-11) | Por asignar | Por planificar | Pendiente |
+| Tratar las incidencias de las pruebas de S9 (INC-11) | Por asignar | Por planificar | Reglas desactivadas en el servidor |
 | Alcanzar una cobertura global mínima del 60 % | Ronald Denis Pilataxi Lema e Irene Caraballo Jerez | Antes de la entrega | Realizado |
 | Reducir las incidencias Critical del código nuevo (INC-02 e INC-12) | Irene Caraballo Jerez | Antes de la entrega | Realizado |
-| Tratar las incidencias de las pruebas de cancelación y favoritos (INC-13) | Por asignar | Por planificar | Pendiente |
+| Tratar las incidencias de las pruebas de cancelación y favoritos (INC-13) | Por asignar | Por planificar | Reglas desactivadas en el servidor |
+| Corregir las incidencias del código nuevo detectadas el 22/12/2026 | Anaís Chiquito Patiño y Ronald Denis Pilataxi Lema | Antes de la entrega | Realizado |
+| Superar el Quality Gate | Equipo | Antes de la entrega | Realizado |
+| Tratar INC-03, INC-07, INC-14 e INC-15 | Por asignar | Por planificar | Pendiente |
 
 El desarrollo detallado de las intervenciones sobre INC-01 e INC-09 se recoge en la [ficha AI-03](../ai/AI-03-hito-mantenimiento-calidad.md).
 
@@ -821,5 +828,77 @@ Se acepta el estado actual como deuda técnica documentada. No se realizarán ca
 - [Verificación tras añadir las pruebas de cancelación y favoritos](../evidences/s9/verify_cobertura_cancelacion_favoritos.png).
 - [Verificación tras sustituir los literales duplicados](../evidences/s9/verify_textos_repetidos.png).
 - [SonarQube tras la revisión previa a la entrega](../evidences/s9/sonar_revision_final.png).
+
+El detalle de las pruebas se recoge en el [Plan de pruebas](../testing/TEST_PLAN.md) y el de las incidencias en el [Registro de incidencias](QUALITY_ISSUES.md).
+
+---
+
+## 18. Revisión final de calidad: Quality Gate superado
+
+### 18.1. Cambio de configuración del servidor
+
+El 21/12/2026 y el 22/12/2026 se modificaron en el servidor el Quality Profile y el Quality Gate Software&Solutions. Estos cambios no los realizó el equipo.
+
+- **Quality Profile:** se desactivaron reglas y el número de reglas activas pasó de 619 a 604. Entre ellas, java:S2698, java:S3578, java:S5778, java:S112 y java:S1130.
+- **Quality Gate:** las condiciones de incidencias nuevas y de incidencias Critical nuevas pasaron a exigir un valor de 0.
+
+Por este efecto, el análisis de 9951c81 registró 39 Code Smells, frente a los 172 del análisis de 116abf8, sin cambios en el código. Los resultados de este apartado se comparan solo entre análisis realizados con la nueva configuración.
+
+### 18.2. Acciones realizadas
+
+| Acción | Incidencias | Responsable | Integración |
+|---|---|---|---|
+| Añadir package-info.java a los paquetes | java:S1228 (6) | Anaís Chiquito Patiño | PR #49 |
+| Renombrar el paquete Web a web (INC-08) | java:S120 (8) | Ronald Denis Pilataxi Lema | PR #50 y #51 |
+| Sustituir números mágicos por constantes en CancellationPolicy | java:S109 (7) | Ronald Denis Pilataxi Lema | PR #50 |
+| Añadir el salto de línea final a los archivos | java:S113 (1) | Anaís Chiquito Patiño | PR #50 |
+| Compilar una sola vez la expresión regular del correo | java:S4248 (1) | Anaís Chiquito Patiño | PR #50 |
+| Extraer las validaciones de ReservationService.create(...) | java:S1541 (1) | Anaís Chiquito Patiño | PR #50 |
+| Separar confirmar y rechazar solicitudes de reserva | java:S2301 (1) | Anaís Chiquito Patiño | PR #50 |
+| Sustituir números mágicos del reembolso por constantes | java:S109 (2) | Anaís Chiquito Patiño | PR #50 |
+| Añadir pruebas de ReservationController y WishlistController | Cobertura del código nuevo | Anaís Chiquito Patiño | PR #52 |
+
+No se modificó el Quality Profile ni el Quality Gate, y no se excluyó ninguna clase del análisis.
+
+### 18.3. Comparación de métricas
+
+| Métrica | Antes (9951c81) | Después (7970b7d) | Evolución |
+|---|---:|---:|---|
+| Pruebas automatizadas | 74 | 96 | +22 |
+| Cobertura global | 64,9 % | 72,9 % | +8,0 puntos porcentuales |
+| Cobertura de líneas | 67,7 % | 76,8 % | +9,1 puntos porcentuales |
+| Cobertura de condiciones | 58,3 % | 63,3 % | +5,0 puntos porcentuales |
+| Bugs | 0 | 0 | Sin cambios |
+| Vulnerabilidades | 0 | 0 | Sin cambios |
+| Security Hotspots | 0 | 0 | Sin cambios |
+| Code Smells | 39 | 12 | -27 |
+| Deuda técnica | 6 h 8 min | 1 h 22 min | -4 h 46 min |
+| Ratio de deuda técnica | 0,8 % | 0,2 % | -0,6 puntos porcentuales |
+| Duplicación | 0,0 % | 0,0 % | Sin cambios |
+
+El análisis de 7970b7d corresponde a la rama test/cobertura-controladores. Su código coincide con el de main tras integrar la PR #52 (3d77e8b).
+
+### 18.4. Estado del Quality Gate
+
+| Condición | Umbral | Antes (9951c81) | Después (7970b7d) | Estado actual |
+|---|---|---:|---:|---|
+| Cobertura del código nuevo | >= 75 % | 63,8 % | 81,1 % | Cumplida |
+| Nuevas incidencias de severidad Blocker | 0 | 0 | 0 | Cumplida |
+| Nuevas incidencias de severidad Critical | 0 | 1 | 0 | Cumplida |
+| Nuevas incidencias | 0 | 21 | 0 | Cumplida |
+| Calificación de mantenibilidad del código nuevo | A | A | A | Cumplida |
+| Duplicación del código nuevo | <= 3 % | 0,0 % | 0,0 % | Cumplida |
+
+El Quality Gate pasa de FAILED a **PASSED**, con todas sus condiciones cumplidas.
+
+### 18.5. Interpretación y decisión
+
+La mejora corresponde a cambios reales en el código y a nuevas pruebas, y no a modificaciones de la configuración realizadas por el equipo. Las refactorizaciones se protegieron con las pruebas existentes y con las 22 pruebas nuevas de los controladores, y todas se superan.
+
+Las 12 incidencias restantes son Code Smells en código anterior al periodo de código nuevo (INC-03, INC-07, INC-14 e INC-15). No afectan al Quality Gate y se mantienen registradas como deuda técnica.
+
+### 18.6. Evidencias
+
+- [SonarQube con el Quality Gate superado](../evidences/s9/sonar_quality_gate_passed.png).
 
 El detalle de las pruebas se recoge en el [Plan de pruebas](../testing/TEST_PLAN.md) y el de las incidencias en el [Registro de incidencias](QUALITY_ISSUES.md).
