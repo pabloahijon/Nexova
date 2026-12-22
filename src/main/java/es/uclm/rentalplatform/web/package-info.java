@@ -1,5 +1,5 @@
 /**
  * Controladores web que atienden las peticiones HTTP.
  */
-package es.uclm.rentalplatform.Web;
+package es.uclm.rentalplatform.web;
 
