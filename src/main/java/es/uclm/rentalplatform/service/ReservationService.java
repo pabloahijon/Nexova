@@ -30,6 +30,8 @@ public class ReservationService {
     private final PropertyRepository propertyRepository;
     private final UserRepository userRepository;
     private final AvailabilityPeriodRepository availabilityRepository;
+    private static final BigDecimal ONE_HUNDRED = BigDecimal.valueOf(100);
+    private static final int REFUND_SCALE = 2;
 
     public ReservationService(ReservationRepository reservationRepository, PropertyRepository propertyRepository,
             UserRepository userRepository, AvailabilityPeriodRepository availabilityRepository) {
@@ -155,7 +157,7 @@ public class ReservationService {
             long daysBefore = ChronoUnit.DAYS.between(today, reservation.getCheckIn());
             refund = reservation.getTotalPrice()
                     .multiply(BigDecimal.valueOf(policy.refundPercentage(daysBefore)))
-                    .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+                    .divide(ONE_HUNDRED, REFUND_SCALE, RoundingMode.HALF_UP);
         }
         reservation.setRefundAmount(refund);
         reservation.setStatus(ReservationStatus.CANCELLED);
