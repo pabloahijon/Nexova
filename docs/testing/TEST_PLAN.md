@@ -13,7 +13,7 @@
 
 - **Equipo / empresa:** Nexova (Grupo 05).
 - **Repositorio:** https://github.com/pabloahijon/Nexova
-- **Versión del documento:** 0.4.
+- **Versión del documento:** 1.0.
 - **Responsable de mantener el plan:** Equipo Nexova.
 - **Sprint / iteración actual:** Sprints 1 a 5 completados.
 - **Última actualización:** 22/12/2026.
@@ -421,9 +421,9 @@ En Linux:
 ### Última ejecución
 
 - **Fecha:** 22/12/2026.
-- **Sesión:** Revisión previa a la entrega.
-- **Rama:** fix/separar-publicar-buscar, integrada en main mediante la PR #55.
-- **Commit:** 74e39e2.
+- **Sesión:** S10, auditoría final en un clon limpio del repositorio.
+- **Rama:** main.
+- **Commit:** 86315d8.
 - **Pruebas ejecutadas:** 96.
 - **Pruebas superadas:** 96.
 - **Fallos:** 0.
@@ -431,7 +431,7 @@ En Linux:
 - **Pruebas omitidas:** 0.
 - **Resultado:** BUILD SUCCESS.
 - **Informe XML:** target/site/jacoco/jacoco.xml.
-- **Incidencias:** Ninguna durante la ejecución de las pruebas.
+- **Incidencias:** Ninguna durante la ejecución de las pruebas. Maven avisó de que faltaba la versión del plugin de SonarQube en el pom.xml (INC-17), que se corrige en la rama release/auditoria-cierre y se vuelve a verificar con las 96 pruebas superadas.
 
 ### Evidencia
 
@@ -442,6 +442,9 @@ En Linux:
 - [Verificación tras añadir las pruebas de reservas y disponibilidad](../evidences/s9/Verify_pruebas_testn.png).
 - [Verificación tras añadir las pruebas de cancelación y favoritos](../evidences/s9/verify_cobertura_cancelacion_favoritos.png).
 - [SonarQube tras añadir las pruebas de los controladores](../evidences/s9/sonar_quality_gate_passed.png).
+- [Auditoría final: ejecución de las 96 pruebas en un clon limpio (S10)](../evidences/s10/auditoria_verify.png).
+- [Auditoría final: SonarQube con el Quality Gate superado (S10)](../evidences/s10/auditoria_sonar_dashboard.png).
+- [Verificación tras corregir INC-17 (S10)](../evidences/s10/verify_inc17.txt).
 
 ---
 
@@ -658,6 +661,7 @@ Se mantendrán las pruebas incorporadas. Las incidencias de mantenibilidad detec
 | Verificar main después de integrar los cambios de S9 | Garantizar la estabilidad de la versión final | Alta | Equipo Nexova | Realizado |
 | Ampliar las pruebas de los controladores de reservas y lista de deseos | Superar el 75 % de cobertura del código nuevo | Alta | Anaís Chiquito Patiño | Realizado (PR #52) |
 | Verificar la separación de publicar y buscar (INC-16) | Comprobar que el cambio de las plantillas no altera la publicación | Alta | Anaís Chiquito Patiño | Realizado (PR #55) |
+| Repetir la verificación en un entorno limpio | Comprobar que el proyecto funciona fuera de los ordenadores de los integrantes | Alta | Pablo Ahijón Hormigos | Realizado en la auditoría final (S10) |
 
 El plan debe actualizarse cuando:
 
@@ -686,7 +690,8 @@ El plan debe actualizarse cuando:
 - **Cobertura del código nuevo:** 81,1 %, por encima del 75 % exigido por el Quality Gate.
 - **Resultado de la última verificación:** BUILD SUCCESS, sin fallos, errores ni pruebas omitidas.
 - **Carencias actuales:** Cobertura baja en AvailabilityController, UserController y NexovaUserDetailsService, y ausencia de pruebas de integración de la disponibilidad con persistencia real.
-- **Próxima prioridad de pruebas:** Repetir la verificación en un entorno limpio durante la auditoría final.
+- **Verificación en entorno limpio:** Realizada en la auditoría final (S10) sobre un clon nuevo de main, con las 96 pruebas superadas.
+- **Próxima prioridad de pruebas:** Pruebas de integración de la disponibilidad y de los controladores con menos cobertura.
 - **Estado general:** Completado para la entrega. Las 96 pruebas se superan y la deuda de pruebas restante está identificada en el apartado 11.
 
 La evolución de las métricas de calidad se documenta en el [Plan de Calidad](../quality/QUALITY_PLAN.md).
