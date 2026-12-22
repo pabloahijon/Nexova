@@ -21,7 +21,6 @@ Ronald Denis Pilataxi Lema.
 - **Issue / requisito relacionado:**  HU-04 — Publicar un inmueble (#4).
 - **Criterio o comportamiento protegido:**  La aplicación debe rechazar la publicación de inmuebles cuyo título esté formado únicamente por espacios, evitando que se almacenen datos inválidos en la base de datos.
 - **Responsable principal del Hito 2:** El equipo de nexova. 
-- **Participantes y contribución de cada uno:**  
 - **Participantes y contribución de cada uno:**
   - Pablo Ahijón Hormigos:Revisión de los cambios realizados, control de versiones e integración de las pruebas en el repositorio.
   - Irene Caraballo Jerez: Diseño, implementación y verificación de las pruebas automatizadas mediante JUnit y Mockito.
@@ -135,13 +134,13 @@ Las propuestas deberán ser revisadas por el equipo antes de su integración y v
 - **¿La prueba falló?:** Sí   
 - **Qué demuestra ese fallo:**  Que la prueba detecta una discrepancia entre el resultado esperado y el comportamiento obtenido durante la ejecución.
 - **Corrección realizada:**  Restauración del dato de entrada original, utilizando un título formado únicamente por espacios.
-- **Resultado tras corregir:**   Ejecución satisfactoria según las evidencias de verificación disponibles. Pendiente de confirmar nuevamente en la versión actual del proyecto.
+- **Resultado tras corregir:**   Ejecución satisfactoria según las evidencias de verificación disponibles. La prueba sigue superándose en la versión actual del proyecto, dentro de las 96 pruebas automatizadas (22/12/2026).
 
 ### Evidencia mínima obligatoria
 
 - **Prueba propuesta por IA:**   rechazarTituloConEspacios() de la clase PropertyServiceTest.java.
 - **Carencia detectada:**  La comprobación de la excepción no garantiza por sí sola que el inmueble inválido no haya sido almacenado.
-- **Cambio realizado:**  Incorporación de una comprobación mediante Mockito para verificar que no se invoca el método de guardado del repositorio, pendiente de confirmar como mejora humana sobre la propuesta original.
+- **Cambio realizado:**  Incorporación de una comprobación mediante Mockito para verificar que no se invoca el método de guardado del repositorio, como mejora del equipo sobre la propuesta original (apartado 4).
 - **Motivo:**  Garantizar el rechazo de los datos inválidos y evitar su almacenamiento.
 - **Defecto que ahora puede detectar:** Una validación incorrecta del título o un intento indebido de guardar un inmueble inválido. 
 - **Resultado de ejecución:**  Se ha comprobado el fallo de la prueba al modificar su entrada. Queda pendiente verificar su capacidad para detectar un defecto introducido directamente en el código de producción.
@@ -167,7 +166,7 @@ Las propuestas deberán ser revisadas por el equipo antes de su integración y v
 - **Zona de cobertura revisada:**  Se analizó principalmente la clase PropertyService, responsable de la validación y almacenamiento de los inmuebles. El informe JaCoCo muestra una cobertura global de instrucciones del 76 % y una cobertura de ramas del 100 %. En PropertyService se obtuvo una cobertura de instrucciones del 87,5 % y una cobertura de ramas del 100 %.
 - **Carencia o riesgo detectado, si existe:**  Una cobertura elevada no garantiza que las pruebas sean capaces de detectar todos los defectos relevantes. Además, se identificaron zonas de los controladores web con una cobertura inferior a la de la capa de servicio.
 - **Decisión tomada:** Mantener y justificar  
-- **Actualización realizada en `docs/testing/TEST_PLAN.md`:**  Se han incorporado los resultados de ejecución de Maven y Surefire en el apartado 10.1 y los resultados de cobertura de JaCoCo en el apartado 10.2. Queda pendiente registrar la decisión adoptada en el apartado 10.3.
+- **Actualización realizada en `docs/testing/TEST_PLAN.md`:**  Se han incorporado los resultados de ejecución de Maven y Surefire en el apartado 10.1 y los resultados de cobertura de JaCoCo en el apartado 10.2. La decisión adoptada se registra en el apartado 10.3.
 - **Evidencia enlazada:**  Informe de cobertura JaCoCo.
 
 ### Decisiones tomadas a partir de la ejecución y cobertura

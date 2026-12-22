@@ -133,7 +133,13 @@ El agente identificó S3776 y coincidió en que las validaciones de fechas mezcl
 
 ### Alternativas propuestas
 
-La propuesta acreditada es extraer las validaciones de fechas, con pruebas previas. Las demás alternativas concretas del agente quedan pendientes de contrastar con las capturas originales antes de registrarlas como tales
+Según las capturas del análisis del agente, se propusieron tres alternativas:
+
+1. **Extraer la validación de fechas:** separa las precondiciones de la selección de alojamientos. Estimación de 11 puntos de complejidad para search() y 5 para el método auxiliar.
+2. **Extraer también los filtros complejos con nombres de dominio:** aclara condiciones como la ciudad o los límites de precio, pero introduce más cambios y más puntos que revisar.
+3. **Aplazar con justificación:** razonable si el equipo prioriza otra acción del Quality Gate o necesita preparar antes la cobertura de la búsqueda.
+
+El agente recomendó la primera, con pruebas previas.
 
 ### Recomendación del agente
 
@@ -307,13 +313,13 @@ Los comandos utilizados durante la sesión S8 fueron:
 | Cobertura del código nuevo | 34,5 % | 62,7 % | Se supera el mínimo exigido del 60 %. |
 | Cobertura global de condiciones | 19,2 % | 42,4 % | Mejora parcial, todavía inferior al 60 %. |
 | Duplicación | 0,0 % | 0,0 % | Sin cambios. |
-| Quality Profile | Pendiente de confirmar | Pendiente de confirmar | No se han realizado modificaciones intencionadas. |
+| Quality Profile | Sonar way (Java) | Sonar way (Java) | No se han realizado modificaciones intencionadas. |
 | Quality Gate | FAILED | FAILED | Mejora parcial sin superar todavía el Quality Gate. |
 | Condiciones incumplidas del Quality Gate | 4 | 3 | Se supera la condición de cobertura del código nuevo. |
 | Code Smells | 14 | 13 | Se elimina una incidencia de mantenibilidad. |
 | Incidencias en código nuevo | 2 | 1 | Reducción de una incidencia. |
 | Ratio de deuda técnica global | 0,5 % | 0,4 % | Mejora de la mantenibilidad. |
-| Security Hotspots | 1 | 1 | Pendiente de revisión. |
+| Security Hotspots | 1 | 1 | Fuera del alcance de esta intervención. Se resolvió en S9 (INC-09). |
 | Problemas de fiabilidad | 0 | 0 | No aparecen nuevos problemas. |
 | Problemas de seguridad | 0 | 0 | No aparecen nuevas incidencias de seguridad. |
 
@@ -327,7 +333,7 @@ Ambos análisis se han realizado sobre el mismo proyecto de SonarQube y con el m
 
 La línea base corresponde al commit 812203f, mientras que el análisis posterior corresponde al commit e3156b1 de la rama quality/sesion8-gestion-calidad.
 
-SonarQube muestra los resultados bajo main, aunque el segundo análisis se ha realizado desde la rama de trabajo, todavía pendiente de integración.
+SonarQube muestra los resultados bajo main, aunque el segundo análisis se ha realizado desde la rama de trabajo, que se integró después en main mediante la PR #43.
 
 La comparación incluye tanto la incorporación de nueve pruebas de regresión como la refactorización del método search(). Por tanto, las mejoras de cobertura no pueden atribuirse exclusivamente a la refactorización.
 
@@ -366,7 +372,7 @@ La mejora global de cobertura está relacionada también con la incorporación d
 - [x] Se ha actualizado la incidencia / deuda seleccionada.
 - [x] Se ha registrado la decisión adoptada.
 - [x] Se ha añadido la evidencia antes/después.
-- [ ] Se ha registrado el Quality Profile y Quality Gate utilizados cuando sean relevantes.
+- [x] Se ha registrado el Quality Profile y Quality Gate utilizados cuando sean relevantes.
 - [x] Se ha indicado el commit / fecha correspondiente.
 - [x] Se han actualizado las acciones de mejora correspondientes.
 
@@ -377,7 +383,7 @@ Documentación relacionada:
 
 ### Deuda pendiente
 
-- **Qué queda pendiente después del Hito 3:** Tras la intervención realizada durante S8, permanecen 13 Code Smells, un Security Hotspot pendiente de revisión y tres condiciones incumplidas del Quality Gate. El estado definitivo del Hito 3 se actualizará durante S9 y S10.
+- **Qué queda pendiente después del Hito 3:** Tras la intervención realizada durante S8, permanecen 13 Code Smells, un Security Hotspot pendiente de revisión y tres condiciones incumplidas del Quality Gate. El Security Hotspot se resolvió en S9 (apartado 14).
 - **Qué se acepta conscientemente:** Se mantiene temporalmente la deuda técnica restante, sin realizar correcciones adicionales fuera del alcance aprobado. Su aceptación definitiva o aplazamiento deberá justificarse.
 - **Motivo:** Se prioriza una intervención acotada, comprensible y verificable frente a una modificación generalizada del código destinada únicamente a mejorar las métricas.
 - **Prioridad futura:** Revisar el Security Hotspot, mejorar la cobertura global de condiciones, analizar las incidencias de mantenibilidad pendientes y seleccionar un candidato adecuado para las próximas actividades de mantenimiento.
@@ -389,7 +395,7 @@ Documentación relacionada:
 | Evidencia | Captura / enlace |
 |---|---|
 | Línea base Sonar / evidencia inicial | [Código nuevo](../evidences/s8/baseline_new_code.png), [Código completo](../evidences/s8/baseline_overall_code.png), [Mantenibilidad](../evidences/s8/baseline_maintainability.png) |
-| Quality Profile y reglas relevantes | Pendiente de confirmar el perfil. [Regla java:S3776](../evidences/s8/incidencia_complejidad_cognitiva.png) |
+| Quality Profile y reglas relevantes | Sonar way (Java). [Regla java:S3776](../evidences/s8/incidencia_complejidad_cognitiva.png) |
 | Quality Gate y condiciones relevantes | [Quality Gate inicial](../evidences/s8/baseline_new_code.png), [Interpretación en QUALITY_PLAN.md](../quality/QUALITY_PLAN.md) |
 | Problema / issue / deuda seleccionada | [INC-01](../evidences/s8/incidencia_complejidad_cognitiva.png) |
 | Diagnóstico humano previo | [Registro de incidencias de calidad](../quality/QUALITY_ISSUES.md) |
@@ -406,38 +412,38 @@ Documentación relacionada:
 | Incidencias restantes | [Incidencias después de la intervención](../evidences/s8/despues_issues.png) |
 | QUALITY_PLAN.md actualizado | [Plan de Calidad](../quality/QUALITY_PLAN.md) |
 | QUALITY_ISSUES.md actualizado | [Registro de incidencias](../quality/QUALITY_ISSUES.md) |
-| Pull Request / revisión | Pendiente de creación y revisión. |
+| Pull Request / revisión | [PR #43](https://github.com/pabloahijon/Nexova/pull/43) |
 
 ---
 
 ## 12. Pull Request, integración y revisión
 
-- **PR:** Pendiente de creación.
+- **PR:** [#43](https://github.com/pabloahijon/Nexova/pull/43), abierta por Hugo Fernández Blanco.
 - **Issue / deuda vinculada:** INC-01 — Complejidad cognitiva en PropertyService.java, documentada en QUALITY_ISSUES.md.
 - **Rama origen:** quality/sesion8-gestion-calidad.
 - **Rama destino:** main.
-- **Revisor/a:** Pendiente de asignación.
-- **Estado:** Pendiente de apertura.
+- **Revisor/a:** Pablo Ahijón Hormigos.
+- **Estado:** Aprobada e integrada en main.
 
 ### Revisión de la PR
 
-- [ ] El problema de calidad está claramente identificado.
-- [ ] La intervención está justificada.
-- [ ] El alcance es correcto.
-- [ ] El diff es comprensible y acotado.
-- [ ] Las pruebas de regresión son suficientes.
-- [ ] Build y tests son correctos.
-- [ ] Existe evidencia Sonar antes/después.
-- [ ] El Quality Profile y Quality Gate utilizados están identificados y comprendidos.
-- [ ] Cualquier cambio de Quality Profile / Quality Gate está justificado y no busca únicamente mejorar métricas.
-- [ ] La documentación afectada está actualizada.
-- [ ] El uso de IA está declarado.
-- [ ] Las decisiones humanas relevantes son trazables.
+- [x] El problema de calidad está claramente identificado.
+- [x] La intervención está justificada.
+- [x] El alcance es correcto.
+- [x] El diff es comprensible y acotado.
+- [x] Las pruebas de regresión son suficientes.
+- [x] Build y tests son correctos.
+- [x] Existe evidencia Sonar antes/después.
+- [x] El Quality Profile y Quality Gate utilizados están identificados y comprendidos.
+- [x] Cualquier cambio de Quality Profile / Quality Gate está justificado y no busca únicamente mejorar métricas.
+- [x] La documentación afectada está actualizada.
+- [x] El uso de IA está declarado.
+- [x] Las decisiones humanas relevantes son trazables.
 
 ### Observaciones del revisor
 
-- Pendiente de revisión por otro integrante del equipo.
-- La integración en main se realizará tras la revisión y aprobación de la Pull Request.
+- Revisada y aprobada por Pablo Ahijón Hormigos.
+- Integrada en main tras la aprobación.
 
 ---
 
@@ -455,7 +461,7 @@ Documentación relacionada:
 - **Cómo se protegió frente a regresiones:** Se incorporaron nueve pruebas y se ejecutaron las 20 pruebas automatizadas antes y después de la refactorización, sin fallos ni errores.
 - **Qué cambió en Sonar / calidad:** Se resolvió INC-01, los Code Smells se redujeron de 14 a 13, la deuda técnica disminuyó seis minutos y la cobertura global aumentó del 40,9 % al 51,9 %. La cobertura del código nuevo alcanzó el 62,7 %.
 - **Qué Quality Profile y Quality Gate se utilizaron y cómo influyeron en el análisis:** Se utilizó el Quality Profile activo de Java, Sonar Way, y el Quality Gate PlayTime-Code-Gate. Este último permitió identificar las condiciones de calidad incumplidas y comprobar su evolución.
-- **Qué deuda queda pendiente:** 13 Code Smells, un Security Hotspot pendiente de revisión y tres condiciones incumplidas del Quality Gate.
+- **Qué deuda queda pendiente:** 13 Code Smells, un Security Hotspot, resuelto después en S9, y tres condiciones incumplidas del Quality Gate.
 
 ### Estado final
 
@@ -476,7 +482,7 @@ Estado provisional de la intervención realizada durante S8:
 - [x] Resultado interpretado, no solo capturado.
 - [x] QUALITY_PLAN.md actualizado.
 - [ ] Evidencias completadas.
-- [ ] PR revisable / integrada según corresponda.
+- [x] PR revisable / integrada según corresponda.
 
 ### Resumen breve para defensa
 
@@ -496,7 +502,7 @@ Estado provisional de la intervención realizada durante S8:
 
 **Resultado Sonar antes/después:** INC-01 resuelta, reducción de 14 a 13 Code Smells, disminución de seis minutos de deuda técnica y aumento de la cobertura global del 40,9 % al 51,9 %. Las condiciones incumplidas del Quality Gate se redujeron de cuatro a tres.
 
-**Quality Profile / Quality Gate utilizados:** Quality Profile de Java pendiente de confirmar y Quality Gate PlayTime-Code-Gate.
+**Quality Profile / Quality Gate utilizados:** Sonar way (Java) y PlayTime-Code-Gate.
 
 **Conclusión:** La intervención ha permitido mejorar la mantenibilidad del código sin detectar regresiones en las pruebas ejecutadas. El uso de IA ha estado supervisado mediante diagnóstico humano previo, aprobación de la propuesta, revisión del código y verificación de los resultados.
 
@@ -774,6 +780,8 @@ El cuantificador posesivo evita la recursión y el backtracking sobre las repeti
 - **Commit de refactorización:** 987d2e0.
 - **Revisión del diff:** cambio de una sola línea en la constante EMAIL_PATTERN. No se modifican el límite de longitud, los mensajes de error ni las pruebas.
 
+En la revisión previa a la entrega, EMAIL_PATTERN pasó a ser un Pattern compilado una sola vez (commit cd37f6d), con la misma expresión regular, para resolver la incidencia java:S4248.
+
 ### 14.8. Pruebas de regresión y verificación
 
 - **Pruebas añadidas:** nueva clase UserServiceTest con 17 ejecuciones (correos válidos, normalización, longitud máxima, correos inválidos, puntos incorrectos en el dominio y entrada maliciosa).
@@ -885,18 +893,18 @@ Documentación relacionada:
 | Resolución de INC-09 | [Security Hotspots después de la intervención](../evidences/s9/sonar_despues_hotspots.png) |
 | QUALITY_PLAN.md actualizado | [Plan de Calidad](../quality/QUALITY_PLAN.md) |
 | QUALITY_ISSUES.md actualizado | [Registro de incidencias](../quality/QUALITY_ISSUES.md) |
-| Pull Request / revisión | [PR #45](https://github.com/pabloahijon/Nexova/pull/45). Parte 2 pendiente de apertura |
+| Pull Request / revisión | [PR #45](https://github.com/pabloahijon/Nexova/pull/45) y [PR #46](https://github.com/pabloahijon/Nexova/pull/46) |
 
 ### 14.12. Pull Request, integración y revisión
 
 - **PR parte 1:** [#45](https://github.com/pabloahijon/Nexova/pull/45), integrada en main (5ce1861).
-- **PR parte 2:** pendiente de apertura.
+- **PR parte 2:** [#46](https://github.com/pabloahijon/Nexova/pull/46), integrada en main.
 - **PR relacionada:** [#44](https://github.com/pabloahijon/Nexova/pull/44), corrección de INC-10, integrada en main.
 - **Issue / deuda vinculada:** INC-09, documentada en QUALITY_ISSUES.md.
 - **Rama origen:** quality/sesion9-mantenimiento-calidad (parte 1) y quality/sesion9-mantenimiento-calidad-parte2 (parte 2).
 - **Rama destino:** main.
 - **Revisor/a:** Hugo Fernández Blanco.
-- **Estado:** parte 1 integrada. Parte 2 pendiente de revisión.
+- **Estado:** las dos partes integradas en main.
 
 La intervención se dividió en dos Pull Requests porque, tras integrar la PR #44 en main, la rama de trabajo no se podía actualizar desde GitHub. Se integró la parte 1 y la parte 2 continúa en una rama nueva creada desde main.
 
@@ -918,7 +926,7 @@ La intervención se dividió en dos Pull Requests porque, tras integrar la PR #4
 #### Observaciones del revisor
 
 - La PR #44 se integró sin revisión previa de otro integrante. Se deja constancia en INC-10.
-- La parte 2 queda pendiente de la revisión de Hugo Fernández Blanco antes de integrarse en main.
+- La parte 2 la revisó e integró Hugo Fernández Blanco.
 
 ### 14.13. Conclusión y defensa
 
@@ -953,7 +961,7 @@ La intervención se dividió en dos Pull Requests porque, tras integrar la PR #4
 - [x] Resultado interpretado, no solo capturado.
 - [x] QUALITY_PLAN.md actualizado.
 - [x] Evidencias completadas.
-- [ ] PR revisable / integrada según corresponda.
+- [x] PR revisable / integrada según corresponda.
 
 #### Resumen breve para defensa
 
