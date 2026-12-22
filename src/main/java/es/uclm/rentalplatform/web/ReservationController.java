@@ -1,4 +1,4 @@
-package es.uclm.rentalplatform.Web;
+package es.uclm.rentalplatform.web;
 
 import java.security.Principal;
 import java.time.LocalDate;
@@ -109,18 +109,20 @@ public class ReservationController {
 
     @PostMapping("/owner/reservations/{id}/confirm")
     public String confirm(@PathVariable Long id, Principal principal, RedirectAttributes redirect) {
-        return decide(id, principal, redirect, true);
+        return decide(redirect, "Reserva confirmada.",
+                () -> reservationService.confirm(id, principal.getName()));
     }
 
     @PostMapping("/owner/reservations/{id}/reject")
     public String reject(@PathVariable Long id, Principal principal, RedirectAttributes redirect) {
-        return decide(id, principal, redirect, false);
+        return decide(redirect, "Reserva rechazada.",
+                () -> reservationService.reject(id, principal.getName()));
     }
 
-    private String decide(Long id, Principal principal, RedirectAttributes redirect, boolean confirm) {
+    private String decide(RedirectAttributes redirect, String successMessage, Runnable action) {
         try {
-            reservationService.decide(id, principal.getName(), confirm);
-            redirect.addFlashAttribute(SUCCESS, confirm ? "Reserva confirmada." : "Reserva rechazada.");
+            action.run();
+            redirect.addFlashAttribute(SUCCESS, successMessage);
         } catch (IllegalArgumentException exception) {
             redirect.addFlashAttribute(ERROR, exception.getMessage());
         }
